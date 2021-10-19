@@ -1,0 +1,44 @@
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/MasterPageAdmin.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="WEB.modulos.admin.Default" %>
+
+<asp:Content ID="Content1" ContentPlaceHolderID="CPH_HEAD" runat="server">
+
+</asp:Content>
+
+<asp:Content ID="Content2" ContentPlaceHolderID="CPH_BODY" runat="server">
+
+    <div id="opciones" class="container-fluid text-center bg-grey" style="background:none;">
+        <h2><strong>BIENVENIDO</strong></h2>
+
+        <div class="alert alert-success">
+            <strong>Administrador!</strong> Mediante esta plataforma podrás acceder a lo(s) siguiente(s) módulo(s):
+        </div>
+
+        <div class="row text-center">
+            <div class="col-sm-2"></div>
+            <div class="col-sm-4">
+                <div id="accesoAdministrarUsuarios" runat="server" class="thumbnail">
+                    <a href="../usuarios/usuarios.aspx">
+                    <img src="<%= ResolveClientUrl("~/imgs/admin-usuarios.png")%>" alt="Administrar Usuarios" style="max-width:150px;">
+                    <h4><strong>Administrar Usuarios</strong></h4>
+                    <div class="alert alert-info">
+                        Módulo que permite agregar y editar información de usuarios de la aplicación.
+                    </div>
+                    </a>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div id="accesoOtroModulo" runat="server" class="thumbnail" >
+                    <a href="../nombreModulo/inicio.aspx">
+                    <img src="<%= ResolveClientUrl("~/imgs/admin-usuarios.png")%>" alt="Otro módulo" style="max-width:150px;">
+                    <h4><strong>Otro módulo</strong></h4>
+                    <div class="alert alert-info">
+                        Módulo que permite ...
+                    </div>
+                    </a>
+                </div>
+            </div>
+            <div class="col-sm-2"></div>
+        </div>
+    </div>
+
+</asp:Content>

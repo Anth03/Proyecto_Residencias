@@ -1,0 +1,60 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+using MySql.Data.MySqlClient;
+using DATA.COMMON;
+
+namespace DATA.DAOS
+{
+    public class AutenticacionDao
+    {
+
+        /// <summary>
+        /// Autenticacion de usuarios de la plataforma de administración
+        /// </summary>
+        /// <param name="user">usuario</param>
+        /// <param name="pass">contraseña</param>
+        /// <returns></returns>
+        public Roles autenticar(string user, string pass)
+        {
+            AccesoDatos objAccesoDatos = new AccesoDatos(false);
+            Roles result = 0;
+            object resultquery;
+
+            try
+            {
+                objAccesoDatos.consulta = "select rol from usuarios where nombre=@user;";
+
+                objAccesoDatos.parametros.Add(new MySqlParameter("@user", user));
+                resultquery = objAccesoDatos.EjecutarCommand(ENUM_EXECUTECOMMAND.SCALAR);
+                if (resultquery != null)
+                {
+                    Roles rol = (Roles)resultquery;
+
+                    objAccesoDatos.consulta = "select  AES_DECRYPT(password, @key ) from usuarios where nombre=@user;";
+                    objAccesoDatos.parametros.Add(new MySqlParameter("@key", rol.ToString()));
+
+                    string cadena = BinaryToText((byte[])objAccesoDatos.EjecutarCommand(ENUM_EXECUTECOMMAND.SCALAR));
+
+                    if (pass.Equals(cadena))
+                    {
+                        result = rol;
+                    }
+                }
+            }
+            finally
+            {
+                objAccesoDatos.CerrarConexion();
+            }
+            return result;
+        }
+
+        private string BinaryToText(byte[] data)
+        {
+            return Encoding.UTF8.GetString(data);
+        }
+    }
+}
