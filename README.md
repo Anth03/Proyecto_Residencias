@@ -1,6 +1,6 @@
 ![](README_art/Banner.png)
 # Trayectoria Académica ITSUR
- 
+
 **Objetivos:**
 - Facilitar la visualización de la trayectoria academica de generación e individuo para estudiantes del ITSUR.
 
@@ -14,7 +14,11 @@
 
 Nota: Todos los reportes son descargables en Excel
 
-
+Integrantes del equipo:
+- Cuerpo Académico
+  -
+- Estudiantes Colaboradores
+  -
 
 
 
