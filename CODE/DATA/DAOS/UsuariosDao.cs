@@ -3,16 +3,13 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-
 using MySql.Data.MySqlClient;
 using MODEL;
 using DATA.COMMON;
-
 namespace DATA.DAOS
 {
     public class UsuarioDAO
     {
-
         /// <summary>
         /// Registra un nuevo usuario  en la base de datos
         /// </summary>
@@ -21,9 +18,8 @@ namespace DATA.DAOS
         /// <returns></returns>
         public Int32 registrar(String username, String passwd, Roles rol)
         {
-            AccesoDatos objAccesoDatos = new AccesoDatos(false);
+            AccesoDatosMySQL objAccesoDatos = new AccesoDatosMySQL(false);
             Int32 id = 0;
-
             try
             {
                 objAccesoDatos.consulta = "INSERT INTO usuarios (username, password, rol) " +
@@ -40,10 +36,9 @@ namespace DATA.DAOS
             }
             return id;
         }
-
         public bool actualizar(int id, String nombre, String email, DateTime fechaNacimiento)
         {
-            AccesoDatos objAccesoDatos = new AccesoDatos(false);
+            AccesoDatosMySQL objAccesoDatos = new AccesoDatosMySQL(false);
             int rowsAfected = 0;
             try
             {
@@ -64,17 +59,15 @@ namespace DATA.DAOS
             }
             return (rowsAfected > 0); //verdadero si se modificó     
         }
-
         public bool cambiarUserPasswordRol(int id, String username, string passwd, Roles rol)
         {
-            AccesoDatos objAccesoDatos = new AccesoDatos(false);
+            AccesoDatosMySQL objAccesoDatos = new AccesoDatosMySQL(false);
             int rowsAfected = 0;
             try
             {
                 objAccesoDatos.consulta = "UPDATE usuarios " +
                      "SET username=@nom, password=AES_ENCRYPT( @pass,@key), rol=@rol " +
                      "WHERE id = @id";
-
                 objAccesoDatos.parametros.Add(new MySqlParameter("@nom", username));
                 objAccesoDatos.parametros.Add(new MySqlParameter("@pass", passwd));
                 objAccesoDatos.parametros.Add(new MySqlParameter("@rol", rol));
@@ -92,7 +85,7 @@ namespace DATA.DAOS
 
         public bool eliminar(int id)
         {
-            AccesoDatos objAccesoDatos = new AccesoDatos(false);
+            AccesoDatosMySQL objAccesoDatos = new AccesoDatosMySQL(false);
             int rowsAfected = 0;
             try
             {
@@ -109,14 +102,12 @@ namespace DATA.DAOS
 
         public List<Usuario> getTodos()
         {
-            AccesoDatos objAccesoDatos = new AccesoDatos(false);
+            AccesoDatosMySQL objAccesoDatos = new AccesoDatosMySQL(false);
             List<Usuario> lstObjetos = null;
-
             try
             {
                 objAccesoDatos.consulta = "SELECT id, username, nombre, password, email, fecha_nacimiento, rol FROM usuarios;";
                 MySqlDataReader reader = (MySqlDataReader)objAccesoDatos.EjecutarCommand(ENUM_EXECUTECOMMAND.READER);
-
                 if (reader.HasRows)
                 {
                     lstObjetos = new List<Usuario>();
@@ -140,18 +131,15 @@ namespace DATA.DAOS
             }
             return lstObjetos;
         }
-
         public Usuario getUno(int id)
         {
-            AccesoDatos objAccesoDatos = new AccesoDatos(false);
+            AccesoDatosMySQL objAccesoDatos = new AccesoDatosMySQL(false);
             Usuario pojo = null;
             try
             {
                 objAccesoDatos.consulta = "SELECT * FROM usuarios WHERE id = @id;";
                 objAccesoDatos.parametros.Add(new MySqlParameter("@id", id));
-
                 MySqlDataReader reader = (MySqlDataReader)objAccesoDatos.EjecutarCommand(ENUM_EXECUTECOMMAND.READER);
-
                 if (reader.Read())
                     pojo = new Usuario(reader.GetInt16("id"), reader.GetString("username"), reader.GetString("nombre"), reader.GetString("password"), reader.GetString("email"), reader.GetDateTime("fecha_nacimiento"), reader.GetInt32("rol"));
             }

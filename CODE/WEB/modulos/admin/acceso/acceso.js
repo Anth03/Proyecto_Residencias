@@ -60,6 +60,7 @@ function cleanStyleUser() {
 }
 
 function autenticar(user, pass) {
+
     WEB.webservices.wsAutenticacionSesion.autenticar(user, pass,
          function (r) {
              if (r) {
