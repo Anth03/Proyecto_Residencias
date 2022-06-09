@@ -709,27 +709,3 @@ group by semestre_tercera)as a group by semestre order by semestre;
 END //
 DELIMITER ;
 CALL Creditos_contabilizados_Totales('S16120249');
-
-
-
-DELIMITER //
-CREATE PROCEDURE Materias_reticula
-(IN Martricula varchar (9))
-BEGIN
-SELECT a.PES_CLAVE,a.semestre_requerido, SUM(a.CREDITOS_MATERIA)as Creditos FROM vw_reticula_materias a
-  inner join vw_reticula_alumnos_academico p
-   WHERE a.PES_CLAVE=p.pes_Clave and matricula=Martricula   and(a.moe_Clave=0 or a.moe_Clave=p.moe_Clave)
-  GROUP BY PES_CLAVE, semestre_requerido;
-END //
-DELIMITER ;
-call Materias_reticula("s16120249");
-
-
-
-
-
-SELECT a.PES_CLAVE,a.semestre_requerido, SUM(a.CREDITOS_MATERIA)as Creditos FROM vw_reticula_materias a
-  inner join vw_reticula_alumnos_academico p
-   WHERE a.PES_CLAVE=p.pes_Clave and matricula="s16120249"  and(a.moe_Clave=0 or a.moe_Clave=p.moe_Clave)
-  GROUP BY PES_CLAVE, semestre_requerido;
-  

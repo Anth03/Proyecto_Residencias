@@ -75,7 +75,7 @@
                                     <span class="input-group-addon" id="sizing-addon2">Número de Control:</span>
                                     <input id="NoControl" type="text" class="form-control" placeholder="Numero de Control">
                                     <span class="input-group-btn">
-                                        <button class="btn btn-primary" type="button" onclick="boton()">Consultar</button>
+                                        <button class="btn btn-primary" type="button" onclick="boton()" id="btnConsultar">Consultar</button>
                                     </span>
                                 </div>
                             </div>

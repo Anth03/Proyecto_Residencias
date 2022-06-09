@@ -1,6 +1,4 @@
 
-SELECT * FROM siatema_segumiento_reticula_alumnos.vw_reticula_alumnos_academico;
-
 create database Siatema_Segumiento_Reticula_Alumnos;
 
 use Siatema_Segumiento_Reticula_Alumnos;

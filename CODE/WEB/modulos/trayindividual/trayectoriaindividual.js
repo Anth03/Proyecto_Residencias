@@ -1,4 +1,8 @@
-﻿//carga por defecto objetos en al cargar la pagina
+﻿var btn = document.getElementById('btnConsultar');
+var textArea = document.getElementById('NoControl');
+
+
+//carga por defecto objetos en al cargar la pagina
 document.body.onload = function () {
     cargarLista('');//carga la tabla vacia 
 
@@ -17,6 +21,8 @@ function boton() {
     if(matricula==""){
         jWarning("Inserte una matricula","Advertencia");
     } else {
+        btn.disabled = true;
+        textArea.disabled = true;
         limpiacajas();
         cargarLista(matricula);
         cargarListaAlumnos(matricula);
@@ -41,6 +47,7 @@ function boton() {
     } 
 }
 
+
 //metodo para traer el kardex 
 function cargarLista(matricula) {
     WEB.webservices.wsTrayectoriaIndividual.Kardex(matricula, function (result) {
@@ -62,6 +69,8 @@ function cargarLista(matricula) {
     );
 }
 
+
+//Carga la tabla del kardex
 function cargarDatos(datos) 
 {
  //Almacenamos la referencia a la tabla con el plugin aplicado, ya que la usaremos para los filtros
@@ -114,6 +123,9 @@ function cargarDatos(datos)
         });
     }
 }
+
+
+//Carga algunos datos del inicio y al final sobre el alumno y su carrera
 function cargarListaAlumnos(matricula) {
     WEB.webservices.wsTrayectoriaIndividual.TraerAlumnos(matricula, function (result) {
         const tamaño = JSON.parse(result).length;
@@ -145,9 +157,11 @@ function cargarListaAlumnos(matricula) {
                     $("#txtsemTerminados").val(datos[0].pSem_actual_alu - 1);
                 }
                 if (datos[0].pEstatus_alu == "BD") {
-                    $("#txtinscrtoVigente").val("Baja");
+                    $("#txtinscrtoVigente").val("Baja Definitiva");
                 }
-               
+                if (datos[0].pEstatus_alu == "BT") {
+                    $("#txtinscrtoVigente").val("Baja Temporal");
+                }
               
                 $("#txtsemestreActual").val(datos[0].pSem_actual_alu);
 
@@ -173,6 +187,8 @@ function cargarListaAlumnos(matricula) {
 
             //carga aqui
             jWarning("No se encontro este alumno, revise la matricula", "Advertencia");
+            btn.disabled = false;
+            textArea.disabled = false;
         }
     },
         function (error) {
@@ -186,9 +202,6 @@ function cargarListaAlumnos(matricula) {
         }
     );
 }
-
-
-
 
 
 //metodo para limpiar todos los campos
@@ -267,6 +280,7 @@ function limpiacajas() {
 
 }
 
+
 //metodo para detectar el enter en la caja de matricula
 $("#NoControl").on('keyup', function (e) {
     var keycode = e.keyCode || e.which;
@@ -339,8 +353,6 @@ function cargarCursos(matricula) {
         }
     );
 }
-
-
 
 
 //metodo que carga las materias acreditadas del alumno
@@ -615,6 +627,8 @@ function CargarPromedio(matricula) {
             llenartabla();
             myChart3.destroy();
             llenatabla2();
+            btn.disabled = false;
+            textArea.disabled = false;
         } else {
          
             alert("nada");
@@ -633,6 +647,7 @@ function CargarPromedio(matricula) {
 }
 
 
+//Carga la reticula del alumno
 function cargaReticula(matricula) {
     WEB.webservices.wsTrayectoriaIndividual.ReticulaCrdts(matricula, function (result) {
         const tamaño = JSON.parse(result).length;
@@ -682,21 +697,11 @@ function cargaReticula(matricula) {
 }
 
 
+//Conteo de creditos que obtuvo el alumno
 function Creditos_contados(matricula) {
     WEB.webservices.wsTrayectoriaIndividual.Creditos_contados(matricula, function (result) {
         const tamaño = JSON.parse(result).length;
         if (result) {
-            //let valoresretCont = [];
-            //var datos = (JSON.parse(result));
-
-            //for (var i = 0 ; i < tamaño; i++) {
-            //    let nuevaLongitud3 = valoresretCont.push(datos[i].pCreditos)
-            //}
-            //if (tamaño < 13) {
-            //    for (var i = tamaño + 1; i <= 13; i++) {
-            //        let nuevaLongitud3 = valoresretCont.push(0)
-            //    }
-            //}
 
             var datos = (JSON.parse(result));
 
@@ -721,14 +726,6 @@ function Creditos_contados(matricula) {
                     let nuevaLongitud = valoresretCont.push(0)
                 }
             }
-
-
-
-
-
-
-
-
 
             $("#Ret1").val(valoresretCont[0]);
             $("#Ret2").val(valoresretCont[1]);
@@ -807,44 +804,10 @@ function Creditos_contados(matricula) {
            }
        }
    );
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-   
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
+//Calcula el %Cred. Contabilizados/programados
 function Porcentaje_contabilizado(matricula) {
     var porcentaje1 = document.getElementById("Ret1").value;
     var ProgramadosCreditos = document.getElementById("RetProg1").value;
@@ -997,7 +960,7 @@ function Porcentaje_contabilizado(matricula) {
 }
 
 
-
+//Calcula los %Cred. Programados/Total en carrera y el %Cred. Contablizados/Total en carrera	
 function porcentajeProgramado(matricula) {
     //Programados
     var creditostotales = document.getElementById("txtCreditos").value;
@@ -1083,11 +1046,6 @@ function porcentajeProgramado(matricula) {
         calculo1 = 100;
     }
     $("#TotalCarrera13").val(calculo1 + "%");
-
-
-
-
-
 
 
     //contabilizados
@@ -1194,11 +1152,14 @@ function porcentajeProgramado(matricula) {
 }
 
 
+//Evalua la situacion del alumno para mostrar un semaforo
 function semaforo(x) {
     var promediodecreditos = document.getElementById("txtPrmCrSem").value;
     var especialesacumuladas = document.getElementById("txtEspAcumulado").value;
 
     var estadodelalumno = document.getElementById("txtinscrtoVigente").value;
+
+
     if (estadodelalumno == "Egresado") {
         $("#txtEstado").val("NORMAL");
         $("#txtSituacionRezago").val("No");
@@ -1252,7 +1213,7 @@ function semaforo(x) {
 
    
 
-    if (estadodelalumno == "Baja" ||x>=6) {
+    if (estadodelalumno == "Baja Definitiva" || x >= 6) {
         $("#txtEstado").val("No termina");
         $("#txtSituacionRezago").val("Si");
         $("#txtTermCarrera").val("Imposible");
@@ -1266,7 +1227,7 @@ function semaforo(x) {
 }
 
 
-
+//Realiza el calculo de algunos capos finales como cerditos por aprobar, y el promedio de creditos Prog/Sem
 function Cajasdela6_10(matricula) {
     Promedio_de_créditos()
 
@@ -1316,7 +1277,7 @@ function Cajasdela6_10(matricula) {
 
 }
 
-
+//calcula repes acumuladas/pendientes y especiales acumuladas/pendientes
 function cajas_Acumuladas(matricula) {
  
     WEB.webservices.wsTrayectoriaIndividual.totalRepesAcumuladas(matricula, function (result) {
@@ -1407,11 +1368,7 @@ function (error) {
 }
 
 
-
-
-
-
-
+//Rellena los campos vacios de los semestres sin cursar
 function Comprobarcajas() {
     var Materia1 = document.getElementById("Csem1").value;
     if (Materia1 == 0 || Materia1=="-") {
@@ -1606,7 +1563,6 @@ function Comprobarcajas() {
     }
 
 
-
     document.getElementById("loadinchange").style.height = "0px";
     document.getElementById("imgaoultar").style.height = "auto";
 
@@ -1616,20 +1572,11 @@ function Comprobarcajas() {
     document.getElementById("loadinchange3").style.height = "0px";
     document.getElementById("imgaoultar3").style.height = "auto";
 
-
-
-
-
-
 }
 
 
+//Calcula el Promedio de créditos Prog/Sem
 function Promedio_de_créditos(){
-    
-
-
-
-
     var credd1 = document.getElementById("RetProg1").value;
     var credd2 = document.getElementById("RetProg2").value;
     var credd3 = document.getElementById("RetProg3").value;
@@ -1690,27 +1637,30 @@ function Promedio_de_créditos(){
 
     total = parseFloat(credd1) + (parseFloat(credd2) + parseFloat(credd3) + parseFloat(credd4) + parseFloat(credd5) + parseFloat(credd6) + parseFloat(credd7) + parseFloat(credd8) + parseFloat(credd9) + parseFloat(credd10) + parseFloat(credd11) + parseFloat(credd12) + parseFloat(credd13));
    
-    total2 = Math.round(parseFloat(total) / parseFloat(semTerminados));
+    if(semTerminados==0){
+        total2 = "0";
+        $("#txtPrmProgSem").val(total2);
 
-    $("#txtPrmProgSem").val(total2);
-    
-   
+    } else {
+        total2 = Math.round(parseFloat(total) / parseFloat(semTerminados));
+
+        $("#txtPrmProgSem").val(total2);
+    }
 }
 
 
 
 
 /////////////////////////////////////////////////////////////////////
-    //tablas
+    //Graficas
 
 
 
 //myChart
 
+//toma datos del alumno y llena la grafica de materias tomadas y aprobadas
 function llenartabla() {
     //tabla1
-
-
     document.getElementById("TablaPromedio2").style.height = "auto";
     document.getElementById("loadinchange5").style.height = "0px";
     var Materia1 = document.getElementById("Csem1").value;
@@ -1814,6 +1764,7 @@ function llenartabla() {
 }
 
 
+//grafica de materias vacia
 const ctx = document.getElementById('myChart').getContext('2d');
 
 let myChart = new Chart(ctx, {
@@ -1868,14 +1819,9 @@ let myChart = new Chart(ctx, {
 
 
 
-    //tabla de Promedios
-
-
+//Grafica de Promedios
 //myChart3
 function llenatabla2() {
-
-  
-   
     document.getElementById("TablaPromedio").style.height = "auto";
     document.getElementById("loadinchange4").style.height = "0px";
 
@@ -1941,7 +1887,7 @@ function llenatabla2() {
 
 
 
-
+//Grafica de promedios vacia
 const ctx3 = document.getElementById('myChart3').getContext('2d');
 let myChart3 = new Chart(ctx3, {
     type: 'bar',
@@ -1987,18 +1933,8 @@ let myChart3 = new Chart(ctx3, {
 
 
 
-
-
-
-
-
-
-
-
+//Grafica de porcentaje de creditos
 //myChart2
-
-
-
 function llenartabla3() {
    
     document.getElementById("TablaPromedio3").style.height = "auto";
@@ -2107,9 +2043,6 @@ function llenartabla3() {
 
 
     //
-    
-
-  
     const data = {
          labels: ['Semestre 1', 'Semestre 2', 'Semestre 3', 'Semestre 4', 'Semestre 5', 'Semestre 6', 'Semestre 7', 'Semestre 8', 'Semestre 9', 'Semestre 10', 'Semestre 11', 'Semestre 12', 'Semestre 13'],
         datasets: [{
@@ -2151,6 +2084,7 @@ function llenartabla3() {
 
 }
 
+//Grafica de porcentaje de creditos vacia
 const ctx2 = document.getElementById('myChart2').getContext('2d');
 let myChart2 = new Chart(ctx2, {
     type: 'line',
