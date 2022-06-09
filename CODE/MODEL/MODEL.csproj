@@ -41,6 +41,19 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="clsAcumuladosyPendientes.cs" />
+    <Compile Include="clsCarreras.cs" />
+    <Compile Include="clsCreditosContabilizados.cs" />
+    <Compile Include="clsCursosEspRepAcumulados.cs" />
+    <Compile Include="clsMatAprobadas.cs" />
+    <Compile Include="clsAlumnos.cs" />
+    <Compile Include="clsCardex.cs" />
+    <Compile Include="clsCreditosReticula.cs" />
+    <Compile Include="clsKardex.cs" />
+    <Compile Include="clsMaterias.cs" />
+    <Compile Include="clsPeriodos.cs" />
+    <Compile Include="clspromedio.cs" />
+    <Compile Include="clsTrayectoriaActualCursos.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Usuario.cs" />
   </ItemGroup>

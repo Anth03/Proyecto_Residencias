@@ -7,7 +7,7 @@ namespace WEB
 {
     public class SessionVariables
     {
-        public const string UsuarioAutenticado = "admisionUA";
-        public const string UsuarioAutenticadoRol = "admisionUAR";
+        public const string UsuarioAutenticado = "TrayAcadUA";
+        public const string UsuarioAutenticadoRol = "TrayAcadUAR";
     }
 }

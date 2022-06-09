@@ -113,7 +113,6 @@ namespace WEB.webservices
         public string getTodos()
         {
             //if (!((bool)Session["acceso"])) { return String.Empty; }
-
             String strJSON = "";
             try
             {
@@ -126,6 +125,10 @@ namespace WEB.webservices
             }
             return strJSON;
         }
+
+
+
+
 
         [WebMethod(EnableSession = true)]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
