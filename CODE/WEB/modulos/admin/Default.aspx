@@ -27,6 +27,18 @@
                 </div>
             </div>
             <div class="col-sm-4">
+                <div id="Div1" runat="server" class="thumbnail" >
+    
+                    <a href="../BDimport/bd_import.aspx">
+                    <img src="<%= ResolveClientUrl("~/imgs/admin-usuarios.png")%>" alt="Importar desde SICE" style="max-width:150px;">
+                    <h4><strong>Importar desde SICE</strong></h4>
+                    <div class="alert alert-info">
+                         Módulo que permite Importar la base de datos del SICE.
+                    </div>
+                    </a>
+                </div>
+            </div>
+            <div class="col-sm-4">
                 <div id="accesoOtroModulo" runat="server" class="thumbnail" >
                     <a href="../nombreModulo/inicio.aspx">
                     <img src="<%= ResolveClientUrl("~/imgs/admin-usuarios.png")%>" alt="Otro módulo" style="max-width:150px;">
@@ -39,6 +51,9 @@
             </div>
             <div class="col-sm-2"></div>
         </div>
+        <h4>algo</h4>
+        
+
     </div>
 
 </asp:Content>

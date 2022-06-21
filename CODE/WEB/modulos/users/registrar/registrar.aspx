@@ -32,12 +32,29 @@
 
 	        <div style="max-width:400px; margin:auto;">
 			    <div class="form-group">
-				    <label for="txtEmail">Email</label>
-				    <input type="email" class="form-control" id="txtEmail" placeholder="Email" autocomplete="username email">
+				    <label for="txtEmail">Username</label>
+				    <input type="email" class="form-control" id="txtEmail" placeholder="Username" autocomplete="on">
 			    </div>
 			    <div class="form-group">
+			    <div class="form-group">
+				    <label for="txtEmail0">Nombre</label>
+				    <input type="email" class="form-control" id="txtEmail0" placeholder="Nombre" autocomplete="on">
+			    <div class="form-group">
+				    <label for="txtEmail1">Apellido</label>
+				    <input type="email" class="form-control" id="txtEmail1" placeholder="Apellido" autocomplete="on">
+			    </div>
+			    </div>
+			    <div class="form-group">
+				    <label for="txtEmail2">Rol</label>&nbsp;
+                    <asp:DropDownList class="btn btn-secondary btn-lg dropdown-toggle" ID="DropDownList1" runat="server" Height="40px" Width="400px">
+                    </asp:DropDownList>
+			    </div>
+			    <div class="form-group">
+				    <label for="txtEmail3">Carrera de Interés</label>
+				    <input type="email" class="form-control" id="txtEmail3" placeholder="Carrera de Interés" autocomplete="on">
+			    </div>
 			        <label for="txtPassword">Password</label>
-			        <input type="password" class="form-control" id="txtPassword" placeholder="Password" autocomplete="current-password">
+			        <input type="password" class="form-control" id="txtPassword" placeholder="Password" autocomplete="on">
                 </div>
             </div>  
                              

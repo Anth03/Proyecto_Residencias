@@ -10,7 +10,6 @@
     <link rel="icon" href="<%= ResolveClientUrl("~/imgs/sices-logo-original.min.svg") %>" type="image/x-icon"/>
     
     <title>Acceso Administrativo</title>
-
     <!-- Bootstrap -->
     <link href="<%= ResolveClientUrl("~/Content/bootstrap.min.css") %>" rel="stylesheet" type="text/css" />    
     <script src="<%= ResolveClientUrl("~/Scripts/jquery-1.12.4.min.js") %>" type="text/javascript"></script>
@@ -24,11 +23,9 @@
     <form id="form1" runat="server" >
         <asp:ScriptManager ID="ScriptManager1" runat="server">
             <Services>
-                <asp:ServiceReference Path="~/webservices/wsUsuarios.asmx" />
+                <asp:ServiceReference Path="~/webservices/wsAutenticacionSesion.asmx" />
             </Services>
         </asp:ScriptManager>
-    
-    
     </form>
     
     <div id="Header" class="jumbotron text-center">            
