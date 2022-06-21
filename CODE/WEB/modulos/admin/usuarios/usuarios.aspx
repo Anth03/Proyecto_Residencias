@@ -9,10 +9,12 @@
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="CPH_BODY" runat="server">
-    <h1>ITSUR-ADMISION <small>Listado de Usuarios</small></h1>
+    <div id="opciones" class="container-fluid text-center bg-grey" style="background: none;">
+        <h2><strong>Listado de Usuarios</strong></h2>
 
-    <div id="content"></div>
-    <table id="example" class="table table-striped" width="100%"></table>
+        <div id="content"></div>
+        <table id="listaUsuarios" class="table table-striped" width="100%"></table>
+    </div>
 
     <span></span>
 

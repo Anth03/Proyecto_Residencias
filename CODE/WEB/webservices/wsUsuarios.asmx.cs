@@ -37,7 +37,7 @@ namespace WEB.webservices
                 Usuario objUsuario = null;
                 objUsuario = new JavaScriptSerializer().Deserialize<Usuario>(JsonUser);
 
-                result = dao.registrar(objUsuario.Username, objUsuario.Password, (DATA.COMMON.Roles) objUsuario.Rol);
+                //result = dao.registrar(objUsuario.Username, objUsuario.Password, (DATA.COMMON.Roles) objUsuario.Rol);
                 if (result != 0)
                 {
                     Session.Add(SessionVariables.UsuarioAutenticado, objUsuario.Username);
@@ -64,7 +64,7 @@ namespace WEB.webservices
             objPojo = (new JavaScriptSerializer()).Deserialize<Usuario>(jsonPojo); //Sin Newtonsoft
             try
             {
-                result = new UsuarioDAO().actualizar(objPojo.Id, objPojo.Nombre, objPojo.Email, objPojo.FechaNacimiento);
+                //result = new UsuarioDAO().actualizar(objPojo.Id, objPojo.Nombre, objPojo.Email, objPojo.FechaNacimiento);
             }
             catch (Exception ex)
             {
@@ -83,7 +83,7 @@ namespace WEB.webservices
             objPojo = (new JavaScriptSerializer()).Deserialize<Usuario>(jsonPojo); //Sin Newtonsoft
             try
             {
-                result = new UsuarioDAO().cambiarUserPasswordRol(objPojo.Id, objPojo.Username, objPojo.Password, (DATA.COMMON.Roles) objPojo.Rol);
+                //result = new UsuarioDAO().cambiarUserPasswordRol(objPojo.Id, objPojo.Username, objPojo.Password, (DATA.COMMON.Roles) objPojo.Rol);
             }
             catch (Exception ex)
             {
