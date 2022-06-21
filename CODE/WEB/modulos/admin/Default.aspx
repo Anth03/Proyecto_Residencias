@@ -17,7 +17,7 @@
             <div class="col-sm-2"></div>
             <div class="col-sm-4">
                 <div id="accesoAdministrarUsuarios" runat="server" class="thumbnail">
-                    <a href="../usuarios/usuarios.aspx">
+                    <a href="usuarios/usuarios.aspx">
                     <img src="<%= ResolveClientUrl("~/imgs/admin-usuarios.png")%>" alt="Administrar Usuarios" style="max-width:150px;">
                     <h4><strong>Administrar Usuarios</strong></h4>
                     <div class="alert alert-info">

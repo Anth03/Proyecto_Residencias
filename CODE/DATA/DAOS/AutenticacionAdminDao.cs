@@ -9,7 +9,7 @@ using DATA.COMMON;
 
 namespace DATA.DAOS
 {
-    public class AutenticacionDao
+    public class AutenticacionAdminDao
     {
 
         /// <summary>
@@ -22,19 +22,19 @@ namespace DATA.DAOS
         {
             AccesoDatosMySQL objAccesoDatos = new AccesoDatosMySQL(false);
             Roles result = 0;
-            object resultquery;
+            String resultquery;
 
             try
             {
-                objAccesoDatos.consulta = "select Tipo_Usuario from usuarios where nombre=@user;";
+                objAccesoDatos.consulta = "select rol from usuarios where username=@user;";
 
                 objAccesoDatos.parametros.Add(new MySqlParameter("@user", user));
-                resultquery = objAccesoDatos.EjecutarCommand(ENUM_EXECUTECOMMAND.SCALAR);
-                if (resultquery != null)
+                resultquery = (String) objAccesoDatos.EjecutarCommand(ENUM_EXECUTECOMMAND.SCALAR);
+                if (!String.IsNullOrEmpty(resultquery))
                 {
-                    Roles rol = (Roles)resultquery;
+                    Roles rol = (Roles)Enum.Parse(typeof(Roles), resultquery, true);
 
-                    objAccesoDatos.consulta = "select  AES_DECRYPT(password, @key ) from usuarios where nombre=@user;";
+                    objAccesoDatos.consulta = "select AES_DECRYPT(password, @key ) from usuarios where username = @user;";
                     objAccesoDatos.parametros.Add(new MySqlParameter("@key", rol.ToString()));
 
                     string cadena = BinaryToText((byte[])objAccesoDatos.EjecutarCommand(ENUM_EXECUTECOMMAND.SCALAR));

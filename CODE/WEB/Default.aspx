@@ -3,7 +3,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>NOMBRE PLATAFORMA</title>
+    <title>PLATAFORMA DE TRAYECTORIA ACADÉMICA</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" href="<%= ResolveClientUrl("~/imgs/site-icon.png") %>" type="image/x-icon">
@@ -155,27 +155,11 @@
     </nav> 
 
     <div id="inicio" class="jumbotron text-center">
-      <h1 id="titulo">Nombre de la Plataforma</h1>
+      <h1 id="titulo">PLATAFORMA DE TRAYECTORIA ACADÉMICA</h1>
     </div>
 
     <!--Imagen 1 Para el efecto parallax-->
     <div class="bgimg-1">
-
-        <div  class="container-fluid text-center" style="background:none; padding-top:20px;">
-            <span class="border" style="font-size:24pt; letter-spacing:3px;">¡Bienvenido Usuario!</span><br /><br />
-            <div class="row text-center">
-                <div class="col-sm-3 col-md-4 "></div>
-                <div class="col-sm-6 col-md-4 ">
-                    <div class="thumbnail" style="background-color:whitesmoke;">
-                    <a href="modulos/users/registrar/registrar.aspx">
-                    <h2><strong>Registrate a la plataforma aquí</strong></h2>
-                    <h3>Crea tu cuenta con nombre de usuario y contraseña.</h3>
-                    </a>
-                    </div>
-                </div>
-                <div class="col-sm-3 col-md-4"></div>
-            </div>
-        </div>
 
         <div  class="container-fluid text-center" style="background:none; padding-top:20px;">
             <span class="border" style="font-size:24pt; letter-spacing:3px;">¡Bienvenido Administrador!</span><br /><br />

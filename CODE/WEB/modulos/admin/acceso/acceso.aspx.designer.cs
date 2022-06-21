@@ -7,7 +7,7 @@
 // </generado automáticamente>
 //------------------------------------------------------------------------------
 
-namespace WEB.modulos.plataformaadmon {
+namespace WEB.modulos.admin.acceso {
     
     
     public partial class acceso {
