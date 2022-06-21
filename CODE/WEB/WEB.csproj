@@ -48,6 +48,9 @@
       <Private>True</Private>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
+    <Reference Include="MySql.Data">
+      <HintPath>..\..\..\..\..\..\..\Program Files (x86)\MySQL\MySQL Installer for Windows\MySql.Data.dll</HintPath>
+    </Reference>
     <Reference Include="System.Web.DynamicData" />
     <Reference Include="System.Web.Entity" />
     <Reference Include="System.Web.ApplicationServices" />
@@ -93,9 +96,13 @@
     <Content Include="modulos\admin\acceso\acceso.js" />
     <Content Include="modulos\admin\Default.aspx" />
     <Content Include="modulos\admin\usuarios\usuarios.aspx" />
-    <Content Include="modulos\admin\usuarios\usuarios.html" />
     <Content Include="modulos\admin\usuarios\usuarios.js" />
-    <Content Include="modulos\admin\usuarios\usuarios.min.js" />
+    <Content Include="modulos\BDimport\bd_import.aspx" />
+    <Content Include="modulos\BDimport\imgs\db.png" />
+    <Content Include="modulos\BDimport\imgs\loading.gif" />
+    <Content Include="modulos\BDimport\db_import.js" />
+    <Content Include="modulos\trayindividual\trayectoriaindividual.aspx" />
+    <Content Include="modulos\trayindividual\trayectoriaindividual.js" />
     <Content Include="modulos\users\registrar\registrar.js" />
     <Content Include="modulos\users\registrar\registrar.aspx" />
     <Content Include="packages.config" />
@@ -118,6 +125,8 @@
     <Content Include="Scripts\dataTables.bootstrap.min.js" />
     <Content Include="Scripts\dataTables.bootstrap4.js" />
     <Content Include="Scripts\dataTables.bootstrap4.min.js" />
+    <Content Include="Scripts\dialogosjQuery-modal-lg.js" />
+    <Content Include="Scripts\dialogosjQuery.js" />
     <Content Include="Scripts\jquery-1.12.4.js" />
     <Content Include="Scripts\jquery-1.12.4.min.js" />
     <Content Include="Scripts\jquery-1.12.4.min.map" />
@@ -132,7 +141,9 @@
     <Content Include="Scripts\jquery.dataTables.js" />
     <Content Include="Scripts\jquery.dataTables.min.js" />
     <Content Include="Web.config" />
+    <Content Include="webservices\wsImportacion.asmx" />
     <Content Include="webservices\wsAutenticacionSesion.asmx" />
+    <Content Include="webservices\wsTrayectoriaIndividual.asmx" />
     <Content Include="webservices\wsUsuarios.asmx" />
   </ItemGroup>
   <ItemGroup>
@@ -175,6 +186,20 @@
     <Compile Include="modulos\admin\usuarios\usuarios.aspx.designer.cs">
       <DependentUpon>usuarios.aspx</DependentUpon>
     </Compile>
+    <Compile Include="modulos\BDimport\bd_import.aspx.cs">
+      <DependentUpon>bd_import.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="modulos\BDimport\bd_import.aspx.designer.cs">
+      <DependentUpon>bd_import.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="modulos\trayindividual\trayectoriaindividual.aspx.cs">
+      <DependentUpon>trayectoriaindividual.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="modulos\trayindividual\trayectoriaindividual.aspx.designer.cs">
+      <DependentUpon>trayectoriaindividual.aspx</DependentUpon>
+    </Compile>
     <Compile Include="modulos\users\registrar\registrar.aspx.cs">
       <DependentUpon>registrar.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -183,8 +208,16 @@
       <DependentUpon>registrar.aspx</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="webservices\wsImportacion.asmx.cs">
+      <DependentUpon>wsImportacion.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="webservices\wsAutenticacionSesion.asmx.cs">
       <DependentUpon>wsAutenticacionSesion.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="webservices\wsTrayectoriaIndividual.asmx.cs">
+      <DependentUpon>wsTrayectoriaIndividual.asmx</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="webservices\wsUsuarios.asmx.cs">

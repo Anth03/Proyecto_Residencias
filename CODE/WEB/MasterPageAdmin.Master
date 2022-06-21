@@ -42,12 +42,13 @@
     </script>
 
     <asp:ContentPlaceHolder ID="CPH_HEAD" runat="server">
+
     </asp:ContentPlaceHolder>
 </head> 
 
 <body>
     <div id="Header" class="jumbotron text-center">            
-            <h1>Encabezado de la plataforma</h1>
+            <h1>Trayectoria académica</h1>
     </div>
 
     <nav class="navbar navbar-default">
@@ -64,6 +65,9 @@
                 <ul class="nav navbar-nav navbar-right">
                     <li><a href="<%= ResolveClientUrl("~/modulos/admin/default.aspx")%>"><span class="glyphicon glyphicon-home"></span> Inicio</a></li>
                     <li id="mnuAdministrarUsuarios" runat="server"><a href="<%= ResolveClientUrl("~/modulos/usuarios/usuarios.aspx")%>" onclick="nothing();"><span class="glyphicon glyphicon-warning-sign"></span> Usuarios</a></li>
+
+
+
                     <li id="mnuModulo2" runat="server"><a href="<%= ResolveClientUrl("~/modulos/nombremodulo2/inicio.aspx")%>" onclick="nothing();"><span class="glyphicon glyphicon-calendar"></span> Modulo 2</a></li>
                     <li id="mnuModuloN" runat="server"><a href="<%= ResolveClientUrl("~/modulos/nombremoduloN/inicio.aspx")%>" onclick="nothing();"><span class="glyphicon glyphicon-calendar"></span> Modulo N</a></li>
                     <li><a href="<%= ResolveClientUrl("~/modulos/plataformaadmon/acceso.aspx")%>" onclick="logout();"><span class="glyphicon glyphicon-user"></span> Cerrar Sesión</a></li>
@@ -75,6 +79,7 @@
     </nav>
 
     <asp:ContentPlaceHolder ID="CPH_BODY" runat="server">
+
     </asp:ContentPlaceHolder>
 
     <div id="Footer" class="container-fluid text-center">

@@ -20,13 +20,13 @@ namespace DATA.DAOS
         /// <returns></returns>
         public Roles autenticar(string user, string pass)
         {
-            AccesoDatos objAccesoDatos = new AccesoDatos(false);
+            AccesoDatosMySQL objAccesoDatos = new AccesoDatosMySQL(false);
             Roles result = 0;
             object resultquery;
 
             try
             {
-                objAccesoDatos.consulta = "select rol from usuarios where nombre=@user;";
+                objAccesoDatos.consulta = "select Tipo_Usuario from usuarios where nombre=@user;";
 
                 objAccesoDatos.parametros.Add(new MySqlParameter("@user", user));
                 resultquery = objAccesoDatos.EjecutarCommand(ENUM_EXECUTECOMMAND.SCALAR);
