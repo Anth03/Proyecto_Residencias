@@ -28,110 +28,14 @@ namespace WEB.webservices
         }
 
         [WebMethod(EnableSession = true)]
-        public void registrar(String JsonUser)
-        {
-            UsuarioDAO dao = new UsuarioDAO();
-            Int32 result = 0;
-            try
-            {
-                Usuario objUsuario = null;
-                objUsuario = new JavaScriptSerializer().Deserialize<Usuario>(JsonUser);
-
-                result = dao.registrar(objUsuario.Username, objUsuario.Password, (DATA.COMMON.Roles) objUsuario.Rol);
-                if (result != 0)
-                {
-                    Session.Add(SessionVariables.UsuarioAutenticado, objUsuario.Username);
-                    Session.Add(SessionVariables.UsuarioAutenticadoRol , result);
-                }
-            }
-            catch (Exception e)
-            {
-                throw e;
-            }
-            finally
-            {
-                dao = null;
-            }
-        }
-
-        [WebMethod(EnableSession = true)]
-        public bool actualizar(String jsonPojo)
-        {
-            //if (!((bool)Session["acceso"])) { return String.Empty; }
-
-            bool result = false;
-            Usuario objPojo = null;
-            objPojo = (new JavaScriptSerializer()).Deserialize<Usuario>(jsonPojo); //Sin Newtonsoft
-            try
-            {
-                result = new UsuarioDAO().actualizar(objPojo.Id, objPojo.Nombre, objPojo.Email, objPojo.FechaNacimiento);
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-            return result;
-        }
-
-        [WebMethod(EnableSession = true)]
-        public bool cambiarUserPasswordRol(String jsonPojo)
-        {
-            //if (!((bool)Session["acceso"])) { return String.Empty; }
-
-            bool result = false;
-            Usuario objPojo = null;
-            objPojo = (new JavaScriptSerializer()).Deserialize<Usuario>(jsonPojo); //Sin Newtonsoft
-            try
-            {
-                result = new UsuarioDAO().cambiarUserPasswordRol(objPojo.Id, objPojo.Username, objPojo.Password, (DATA.COMMON.Roles) objPojo.Rol);
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-            return result;
-        }
-
-        [WebMethod(EnableSession = true)]
-        public bool eliminar(int id)
-        {
-            //if (!((bool)Session["acceso"])) { return String.Empty; }
-            bool result = false;
-            try
-            {
-                result = new UsuarioDAO().eliminar(id);
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-            return result;
-        }
-
-        [WebMethod(EnableSession = true)]
-        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
-        public string getTodos()
-        {
-            //if (!((bool)Session["acceso"])) { return String.Empty; }
-
-            String strJSON = "";
-            try
-            {
-                List<Usuario> lstLista = new UsuarioDAO().getTodos();
-                strJSON = (new JavaScriptSerializer()).Serialize(lstLista);
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-            return strJSON;
-        }
-
-        [WebMethod(EnableSession = true)]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
         public string getUno(int id)
         {
-            //if (!((bool)Session["acceso"])) { return String.Empty; }
+            //IMPEDIR ACCESO SI NO HAY AUTENTICACION
+            if (Session[SessionVariables.UsuarioAutenticado] == null || Session[SessionVariables.UsuarioAutenticadoRol] == null)
+            {
+                return String.Empty;
+            }
 
             string strJSON = String.Empty;
             try
@@ -148,6 +52,103 @@ namespace WEB.webservices
             }
 
             return strJSON;
+        }
+
+        [WebMethod(EnableSession = true)]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public string getTodos()
+        {
+            //IMPEDIR ACCESO SI NO HAY AUTENTICACION
+            if (Session[SessionVariables.UsuarioAutenticado] == null || Session[SessionVariables.UsuarioAutenticadoRol] == null)
+            {
+                return String.Empty;
+            }
+
+            String strJSON = "";
+            try
+            {
+                List<Usuario> lstLista = new UsuarioDAO().getTodos();
+                strJSON = (new JavaScriptSerializer()).Serialize(lstLista);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return strJSON;
+        }
+
+
+        [WebMethod(EnableSession = true)]
+        public bool insertar(String JsonUser)
+        {
+            //IMPEDIR ACCESO SI NO HAY AUTENTICACION
+            if (Session[SessionVariables.UsuarioAutenticado] == null || Session[SessionVariables.UsuarioAutenticadoRol] == null)
+            {
+                return false;
+            }
+
+            UsuarioDAO dao = new UsuarioDAO();
+            Int32 result = 0;
+            try
+            {
+                Usuario objPojo = null;
+                objPojo = new JavaScriptSerializer().Deserialize<Usuario>(JsonUser);
+
+                result = dao.insertar(objPojo);
+                return (result > 0);
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+            finally
+            {
+                dao = null;
+            }
+        }
+
+        [WebMethod(EnableSession = true)]
+        public bool actualizar(String jsonPojo)
+        {
+            //IMPEDIR ACCESO SI NO HAY AUTENTICACION
+            if (Session[SessionVariables.UsuarioAutenticado] == null || Session[SessionVariables.UsuarioAutenticadoRol] == null)
+            {
+                return false;
+            }
+
+            bool result = false;
+            Usuario objPojo = null;
+            objPojo = (new JavaScriptSerializer()).Deserialize<Usuario>(jsonPojo); //Sin Newtonsoft
+            try
+            {
+                result = new UsuarioDAO().actualizar(objPojo);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return result;
+        }
+
+        [WebMethod(EnableSession = true)]
+        public bool eliminar(int id)
+        {
+            //IMPEDIR ACCESO SI NO HAY AUTENTICACION
+            if (Session[SessionVariables.UsuarioAutenticado] == null || Session[SessionVariables.UsuarioAutenticadoRol] == null)
+            {
+                return false;
+            }
+
+            bool result = false;
+            try
+            {
+                result = new UsuarioDAO().eliminar(id);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return result;
         }
 
     }
