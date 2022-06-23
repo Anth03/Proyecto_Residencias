@@ -5,9 +5,9 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
-namespace WEB.modulos.usuario.registrar
+namespace WEB.modulos.admin.usuarios
 {
-    public partial class WebForm1 : System.Web.UI.Page
+    public partial class usuario : System.Web.UI.Page
     {
         protected void Page_Load(object sender, EventArgs e)
         {

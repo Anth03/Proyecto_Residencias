@@ -16,9 +16,9 @@
     <script>
         /********CODIGO ESCENCIAL PARA CERRAR SESION*/
         var ws_folder = 'webservices';
-        var ws_usuarios = '/wsUsuarios.asmx'; //specify your service name
+        var ws_usuarios = '/wsAccesoAdmin.asmx'; //specify your service name
         var site = '<%= HttpContext.Current.Request.Url.GetLeftPart(UriPartial.Authority) + ResolveUrl("~/") %>';
-        var strUrl = site + ws_folder + ws_usuarios + "/cerrarAdmin"; //specify your operation.
+        var strUrl = site + ws_folder + ws_usuarios + "/cerrarSesion"; //specify your operation.
 
         function logout() {
             console.log("ADMIN:", "Cerrando Sesion desde MasterPageAdmin");            
@@ -48,7 +48,7 @@
 
 <body>
     <div id="Header" class="jumbotron text-center">            
-            <h1>Plataforma Trayectoria Académica</h1>
+            <h1>Trayectoria académica</h1>
     </div>
 
     <nav class="navbar navbar-default">
@@ -70,7 +70,7 @@
 
                     <li id="mnuModulo2" runat="server"><a href="<%= ResolveClientUrl("~/modulos/nombremodulo2/inicio.aspx")%>" onclick="nothing();"><span class="glyphicon glyphicon-calendar"></span> Modulo 2</a></li>
                     <li id="mnuModuloN" runat="server"><a href="<%= ResolveClientUrl("~/modulos/nombremoduloN/inicio.aspx")%>" onclick="nothing();"><span class="glyphicon glyphicon-calendar"></span> Modulo N</a></li>
-                    <li><a href="<%= ResolveClientUrl("Default.aspx")%>" onclick="logout();"><span class="glyphicon glyphicon-user"></span> Cerrar Sesión</a></li>
+                    <li><a href="<%= ResolveClientUrl("~/default.aspx")%>" onclick="logout();"><span class="glyphicon glyphicon-user"></span> Cerrar Sesión</a></li>
 
                     <li></li>
                 </ul>
@@ -88,7 +88,7 @@
             font-family: Helvetica, sans-serif;
             font-size:9pt;
             margin-bottom: 0px;">
-            Plataforma Treyectoria academica</p>
+            Nombre de la Plataforma</p>
 
          <p
             style="color:#FFF;

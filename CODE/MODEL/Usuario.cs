@@ -7,22 +7,18 @@ namespace MODEL
 {
     public class Usuario
     {
+        public int Id { get; set; }
         public String Username { get; set; }
-        public String Nombre { get; set; }
-        public String Apellido { get; set; }
-        public String Rol { get; set; }
-        public String Carrera { get; set; }
         public String Password { get; set; }
+        public String Rol { get; set; }
 
         public Usuario(){ }
 
-        public Usuario(String username, String nombre, String apellido, String rol, String carrera, String password) {
+        public Usuario(int id, String username, String password, String Rol) {
+            this.Id = id;
             this.Username = username;
-            this.Nombre = nombre;
-            this.Apellido = apellido;
-            this.Rol = rol;
-            this.Carrera = carrera;
             this.Password = password;
+            this.Rol = Rol;
         }
     }
 }

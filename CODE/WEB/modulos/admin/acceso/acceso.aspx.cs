@@ -5,7 +5,7 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
-namespace WEB.modulos.plataformaadmon
+namespace WEB.modulos.admin.acceso
 {
     public partial class acceso : System.Web.UI.Page
     {

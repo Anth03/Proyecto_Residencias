@@ -48,7 +48,7 @@
     <Compile Include="COMMON\AccesoDatosSQL.cs" />
     <Compile Include="COMMON\ConfiguracionServidorSQL.cs" />
     <Compile Include="COMMON\ENUM_ROLES.cs" />
-    <Compile Include="DAOS\AutenticacionDao.cs" />
+    <Compile Include="DAOS\AutenticacionAdminDao.cs" />
     <Compile Include="DAOS\consultas.cs" />
     <Compile Include="DAOS\DaoTrayectoria.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
