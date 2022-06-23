@@ -201,10 +201,6 @@ namespace DATA.ImportarConexion
 
 
 
-
-
-
-
         public void LimpiarTablas()
         {
             AccesoDatosMySQL objAccesoDatos = new AccesoDatosMySQL(false);
@@ -234,13 +230,6 @@ namespace DATA.ImportarConexion
 
         }
 
-
-
-
-
-
-
-      
 
 
         public List<clsMaterias> getMaterias()

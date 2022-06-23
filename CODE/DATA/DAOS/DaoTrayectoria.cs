@@ -13,10 +13,7 @@ namespace DATA.DAOS
 {
     public class DaoTrayectoria
     {
-
-
-
-
+        // Recupera el kardex del alumno
         public List<clsKardex> getKardexAlumno(string NoControl)
         {
 
@@ -136,9 +133,7 @@ namespace DATA.DAOS
         }
 
 
-
-      //cursos
-
+      //Recupera los cursos incritos del alumno
         public List<clsTrayectoriaActualCursos> getCursos(string NoControl)
         {
 
@@ -325,12 +320,7 @@ namespace DATA.DAOS
         }
 
 
-
-
-
-
-        //MAterias cursadas
-
+        //Recupera las materias aprobadas por el alumno
         public List<clsMatAprobadas> getMateriasAprobadas(string NoControl)
         {
 
@@ -394,21 +384,7 @@ namespace DATA.DAOS
         }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+        //Recupera los datos del alumno
         public List<clsAlumnos> getAlumnos(string matricula)
         {
             AccesoDatosMySQL objAccesoDatos = new AccesoDatosMySQL(false);
@@ -542,9 +518,8 @@ namespace DATA.DAOS
             }
         }
 
-
-
-
+        
+        //Recupera el promedio por semestre de un alumno
         public List<clspromedio> getSumaCalf(string NoControl)
         {
             AccesoDatosMySQL objAccesoDatos = new AccesoDatosMySQL(false);
@@ -594,23 +569,16 @@ namespace DATA.DAOS
             }
         }
 
-
-
-
-
+        
+        //Regresa los creditos de la reticula por semestre
         public List<clsCreditosReticula> getReticulaCreditos(string NoControl)
         {
             AccesoDatosMySQL objAccesoDatos = new AccesoDatosMySQL(false);
             List<clsCreditosReticula> Reticula = new List<clsCreditosReticula>();
             try
             {
-
-
-
-               
-
-
-                objAccesoDatos.consulta = "SELECT a.PES_CLAVE,a.semestre_requerido, SUM(a.CREDITOS_MATERIA) as Creditos FROM vw_reticula_materias a inner join vw_reticula_alumnos_academico p WHERE a.PES_CLAVE = p.pes_Clave and matricula = '" + NoControl + "'" + "and(a.moe_Clave = 0 or a.moe_Clave = p.moe_Clave)  GROUP BY PES_CLAVE, semestre_requerido; ";
+                //objAccesoDatos.consulta = "SELECT a.PES_CLAVE,a.semestre_requerido, SUM(a.CREDITOS_MATERIA) as Creditos FROM vw_reticula_materias a inner join vw_reticula_alumnos_academico p WHERE a.PES_CLAVE = p.pes_Clave and matricula = '" + NoControl + "'" + "and(a.moe_Clave = 0 or a.moe_Clave = p.moe_Clave)  GROUP BY PES_CLAVE, semestre_requerido; ";
+                objAccesoDatos.consulta = "CALL Materias_reticula('" + NoControl + "');";
                 MySqlDataReader reader = (MySqlDataReader)objAccesoDatos.EjecutarCommand(ENUM_EXECUTECOMMAND.READER);
                 if (reader.HasRows)
                 {
@@ -661,13 +629,8 @@ namespace DATA.DAOS
             }
         }
 
-        
 
-
-
-
-
-
+        //Recupera el numero de creditos obtenidos por el alumno durante cada semestre
         public List<clsCreditosContabilizados> getCreditosContabilizados(string NoControl)
         {
             AccesoDatosMySQL objAccesoDatos = new AccesoDatosMySQL(false);
@@ -715,9 +678,8 @@ namespace DATA.DAOS
             }
         }
 
-
-
-
+        
+        //Recupera el numero de creditos totales por semestre
         public List<clsCreditosContabilizados> getCreditosContabilizados_totales(string NoControl)
         {
             AccesoDatosMySQL objAccesoDatos = new AccesoDatosMySQL(false);
@@ -764,27 +726,9 @@ namespace DATA.DAOS
                 objAccesoDatos.CerrarConexion();
             }
         }
+        
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+        //Recupera el numero de repeticiones totales durante la carrera
         public List<clsAcumuladosyPendientes> getRepeacumulada(string matricula)
         {
             AccesoDatosMySQL objAccesoDatos = new AccesoDatosMySQL(false);
@@ -824,18 +768,7 @@ namespace DATA.DAOS
         }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
+        //Recupera el numero de repes por pasar
         public List<clsAcumuladosyPendientes> getPendientes(string matricula)
         {
             AccesoDatosMySQL objAccesoDatos = new AccesoDatosMySQL(false);
@@ -875,8 +808,7 @@ namespace DATA.DAOS
         }
 
 
-
-
+        //Recupera el numero de especiales totales durante la carrera
         public List<clsAcumuladosyPendientes> getEspecialesAcumuladas(string matricula)
         {
             AccesoDatosMySQL objAccesoDatos = new AccesoDatosMySQL(false);
@@ -916,10 +848,7 @@ namespace DATA.DAOS
         }
 
 
-
-
-
-
+        //Recupera el numero de especiales por pasar
         public List<clsAcumuladosyPendientes> getEspPendientes(string matricula)
         {
             AccesoDatosMySQL objAccesoDatos = new AccesoDatosMySQL(false);
@@ -957,9 +886,6 @@ namespace DATA.DAOS
                 objAccesoDatos.CerrarConexion();
             }
         }
-
-
-
 
     }
 }

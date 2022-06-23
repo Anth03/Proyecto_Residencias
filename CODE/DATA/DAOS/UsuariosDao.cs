@@ -114,13 +114,13 @@ namespace DATA.DAOS
                     while (reader.Read())
                     {
                         Usuario usr = new Usuario();
-                        usr.Id = !reader.IsDBNull(reader.GetOrdinal("id")) ? reader.GetInt32("id") : 0;
+                        //usr.Id = !reader.IsDBNull(reader.GetOrdinal("id")) ? reader.GetInt32("id") : 0;
                         usr.Username = !reader.IsDBNull(reader.GetOrdinal("username")) ? reader.GetString("username") : String.Empty;
                         usr.Nombre = !reader.IsDBNull(reader.GetOrdinal("nombre")) ? reader.GetString("nombre") : String.Empty;
                         usr.Password = !reader.IsDBNull(reader.GetOrdinal("password")) ? reader.GetString("password") : String.Empty;
-                        usr.Email = !reader.IsDBNull(reader.GetOrdinal("email")) ? reader.GetString("email") : String.Empty;
-                        usr.FechaNacimiento = !reader.IsDBNull(reader.GetOrdinal("fecha_nacimiento")) ? reader.GetDateTime("fecha_nacimiento") : new DateTime();
-                        usr.Rol = !reader.IsDBNull(reader.GetOrdinal("rol")) ? reader.GetInt32("rol") : 0;
+                        //usr.Email = !reader.IsDBNull(reader.GetOrdinal("email")) ? reader.GetString("email") : String.Empty;
+                        //usr.FechaNacimiento = !reader.IsDBNull(reader.GetOrdinal("fecha_nacimiento")) ? reader.GetDateTime("fecha_nacimiento") : new DateTime();
+                        //usr.Rol = !reader.IsDBNull(reader.GetOrdinal("rol")) ? reader.GetInt32("rol") : 0;
                         lstObjetos.Add(usr);
                     }
                 }
@@ -141,7 +141,7 @@ namespace DATA.DAOS
                 objAccesoDatos.parametros.Add(new MySqlParameter("@id", id));
                 MySqlDataReader reader = (MySqlDataReader)objAccesoDatos.EjecutarCommand(ENUM_EXECUTECOMMAND.READER);
                 if (reader.Read())
-                    pojo = new Usuario(reader.GetInt16("id"), reader.GetString("username"), reader.GetString("nombre"), reader.GetString("password"), reader.GetString("email"), reader.GetDateTime("fecha_nacimiento"), reader.GetInt32("rol"));
+                    pojo = new Usuario();
             }
             finally
             {
