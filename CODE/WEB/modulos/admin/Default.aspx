@@ -38,7 +38,7 @@
                     </a>
                 </div>
             </div>
-            <div class="col-sm-4">
+<%--            <div class="col-sm-4">
                 <div id="accesoOtroModulo" runat="server" class="thumbnail" >
                     <a href="../nombreModulo/inicio.aspx">
                     <img src="<%= ResolveClientUrl("~/imgs/admin-usuarios.png")%>" alt="Otro módulo" style="max-width:150px;">
@@ -49,7 +49,46 @@
                     </a>
                 </div>
             </div>
+            <div class="col-sm-2"></div>--%>
+        </div>
+
+        <div class="row text-center">
             <div class="col-sm-2"></div>
+            <div class="col-sm-4">
+                <div id="Div2" runat="server" class="thumbnail">
+                    <a href="../trayindividual/trayectoriaindividual.aspx">
+                    <img src="<%= ResolveClientUrl("~/imgs/admin-usuarios.png")%>" alt="Trayectoria Individual" style="max-width:150px;">
+                    <h4><strong>Trayectoria Individual</strong></h4>
+                    <div class="alert alert-info">
+                        Módulo que permite revisar la trayectoria individual de un alumno especifico.
+                    </div>
+                    </a>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div id="Div3" runat="server" class="thumbnail" >
+    
+                    <a href="../BDimport/bd_import.aspx">
+                    <img src="<%= ResolveClientUrl("~/imgs/admin-usuarios.png")%>" alt="Trayectoria Generacional" style="max-width:150px;">
+                    <h4><strong>Trayectoria Generacional</strong></h4>
+                    <div class="alert alert-info">
+                         Módulo que permite revisar la trayectoria generacional por carrera.
+                    </div>
+                    </a>
+                </div>
+            </div>
+<%--            <div class="col-sm-4">
+                <div id="accesoOtroModulo" runat="server" class="thumbnail" >
+                    <a href="../nombreModulo/inicio.aspx">
+                    <img src="<%= ResolveClientUrl("~/imgs/admin-usuarios.png")%>" alt="Otro módulo" style="max-width:150px;">
+                    <h4><strong>Otro módulo</strong></h4>
+                    <div class="alert alert-info">
+                        Módulo que permite ...
+                    </div>
+                    </a>
+                </div>
+            </div>
+            <div class="col-sm-2"></div>--%>
         </div>
         <h4>algo</h4>
         

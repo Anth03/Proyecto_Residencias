@@ -63,7 +63,7 @@
             </Services>
         </asp:ScriptManager>
         <div id="opciones" class="container-fluid text-center bg-grey" style="background: none;">
-            <h2><strong>Trayectoria individual</strong></h2>
+            <h2><strong>Trayectoria Individual</strong></h2>
             <br />
             <br />
             <div class="container">
@@ -92,7 +92,7 @@
             </div>
             <p>&nbsp;</p>
             <p></p>
-            <h4 style="text-align: left"><strong>Informacion Academica</strong></h4>
+            <h4 style="text-align: left"><strong>Información academica</strong></h4>
             <hr class="new1">
             <div class="container-fluid">
                 <div class="col-xs-4">
@@ -122,15 +122,15 @@
                             </div>
                         </div>
                         <div class="form-group">
-                            <label class="col-sm-4 control-label">Cr. Min/Sem:</label>
+                            <label class="col-sm-4 control-label">Créditos mín./Semestre:</label>
                             <div class="col-sm-8">
-                                <input readonly="readonly" style="text-align: center;" type="text" class="form-control" id="txtMinSem" aria-describedby="Créditos minimos" placeholder="Cr. Min/Sem:">
+                                <input readonly="readonly" style="text-align: center;" type="text" class="form-control" id="txtMinSem" aria-describedby="Créditos minimos" placeholder="Créditos mínimos por semestre:">
                             </div>
                         </div>
                         <div class="form-group">
-                            <label class="col-sm-4 control-label">Cr.Max/Sem:</label>
+                            <label class="col-sm-4 control-label">Créditos máx./Semestre:</label>
                             <div class="col-sm-8">
-                                <input readonly="readonly" style="text-align: center;" type="text" class="form-control" id="txtMaxSem" aria-describedby="Créditos maximo" placeholder="Cr. Max/Sem:">
+                                <input readonly="readonly" style="text-align: center;" type="text" class="form-control" id="txtMaxSem" aria-describedby="Créditos maximo" placeholder="Créditos máximos por semestre:">
                             </div>
                         </div>
                     </div>
@@ -138,27 +138,27 @@
                 <div class="col-xs-4">
                     <div class="form-horizontal">
                         <div class="form-group">
-                            <label class="col-sm-4 control-label">Inscrito Vigente:</label>
+                            <label class="col-sm-4 control-label">Inscrito vigente:</label>
                             <div class="col-sm-8">
-                                <input readonly="readonly" style="text-align: center;" type="text" class="form-control" id="txtinscrtoVigente" aria-describedby="InscrtoVigente" placeholder="Inscrito Vigente">
+                                <input readonly="readonly" style="text-align: center;" type="text" class="form-control" id="txtinscrtoVigente" aria-describedby="InscrtoVigente" placeholder="Inscrito vigente">
                             </div>
                         </div>
                         <div class="form-group">
-                            <label class="col-sm-4 control-label">Semestre Actual:</label>
+                            <label class="col-sm-4 control-label">Semestre actual:</label>
                             <div class="col-sm-8">
-                                <input readonly="readonly" style="text-align: center;" type="text" class="form-control" id="txtsemestreActual" aria-describedby="semestreActual" placeholder="Semestre Actual">
+                                <input readonly="readonly" style="text-align: center;" type="text" class="form-control" id="txtsemestreActual" aria-describedby="semestreActual" placeholder="Semestre actual">
                             </div>
                         </div>
                         <div class="form-group">
-                            <label class="col-sm-4 control-label">Sem. Terminados:</label>
+                            <label class="col-sm-4 control-label">Semestres terminados:</label>
                             <div class="col-sm-8">
-                                <input readonly="readonly" style="text-align: center;" type="text" class="form-control" id="txtsemTerminados" aria-describedby="semTerminados" placeholder="Semestres Terminados">
+                                <input readonly="readonly" style="text-align: center;" type="text" class="form-control" id="txtsemTerminados" aria-describedby="semTerminados" placeholder="Semestres terminados">
                             </div>
                         </div>
                         <div class="form-group">
-                            <label class="col-sm-4 control-label">Sem. Disponibles:</label>
+                            <label class="col-sm-4 control-label">Semestres disponibles:</label>
                             <div class="col-sm-8">
-                                <input readonly="readonly" style="text-align: center;" type="text" class="form-control" id="txtsemDisponibles" aria-describedby="semDisponibles" placeholder="Semestres Disponibles">
+                                <input readonly="readonly" style="text-align: center;" type="text" class="form-control" id="txtsemDisponibles" aria-describedby="semDisponibles" placeholder="Semestres disponibles">
                             </div>
                         </div>
                     </div>
@@ -176,9 +176,9 @@
             <div style="text-align: center;" class="table-responsive">
                 <table border="1" style="margin: 0 auto;" class="table table-bordered" id="table2"></table>
             </div>
-            <h4 style="text-align: left"><strong>Trayectoria Actual</strong></h4>
+            <h4 style="text-align: left"><strong>Trayectoria actual</strong></h4>
             <hr class="new1">
-            <div class="hr-sect">Desempeño en el sem. inscrito</div>
+            <div class="hr-sect">Desempeño en el semestre inscrito</div>
             <img id="loadinchange" src="../BDimport/imgs/loading.gif" />
 
             <div style="text-align: center;" class="table-responsive" id="imgaoultar">
@@ -317,12 +317,12 @@
                     </tr>
                 </table>
             </div>
-            <div class="hr-sect">Avance en la reticula a la fecha</div>
+            <div class="hr-sect">Avance en la retícula a la fecha</div>
             <img id="loadinchange2" src="../BDimport/imgs/loading.gif" />
             <div style="text-align: center;" class="table-responsive" id="imgaoultar2">
                 <table border="1" style="margin: 0 auto; text-align: center;" class="table table-bordered" id="tblReticula">
                     <tr>
-                        <td style="width: 300px; word-wrap: break-word; text-align: center;">Créditos programados en la reticula</td>
+                        <td style="width: 300px; word-wrap: break-word; text-align: center;">Créditos programados en la retícula</td>
                         <td>
                             <input readonly="readonly" style="text-align: center;" type="text" class="form-control" id="RetProg1"></td>
                         <td>
@@ -411,7 +411,7 @@
                             <input readonly="readonly" style="text-align: center;" type="text" class="form-control" id="Ret13"></td>
                     </tr>
                     <tr>
-                        <td style="width: 300px; word-wrap: break-word; text-align: center;">%Cred. Contabilizados/programados</td>
+                        <td style="width: 300px; word-wrap: break-word; text-align: center;">% Créditos contabilizados/programados</td>
                         <td>
                             <input readonly="readonly" style="text-align: center;" type="text" class="form-control" id="Cont1"></td>
                         <td>
@@ -448,7 +448,7 @@
 
                 <table border="1" style="margin: 0 auto; text-align: center;" class="table table-bordered" id="tblporcentaje">
                     <tr>
-                        <td style="width: 300px; word-wrap: break-word; text-align: center;">%Cred. Programados/Total en carrera</td>
+                        <td style="width: 300px; word-wrap: break-word; text-align: center;">% Créditos programados/total en la carrera</td>
                         <td>
                             <input readonly="readonly" style="text-align: center;" type="text" class="form-control" id="TotalCarrera1"></td>
                         <td>
@@ -477,7 +477,7 @@
                             <input readonly="readonly" style="text-align: center;" type="text" class="form-control" id="TotalCarrera13"></td>
                     </tr>
                     <tr>
-                        <td style="width: 300px; word-wrap: break-word; text-align: center;">%Cred. Contablizados/Total en carrera
+                        <td style="width: 300px; word-wrap: break-word; text-align: center;">% Créditos contablizados/total en la carrera
                         </td>
                         <td>
                             <input readonly="readonly" style="text-align: center;" type="text" class="form-control" id="ContabiTotal1"></td>
@@ -520,13 +520,13 @@
                                 </div>
 
                                 <div class="form-group">
-                                    <label class="col-sm-8 control-label">Promedio de créditos Prog/Sem:</label>
+                                    <label class="col-sm-8 control-label">Promedio de créditos prog/sem:</label>
                                     <div class="col-sm-4">
                                         <input readonly="readonly" style="text-align: center;" type="text" class="form-control" id="txtPrmProgSem" aria-describedby="añoIngreso">
                                     </div>
                                 </div>
                                 <div class="form-group">
-                                    <label class="col-sm-8 control-label">Max. especiales permitidas:</label>
+                                    <label class="col-sm-8 control-label">Máx. de especiales permitidas:</label>
                                     <div class="col-sm-4">
                                         <input readonly="readonly" style="text-align: center;" type="text" class="form-control" id="txtMaxEspeciales" aria-describedby="añoIngreso">
                                     </div>
@@ -542,7 +542,7 @@
                                     </div>
                                 </div>
                                 <div class="form-group">
-                                    <label class="col-sm-8 control-label">Prom. Cr/Sem Disponible:</label>
+                                    <label class="col-sm-8 control-label">Promedio de créd./sem. disponibles:</label>
                                     <div class="col-sm-4">
                                         <input readonly="readonly" style="text-align: center;" type="text" class="form-control" id="txtPrmCrSem" aria-describedby="carrera">
                                     </div>
@@ -554,13 +554,13 @@
                                     </div>
                                 </div>
                                 <div class="form-group">
-                                    <label class="col-sm-8 control-label">Situacion de Rezago:</label>
+                                    <label class="col-sm-8 control-label">Situacion de rezago:</label>
                                     <div class="col-sm-4">
                                         <input readonly="readonly" style="text-align: center;" type="text" class="form-control" id="txtSituacionRezago" aria-describedby="añoIngreso">
                                     </div>
                                 </div>
                                 <div class="form-group">
-                                    <label class="col-sm-8 control-label">Terminacion de Carrera:</label>
+                                    <label class="col-sm-8 control-label">Terminacion de carrera:</label>
                                     <div class="col-sm-4">
                                         <input readonly="readonly" style="text-align: center;" type="text" class="form-control" id="txtTermCarrera" aria-describedby="añoIngreso">
                                     </div>
@@ -622,7 +622,7 @@
             <h4 style="text-align: left"><strong>Gráfica desempeño por créditos.</strong></h4>
             <hr class="new1">
 
-            <h4>Porcentaje de creditos</h4>
+            <h4>Porcentaje de créditos</h4>
             <div class="container">
                 <div class="row">
                     <div class="col-md-1">
