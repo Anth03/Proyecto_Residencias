@@ -51,7 +51,7 @@
 
 <body>
     <div id="Header" class="jumbotron text-center">            
-            <h1>Encabezado de la plataforma</h1>
+            <h1>Plataforma Trayectoria Académica</h1>
     </div>
 
     <nav class="navbar navbar-default">
@@ -66,7 +66,7 @@
             </div>
             <div class="collapse navbar-collapse" id="myNavbar">
                 <ul class="nav navbar-nav navbar-right">
-                    <li><a href="<%= ResolveClientUrl("Default.aspx")%>"><span class="glyphicon glyphicon-home"></span> Inicio</a></li>
+                    <li><a href="<%= ResolveClientUrl("~/modulos/admin/default.aspx")%>"><span class="glyphicon glyphicon-home"></span> Inicio</a></li>
                     <li id="mnuModulo1" runat="server"><a href="<%= ResolveClientUrl("~/modulos/users/nombremodulo1/nombremodulo1.aspx")%>" onclick="nothing();"><span class="glyphicon glyphicon-calendar"></span> Modulo 1</a></li>
                     <li id="mnuModulo2" runat="server"><a href="<%= ResolveClientUrl("~/modulos/users/nombremodulo2/nombremodulo2.aspx")%>" onclick="nothing();"><span class="glyphicon glyphicon-calendar"></span> Modulo 2</a></li>
                     <li id="mnuModuloN" runat="server"><a href="<%= ResolveClientUrl("~/modulos/users/nombremoduloN/nombremoduloN.aspx")%>" onclick="nothing();"><span class="glyphicon glyphicon-calendar"></span> Modulo N</a></li>
@@ -87,7 +87,7 @@
             font-family: Helvetica, sans-serif;
             font-size:9pt;
             margin-bottom: 0px;">
-            Nombre de la Plataforma</p>
+            Plataforma Treyectoria academica</p>
 
          <p
             style="color:#FFF;

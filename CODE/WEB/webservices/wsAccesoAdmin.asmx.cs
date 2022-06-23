@@ -1,30 +1,26 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 using System.Web.Services;
 
-using MODEL;
 using DATA.DAOS;
 using DATA.COMMON;
 
 namespace WEB.webservices
 {
     /// <summary>
-    /// Descripción breve de wsAcceso
+    /// Descripción breve de wsAccesoAdmin
     /// </summary>
     [WebService(Namespace = "http://tempuri.org/")]
     [WebServiceBinding(ConformsTo = WsiProfiles.BasicProfile1_1)]
     [System.ComponentModel.ToolboxItem(false)]
     // Para permitir que se llame a este servicio web desde un script, usando ASP.NET AJAX, quite la marca de comentario de la línea siguiente. 
-    //[System.Web.Script.Services.ScriptService]
-    public class wsAcceso : System.Web.Services.WebService
+    [System.Web.Script.Services.ScriptService]
+    public class wsAccesoAdmin : System.Web.Services.WebService
     {
 
         [WebMethod(EnableSession = true)]
         public bool autenticar(string user, string pass)
         {
-            AutenticacionDao dao = new AutenticacionDao();
+            AutenticacionAdminDao dao = new AutenticacionAdminDao();
             Roles result = Roles.NINGUNO;
             try
             {
@@ -62,5 +58,6 @@ namespace WEB.webservices
             }
 
         }
+
     }
 }

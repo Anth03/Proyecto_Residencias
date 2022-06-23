@@ -7,19 +7,19 @@
 // </generado automáticamente>
 //------------------------------------------------------------------------------
 
-namespace WEB.modulos.usuario.registrar {
+namespace WEB.modulos.admin.usuarios {
     
     
-    public partial class WebForm1 {
+    public partial class usuario {
         
         /// <summary>
-        /// Control frmRegistro.
+        /// Control frm.
         /// </summary>
         /// <remarks>
         /// Campo generado automáticamente.
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlForm frmRegistro;
+        protected global::System.Web.UI.HtmlControls.HtmlForm frm;
         
         /// <summary>
         /// Control sm1.
@@ -29,14 +29,5 @@ namespace WEB.modulos.usuario.registrar {
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.ScriptManager sm1;
-        
-        /// <summary>
-        /// Control DropDownList1.
-        /// </summary>
-        /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList DropDownList1;
     }
 }

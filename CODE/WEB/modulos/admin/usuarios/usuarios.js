@@ -1,63 +1,105 @@
-﻿
+﻿var bsDataTable;
 
-var config = "../../../config.js";
-$.getScript(config, function () {
-    //console.log("Script global loaded but not necessarily executed.");
-    //console.log('So we can use constants like SITE_URL: ' + CONFIG.get('SITE_URL'));
-
-    var ws_folder = '/webservices';
-    var ws_usuarios = '/wsUsuarios.asmx'; //specify your service name
-
-    $(document).ready(function () {
-        $.ajax({
-            type: "POST",
-            url: CONFIG.get('SITE_URL') + ws_folder + ws_usuarios + "/getTodos", //specify your operation.
-            contentType: "application/json; charset=utf-8",
-            dataType: "json",
-            success: OnSuccessCall,
-            error: OnErrorCall
-        });
-    });
-
-    function OnSuccessCall(response) {
-        //console.log("ITSUR-ADMISION:", response.d);
-
-        var dataSet = JSON.parse(response.d);
-
-        if (dataSet) { //Si hay datos entonces...
-            $('#example').dataTable({
-                data: dataSet,
-                columns: [
-                    { title: "Id", data: "Id", render: $.fn.dataTable.render.number() }, //use of render can help mitigate XSS attacks (https://datatables.net/manual/security)
-                    { title: "Nombre", data: "Nombre", render: $.fn.dataTable.render.text() },
-                    { title: "Contraseña", data: "Password", render: $.fn.dataTable.render.text() },
-                    { title: "Email", data: "Email", render: $.fn.dataTable.render.text() },
-                    {
-                        title: "Fecha Nacimiento",
-                        data: "FechaNacimiento",
-                        render: function (data, type, row) { //use of render can help to give an specific data format (https://datatables.net/manual/data/renderers)
-                            var birthday = new Date(parseInt(row.FechaNacimiento.replace('/Date(', '')));
-                            return birthday.toUTCString();
-                        }
-                    },
-                    { title: "Rol", data: "Rol", render: $.fn.dataTable.render.text() },
-                    {
-                        title: "Edad",
-                        data: null,
-                        render: function (data, type, row) {  //use of render can help to give calculate new data (https://datatables.net/manual/data/renderers)
-                            var birthday = new Date(parseInt(data.FechaNacimiento.replace('/Date(', '')));
-                            return ~~((Date.now() - birthday) / (31557600000));
-                        }
-                    }
-                ],
-                "language": {
-                    "url": "../../../Content/jquery.dataTables_i18n.spanish.json"
-                }
-            });
-        } 
-    }
-    function OnErrorCall(response) {
-        $("#content").text(response.status + " " + response.statusText);
-    }
-
+$(document).ready(function () {
+    $.when(inicializarDataTable())
+        .then(cargarDatos());
 });
+
+function inicializarDataTable() {
+    bsDataTable = $('#listado').DataTable({
+        columns: [
+            { title: "Id", data: "Id", render: $.fn.dataTable.render.number() }, //use of render can help mitigate XSS attacks (https://datatables.net/manual/security)
+            { title: "Username", data: "Username", render: $.fn.dataTable.render.text() },
+            { title: "Rol", data: "Rol", render: $.fn.dataTable.render.text() },
+            {
+                title: '', data: null, render: function (data, type, row) {
+                    if (data.Rol != "SISTEMA") {
+                        return '<div class="row justify-content-center">' +
+                            '<button type="button" class="btn btn-primary btn-xs " onclick="onEditar(' + data.Id + ')" title="Editar"><i class="glyphicon glyphicon-edit" aria-hidden="true"></i> Editar</button> ' +
+                            '<button type="button" class="btn btn-danger btn-xs " onclick="onEliminar(' + data.Id + ',\'' + data.Username + '\')" title="Eliminar"><i class="glyphicon glyphicon-trash" aria-hidden="true"></i> Eliminar</button>' +
+                            '</div>';
+                    } else
+                        return "";
+                }
+            }
+        ],
+        language: {
+            processing: "Procesando...",
+            lengthMenu: "Mostrar _MENU_ registros",
+            zeroRecords: "No se encontraron resultados",
+            emptyTable: "Ningún dato disponible en esta tabla",
+            info: "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+            infoEmpty: "Mostrando registros del 0 al 0 de un total de 0 registros",
+            infoFiltered: "(filtrado de un total de _MAX_ registros)",
+            infoPostFix: "",
+            search: "Buscar:",
+            url: "",
+            infoThousands: ",",
+            loadingRecords: "Cargando...",
+            paginate: {
+                first: "Primero",
+                last: "Último",
+                next: "Siguiente",
+                previous: "Anterior"
+            }
+        }
+    });
+}
+
+function cargarDatos() {
+    WEB.webservices.wsUsuarios.getTodos(
+        function OnSuccess(response) {
+            //var datos = [{ "Id": 1, "Nombre": "Fernando J. Martínez L.", "Password": "******", "Email": "fj.martinez@itsur.edu.mx", "Rol": "Administrador" }, { "Id": 2, "Nombre": "Luis Germán Gtz. Torres", "Password": "******", "Email": "licgerman@itsur.edu.mx", "Rol": "Analista" }];
+            var datos = JSON.parse(response);
+            bsDataTable.clear();
+            bsDataTable.rows.add(datos).draw();
+        },
+        function OnError(response) {
+            jError('Lo sentimos! Ocurrió un error al intentar recuperar datos.', 'Error durante la operación');
+            console.log(response.status + " " + response.statusText);
+        }
+   );
+}
+
+function onInsertar() {
+    location.replace("usuario.aspx");
+}
+
+function onEditar(id) {
+    //Configurar Form para petición (el form debe existir en el html)
+    var form = $('#frm');
+    form.attr("method", "post"); //Metodo http a elegir
+    form.attr("action", "usuario.aspx");  //Página destino
+
+    //Configurar campo(s) a pasar
+    var field = $('<input></input>');
+    field.attr("type", "hidden");
+    field.attr("name", "Id");
+    field.attr("value", id);
+    form.append(field);
+
+    //Hacer el envío
+    form.submit();
+}
+
+function onEliminar(id, info) {
+    jConfirm('El usuario: <b>' + info + '</b> será removido.<br /> ¿Estás seguro de eliminarlo?', "Confirmación", function (result) {
+        if (result) {
+            WEB.webservices.wsUsuarios.eliminar(id, 
+                function onDeleteSucceed(result) {
+                    if (eval(result) == true) {
+                        jSuccess('El usuario ha sido removido con éxito.', "Mensaje Informativo", function () {
+                            cargarDatos();
+                        });
+                    } else {
+                        jError('Lo sentimos! Ocurrió un error al intentar eliminar el registro.', 'Error durante la operación');
+                        console.log(result);
+                    }
+                },
+                function OnError(response) {
+                    jError('Lo sentimos! Ocurrió un error al intentar eliminar el registro.', 'Error durante la operación');
+                    console.log(response.status + " " + response.statusText);
+                });
+        }
+    });
+}

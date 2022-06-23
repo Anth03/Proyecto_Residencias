@@ -13,6 +13,12 @@ namespace WEB
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+            //REDIRIGIR A LA PAGINA PRINCIPAL SI NO HAY AUTENTICACION
+            if (Session[SessionVariables.UsuarioAutenticado] == null)
+            {
+                Response.Redirect(Page.ResolveUrl("~/"), true);
+            }
+
             /* COMENTADO TEMPORALMENTE PARA FACILITAR EL DESARROLLO
             String user = Convert.ToString(Session[SessionVariables.UsuarioAutenticadoAdmin]);
             String rol = Convert.ToString(Session[SessionVariables.UsuarioAutenticadoAdminRol]);

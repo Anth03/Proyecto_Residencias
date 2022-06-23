@@ -14,7 +14,8 @@ namespace DATA.COMMON
     public enum Roles
     {
         NINGUNO,
-        USUARIO,
-        ADMINISTRADOR
+        APOYO,
+        ADMINISTRADOR,
+        SISTEMA
     };
 }

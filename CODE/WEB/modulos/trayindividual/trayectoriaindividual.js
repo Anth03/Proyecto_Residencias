@@ -98,24 +98,24 @@ function cargarDatos(datos)
                 { width: "2%", targets: [13] },
                 { width: "2%", targets: [14] } ],
             columns: [
-            { title: "Clave.", data: "pCve", render: $.fn.dataTable.render.text() },
+            { title: "Clave", data: "pCve", render: $.fn.dataTable.render.text() },
             { title: "Oficial", data: "pOficial", render: $.fn.dataTable.render.text() },
            { title: "Materia", data: "pMateria", render: $.fn.dataTable.render.text() },
              { title: "Créditos", data: "pCdts", render: $.fn.dataTable.render.text() },
                { title: "Calificación", data: "pCalif", render: $.fn.dataTable.render.text() },
                 { title: "Acreditación", data: "pAcreditacion", render: $.fn.dataTable.render.text() },
 
-            { title: "Sem \n 1era", data: "pSemestrePrimera", render: $.fn.dataTable.render.text() },
-           { title: "Periodo \n 1era", data: "pPeriodoPrimera", render: $.fn.dataTable.render.text() },
+            { title: "Semestre\n 1era", data: "pSemestrePrimera", render: $.fn.dataTable.render.text() },
+           { title: "Periodo\n 1era", data: "pPeriodoPrimera", render: $.fn.dataTable.render.text() },
              { title: "Año \n 1era", data: "pAnioPrimera", render: $.fn.dataTable.render.text() },
 
-               { title: "Sem \n 2da", data: "pSemestreSegunda", render: $.fn.dataTable.render.text() },
-                { title: "Periodo \n 2da", data: "pPeriodoSegunda", render: $.fn.dataTable.render.text() },
+               { title: "Semestre\n 2da", data: "pSemestreSegunda", render: $.fn.dataTable.render.text() },
+                { title: "Periodo\n 2da", data: "pPeriodoSegunda", render: $.fn.dataTable.render.text() },
             { title: "Año \n 2da", data: "pAnioSegunda", render: $.fn.dataTable.render.text() },
 
-           { title: "Sem \n 3era", data: "pSemestreTercera", render: $.fn.dataTable.render.text() },
-             { title: "Periodo \n 3era", data: "pPeriodoTercera", render: $.fn.dataTable.render.text() },
-               { title: "Año \n 3era", data: "pAnioTercera", render: $.fn.dataTable.render.text() }
+           { title: "Semestre\n 3era", data: "pSemestreTercera", render: $.fn.dataTable.render.text() },
+             { title: "Periodo\n 3era", data: "pPeriodoTercera", render: $.fn.dataTable.render.text() },
+               { title: "Año\n 3era", data: "pAnioTercera", render: $.fn.dataTable.render.text() }
             ],
             "language": {
                 "url": "../../../Content/jquery.dataTables_i18n.spanish.json"
@@ -150,12 +150,18 @@ function cargarListaAlumnos(matricula) {
                 $("#txtañoIngreso").val(datos[0].pAnio_ingreso);
                 if (datos[0].pEstatus_alu=="VI") {
                     $("#txtinscrtoVigente").val("Vigente"); 
-                } if (datos[0].pEstatus_alu == "EG") {
+                }
+                if (datos[0].pEstatus_alu == "EG") {
                     $("#txtinscrtoVigente").val("Egresado");
-                    $("#txtsemTerminados").val(datos[0].pSem_actual_alu );
-                } else {
+                    $("#txtsemTerminados").val(datos[0].pSem_actual_alu);
+
+                } else if(datos[0].pEstainscrito == 'N') {
+                    $("#txtsemTerminados").val(datos[0].pSem_actual_alu);
+
+                }else{
                     $("#txtsemTerminados").val(datos[0].pSem_actual_alu - 1);
                 }
+
                 if (datos[0].pEstatus_alu == "BD") {
                     $("#txtinscrtoVigente").val("Baja Definitiva");
                 }
@@ -487,8 +493,6 @@ function resta() {
 //metodo para calcular el promedio de cada semestre
 function CargarPromedio(matricula) {
     WEB.webservices.wsTrayectoriaIndividual.SumaPromedio(matricula, function (result) {
-
-
         var Materia1 = document.getElementById("Csem1").value;
 
         var Materia2 = document.getElementById("Csem2").value;
@@ -1159,20 +1163,18 @@ function semaforo(x) {
 
     var estadodelalumno = document.getElementById("txtinscrtoVigente").value;
 
-
     if (estadodelalumno == "Egresado") {
         $("#txtEstado").val("NORMAL");
         $("#txtSituacionRezago").val("No");
         $("#txtTermCarrera").val("Finalizo");
-        document.getElementById('txtEstado').style.backgroundColor = 'rgba(33, 211, 0, 0.75)';
-        document.getElementById('txtEstado').style.color = 'white';
-        document.getElementById('txtSituacionRezago').style.backgroundColor = 'rgba(33, 211, 0, 0.75)';
-        document.getElementById('txtSituacionRezago').style.color = 'white';
-        document.getElementById('txtTermCarrera').style.backgroundColor = 'rgba(33, 211, 0, 0.75)';
-        document.getElementById('txtTermCarrera').style.color = 'white';
+        document.getElementById('txtEstado').style.backgroundColor = 'rgba(89, 187, 89)';
+        document.getElementById('txtEstado').style.color = 'black';
+        document.getElementById('txtSituacionRezago').style.backgroundColor = 'rgba(89, 187, 89)';
+        document.getElementById('txtSituacionRezago').style.color = 'black';
+        document.getElementById('txtTermCarrera').style.backgroundColor = 'rgba(89, 187, 89)';
+        document.getElementById('txtTermCarrera').style.color = 'black';
+
     } else {
-
-
         var promediodecreditos = document.getElementById("txtPrmCrSem").value;
         var promedioprogramado = document.getElementById("txtPrmProgSem").value;
 
@@ -1180,48 +1182,40 @@ function semaforo(x) {
         console.log(promedioprogramado);
 
 
-
         if (promediodecreditos <= promedioprogramado && x < 3) {
             $("#txtEstado").val("NORMAL");
             $("#txtSituacionRezago").val("No");
             $("#txtTermCarrera").val("Posible");
-            document.getElementById('txtEstado').style.backgroundColor = 'rgba(33, 211, 0, 0.75)';
-            document.getElementById('txtEstado').style.color = 'white';
-            document.getElementById('txtSituacionRezago').style.backgroundColor = 'rgba(33, 211, 0, 0.75)';
-            document.getElementById('txtSituacionRezago').style.color = 'white';
-            document.getElementById('txtTermCarrera').style.backgroundColor = 'rgba(33, 211, 0, 0.75)';
-            document.getElementById('txtTermCarrera').style.color = 'white';
+            document.getElementById('txtEstado').style.backgroundColor = 'rgba(89, 187, 89)';
+            document.getElementById('txtEstado').style.color = 'black';
+            document.getElementById('txtSituacionRezago').style.backgroundColor = 'rgba(89, 187, 89)';
+            document.getElementById('txtSituacionRezago').style.color = 'black';
+            document.getElementById('txtTermCarrera').style.backgroundColor = 'rgba(89, 187, 89)';
+            document.getElementById('txtTermCarrera').style.color = 'black';
 
         } else {
             $("#txtEstado").val("Precaución");
             $("#txtSituacionRezago").val("Si");
             $("#txtTermCarrera").val("Posible");
-            document.getElementById('txtEstado').style.backgroundColor = 'rgba(255, 234, 69, 0.77)';
-
-            document.getElementById('txtSituacionRezago').style.backgroundColor = 'rgba(255, 234, 69, 0.77)';
-
-            document.getElementById('txtTermCarrera').style.backgroundColor = 'rgba(33, 211, 0, 0.75)';
-            document.getElementById('txtTermCarrera').style.color = 'white';
+            document.getElementById('txtEstado').style.backgroundColor = 'rgba(255, 238, 99)';
+            document.getElementById('txtEstado').style.color = 'black';
+            document.getElementById('txtSituacionRezago').style.backgroundColor = 'rgba(255, 238, 99)';
+            document.getElementById('txtSituacionRezago').style.color = 'black';
+            document.getElementById('txtTermCarrera').style.backgroundColor = 'rgba(89, 187, 89)';
+            document.getElementById('txtTermCarrera').style.color = 'black';
         }
 
     }
-
-
-  
- 
-
-
-   
 
     if (estadodelalumno == "Baja Definitiva" || x >= 6) {
         $("#txtEstado").val("No termina");
         $("#txtSituacionRezago").val("Si");
         $("#txtTermCarrera").val("Imposible");
-        document.getElementById('txtEstado').style.backgroundColor = 'rgba(255, 0, 0, 0.62)';
+        document.getElementById('txtEstado').style.backgroundColor = 'rgba(189, 22, 22)';
         document.getElementById('txtEstado').style.color = 'white';
-        document.getElementById('txtSituacionRezago').style.backgroundColor = 'rgba(255, 0, 0, 0.62)';
+        document.getElementById('txtSituacionRezago').style.backgroundColor = 'rgba(189, 22, 22)';
         document.getElementById('txtSituacionRezago').style.color = 'white';
-        document.getElementById('txtTermCarrera').style.backgroundColor = 'rgba(255, 0, 0, 0.62)';
+        document.getElementById('txtTermCarrera').style.backgroundColor = 'rgba(189, 22, 22)';
         document.getElementById('txtTermCarrera').style.color = 'white';
     }
 }
@@ -2046,7 +2040,7 @@ function llenartabla3() {
     const data = {
          labels: ['Semestre 1', 'Semestre 2', 'Semestre 3', 'Semestre 4', 'Semestre 5', 'Semestre 6', 'Semestre 7', 'Semestre 8', 'Semestre 9', 'Semestre 10', 'Semestre 11', 'Semestre 12', 'Semestre 13'],
         datasets: [{
-            label: '% Creditos programados durante la carrera',
+            label: '% Créditos programados durante la carrera',
             data: [Materia1, Materia2, Materia3, Materia4, Materia5, Materia6, Materia7, Materia8, Materia9, Materia10, Materia11, Materia12, Materia13],
             //
             backgroundColor: ['rgba(54, 162, 235, 0.2)'],
@@ -2055,7 +2049,7 @@ function llenartabla3() {
             fill: true,
         },
             {
-                label: '% Creditos alcanzados',
+                label: '% Créditos alcanzados',
                 data: [MateriaPas1, MateriaPas2, MateriaPas3, MateriaPas4, MateriaPas5, MateriaPas6, MateriaPas7, MateriaPas8, MateriaPas9, MateriaPas10, MateriaPas11, MateriaPas12, MateriaPas13],
                 //
                 backgroundColor: ['rgba(0, 161, 0, 0.48)'],
@@ -2091,7 +2085,7 @@ let myChart2 = new Chart(ctx2, {
     data: {
          labels: ['Semestre 1', 'Semestre 2', 'Semestre 3', 'Semestre 4', 'Semestre 5', 'Semestre 6', 'Semestre 7', 'Semestre 8', 'Semestre 9', 'Semestre 10', 'Semestre 11', 'Semestre 12', 'Semestre 13'],
         datasets: [{
-            label: '% Creditos programados durante la carrera',
+            label: '% Créditos programados durante la carrera',
             data:
 
                 [, , , , , , , , , , , , ],
@@ -2101,7 +2095,7 @@ let myChart2 = new Chart(ctx2, {
             borderWidth: 1,
             fill: true
         }, {
-            label: '% Creditos alcanzados',
+            label: '% Créditos alcanzados',
             data:
                 //revisar esto es la predefinida
                [, , , , , , , , , , , , ],
