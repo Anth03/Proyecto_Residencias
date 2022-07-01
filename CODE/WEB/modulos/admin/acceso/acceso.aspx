@@ -115,7 +115,7 @@
                 
             } else {
                 $('#txtUser').focus();
-                $("#mensaje_texto").text('La ficha o el password no coinciden.');
+                $("#mensaje_texto").text('El usuario o el password no coinciden.');
                 $("#mensaje").show("fast");
                 setTimeout(function () { //espera 3 segundos para que se lea el mensaje
                     $("#mensaje").slideUp();

@@ -16,7 +16,7 @@ namespace WEB.modulos.admin
             String rol = Convert.ToString(Session[SessionVariables.UsuarioAutenticadoRol]);
 
             //Mostrar u ocultar los menús conforme al rol que presente el usuario registrado.
-            //this.accesoAdministrarUsuarios.Visible = (rol.Equals(DATA.COMMON.Roles.ADMINISTRADOR.ToString()));
+            this.accesoAdministrarUsuarios.Visible = (rol.Equals(DATA.COMMON.Roles.ADMINISTRADOR.ToString()));
             //this.accesoOtroModulo.Visible = (rol.Equals(DATA.COMMON.Roles.ADMINISTRADOR.ToString()) || rol.Equals(DATA.COMMON.Roles.USUARIO.ToString()));
         }
     }

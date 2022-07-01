@@ -13,13 +13,10 @@ function inicializarDataTable() {
             { title: "Rol", data: "Rol", render: $.fn.dataTable.render.text() },
             {
                 title: '', data: null, render: function (data, type, row) {
-                    if (data.Rol != "SISTEMA") {
-                        return '<div class="row justify-content-center">' +
-                            '<button type="button" class="btn btn-primary btn-xs " onclick="onEditar(' + data.Id + ')" title="Editar"><i class="glyphicon glyphicon-edit" aria-hidden="true"></i> Editar</button> ' +
-                            '<button type="button" class="btn btn-danger btn-xs " onclick="onEliminar(' + data.Id + ',\'' + data.Username + '\')" title="Eliminar"><i class="glyphicon glyphicon-trash" aria-hidden="true"></i> Eliminar</button>' +
-                            '</div>';
-                    } else
-                        return "";
+                    return '<div class="row justify-content-center">' +
+                        '<button type="button" class="btn btn-primary btn-xs " onclick="onEditar(' + data.Id + ')" title="Editar"><i class="glyphicon glyphicon-edit" aria-hidden="true"></i> Editar</button> ' +
+                        '<button type="button" class="btn btn-danger btn-xs " onclick="onEliminar(' + data.Id + ',\'' + data.Username + '\')" title="Eliminar"><i class="glyphicon glyphicon-trash" aria-hidden="true"></i> Eliminar</button>' +
+                        '</div>';
                 }
             }
         ],

@@ -10,13 +10,13 @@
         <h2><strong>BIENVENIDO</strong></h2>
 
         <div class="alert alert-success">
-            <strong>Administrador!</strong> Mediante esta plataforma podrás acceder a lo(s) siguiente(s) módulo(s):
+            <strong><%= Session[WEB.SessionVariables.UsuarioAutenticado]%></strong> Mediante esta plataforma podrás acceder a lo(s) siguiente(s) módulo(s):
         </div>
 
-        <div class="row text-center">
+        <div id="accesoAdministrarUsuarios" runat="server" class="row text-center">
             <div class="col-sm-2"></div>
             <div class="col-sm-4">
-                <div id="accesoAdministrarUsuarios" runat="server" class="thumbnail">
+                <div  class="thumbnail">
                     <a href="usuarios/usuarios.aspx">
                     <img src="<%= ResolveClientUrl("~/imgs/admin-usuarios.png")%>" alt="Administrar Usuarios" style="max-width:150px;">
                     <h4><strong>Administrar Usuarios</strong></h4>
@@ -38,18 +38,6 @@
                     </a>
                 </div>
             </div>
-<%--            <div class="col-sm-4">
-                <div id="accesoOtroModulo" runat="server" class="thumbnail" >
-                    <a href="../nombreModulo/inicio.aspx">
-                    <img src="<%= ResolveClientUrl("~/imgs/admin-usuarios.png")%>" alt="Otro módulo" style="max-width:150px;">
-                    <h4><strong>Otro módulo</strong></h4>
-                    <div class="alert alert-info">
-                        Módulo que permite ...
-                    </div>
-                    </a>
-                </div>
-            </div>
-            <div class="col-sm-2"></div>--%>
         </div>
 
         <div class="row text-center">
@@ -77,20 +65,7 @@
                     </a>
                 </div>
             </div>
-<%--            <div class="col-sm-4">
-                <div id="accesoOtroModulo" runat="server" class="thumbnail" >
-                    <a href="../nombreModulo/inicio.aspx">
-                    <img src="<%= ResolveClientUrl("~/imgs/admin-usuarios.png")%>" alt="Otro módulo" style="max-width:150px;">
-                    <h4><strong>Otro módulo</strong></h4>
-                    <div class="alert alert-info">
-                        Módulo que permite ...
-                    </div>
-                    </a>
-                </div>
-            </div>
-            <div class="col-sm-2"></div>--%>
         </div>
-        <h4>algo</h4>
         
 
     </div>

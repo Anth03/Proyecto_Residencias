@@ -144,15 +144,21 @@
                 <span class="icon-bar"></span>
                 </button>
             </div>
+            <ul class="nav navbar-nav navbar-left">
+                <li>
+                    <img src="<%= ResolveClientUrl("~/imgs/logo-itsur.png")%>" alt="Logo Itsur" style="max-width:75px;" />
+                </li>
+            </ul>
+
             <div class="collapse navbar-collapse" id="myNavbar">
                 <ul class="nav navbar-nav navbar-right">
-                <li><a href="#inicio">INICIO</a></li>
-                <li><a href="#opciones">SECCION 1</a></li>
-                <li><a href="#preguntasfrecuentes">SECCION 2</a></li>
+                    <li><a href="#inicio">INICIO</a></li>
+                    <li><a href="#opciones">SECCION 1</a></li>
+                    <%--<li><a href="#preguntasfrecuentes">SECCION 2</a></li>--%>
                 </ul>
             </div>
         </div>
-    </nav> 
+    </nav>
 
     <div id="inicio" class="jumbotron text-center">
       <h1 id="titulo">PLATAFORMA DE TRAYECTORIA ACADÉMICA</h1>
@@ -162,7 +168,7 @@
     <div class="bgimg-1">
 
         <div  class="container-fluid text-center" style="background:none; padding-top:20px;">
-            <span class="border" style="font-size:24pt; letter-spacing:3px;">¡Bienvenido Administrador!</span><br /><br />
+            <span class="border" style="font-size:24pt; letter-spacing:3px; color:#33862e"><strong>¡Bienvenido a la plataforma!</strong></span><br /><br />
             <div class="row text-center">
                 <div class="col-sm-3 col-md-4 "></div>
                 <div class="col-sm-6 col-md-4 ">
@@ -240,17 +246,17 @@
         <p
             style="font-size:12pt;
             margin-bottom: 0px;">
-            Nombre de la Plataforma</p>
+            Plataforma Trayectoria Académica</p>
 
-         <p
+         <%--<p
             style="font-size:11pt;
             margin-bottom: 0px;">
-            Tels. XXXXX <a href="mailto:a@dominio" target="_blank">a@dominio</a></p>
+            Tels. XXXXX <a href="mailto:a@dominio" target="_blank">a@dominio</a></p>--%>
 
          <p
             style="font-size:10pt;
             margin-bottom: 0px;">
-            Nombre del Cliente</p>
+            TECNOLÓGIA Y CALIDAD PARA LA VIDA</p>
     </footer> 
 </body>
 </html>

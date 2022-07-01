@@ -67,9 +67,9 @@
             <div class="collapse navbar-collapse" id="myNavbar">
                 <ul class="nav navbar-nav navbar-right">
                     <li><a href="<%= ResolveClientUrl("~/modulos/admin/default.aspx")%>"><span class="glyphicon glyphicon-home"></span> Inicio</a></li>
-                    <li id="mnuModulo1" runat="server"><a href="<%= ResolveClientUrl("~/modulos/users/nombremodulo1/nombremodulo1.aspx")%>" onclick="nothing();"><span class="glyphicon glyphicon-calendar"></span> Modulo 1</a></li>
+                    <%--<li id="mnuModulo1" runat="server"><a href="<%= ResolveClientUrl("~/modulos/users/nombremodulo1/nombremodulo1.aspx")%>" onclick="nothing();"><span class="glyphicon glyphicon-calendar"></span> Modulo 1</a></li>
                     <li id="mnuModulo2" runat="server"><a href="<%= ResolveClientUrl("~/modulos/users/nombremodulo2/nombremodulo2.aspx")%>" onclick="nothing();"><span class="glyphicon glyphicon-calendar"></span> Modulo 2</a></li>
-                    <li id="mnuModuloN" runat="server"><a href="<%= ResolveClientUrl("~/modulos/users/nombremoduloN/nombremoduloN.aspx")%>" onclick="nothing();"><span class="glyphicon glyphicon-calendar"></span> Modulo N</a></li>
+                    <li id="mnuModuloN" runat="server"><a href="<%= ResolveClientUrl("~/modulos/users/nombremoduloN/nombremoduloN.aspx")%>" onclick="nothing();"><span class="glyphicon glyphicon-calendar"></span> Modulo N</a></li>--%>
                     <li><a href="<%= ResolveClientUrl("Default.aspx")%>" onclick="logout();"><span class="glyphicon glyphicon-user"></span> Cerrar Sesión</a></li>
 
                     <li></li>
@@ -87,21 +87,14 @@
             font-family: Helvetica, sans-serif;
             font-size:9pt;
             margin-bottom: 0px;">
-            Plataforma Treyectoria academica</p>
-
-         <p
-            style="color:#FFF;
-            font-family: Helvetica, sans-serif;
-            font-size:8pt;
-            margin-bottom: 0px;">
-            Reportar Incidencias a los Tels. ###### o al correo: x@dominio</p>
+            Instituto Tecnológico Superior del Sur de Guanajuato</p>
 
          <p
             style="color:#12C3DA;
             font-family: Helvetica, sans-serif;
             font-size:7pt;
             margin-bottom: 0px;">
-            MasterPageUsers</p>
+            TECNOLÓGIA Y CALIDAD PARA LA VIDA</p>
     </div>
 
 </body>
