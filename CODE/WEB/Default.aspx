@@ -32,7 +32,7 @@
             background-size: cover;
         }
         .bgimg-1 {
-            background-image: url("imgs/parallax-effect/img_parallax.jpg");
+            background-image: url("imgs/parallax-effect/Edificio-GOD.jpg");
             min-height: 400px;
         }
         .bgimg-2 {
@@ -93,8 +93,8 @@
 
         /* Add background color to the footer */
         footer {
-            background-color: #12C3DA;
-            color: #1B427A;
+            background-color: #1B427A;
+            color: white;
             padding: 32px;
         }
         </style>
@@ -168,14 +168,14 @@
     <div class="bgimg-1">
 
         <div  class="container-fluid text-center" style="background:none; padding-top:20px;">
-            <span class="border" style="font-size:24pt; letter-spacing:3px; color:#33862e"><strong>¡Bienvenido a la plataforma!</strong></span><br /><br />
+            <span class="border" style="font-size:24pt; letter-spacing:3px; color:#1B427A;"><strong>¡Bienvenido a la plataforma!</strong></span><br /><br />
             <div class="row text-center">
                 <div class="col-sm-3 col-md-4 "></div>
                 <div class="col-sm-6 col-md-4 ">
                     <div class="thumbnail" style="background-color:whitesmoke;">
-                    <a href="modulos/admin/acceso/acceso.aspx">
-                    <h2><strong>Ingresa a la plataforma aquí</strong></h2>
-                    <h3>Utiliza tu nombre de usuario y contraseña.</h3>
+                    <a href="modulos/admin/acceso/acceso.aspx" style="color: #1B427A">
+                        <h2><strong>Ingresa a la plataforma aquí</strong></h2>
+                        <h3>Utiliza tu nombre de usuario y contraseña.</h3>
                     </a>
                     </div>
                 </div>
@@ -192,7 +192,7 @@
         <div class="col-lg-2"></div>
 
         <div class="col-sm-4 col-lg-2">
-          <div class="thumbnail">
+          <div class="thumbnail" style="background-color:whitesmoke;">
                 <h3><strong>Link a otro recurso 1</strong></h3>
                 <h4>Descripción general del recurso que se visitará.</h4>
           </div>
@@ -216,7 +216,7 @@
     </div>
 
     <!--Imagen 2 Para el efecto parallax-->
-    <div class="bgimg-2"></div>
+    <div class="bgimg-1"></div>
 
     
     <!--SECCION 2-->
@@ -239,9 +239,9 @@
     </div>
 
     <footer class="container-fluid text-center">
-      <a href="#defaultPage" title="To Top">
-        <span class="glyphicon glyphicon-chevron-up"></span>
-      </a>
+        <a href="#defaultPage" title="To Top" class="btn btn-danger rounded-circle grow"">
+            <strong style="font-size:1.5em;">^</strong>
+        </a>
 
         <p
             style="font-size:12pt;
@@ -256,7 +256,7 @@
          <p
             style="font-size:10pt;
             margin-bottom: 0px;">
-            TECNOLÓGIA Y CALIDAD PARA LA VIDA</p>
+            <a href="http://www.itsur.edu.mx/" style="color:white">Instituto Tecnológico Superior del Sur de Guanajuato</a></p>
     </footer> 
 </body>
 </html>

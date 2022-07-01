@@ -48,7 +48,7 @@
 
 <body>
     <div id="Header" class="jumbotron text-center">            
-            <h1>Trayectoria académica</h1>
+            <h1>Plataforma de Trayectoria Académica</h1>
     </div>
 
     <nav class="navbar navbar-default">
@@ -81,16 +81,16 @@
 
     <div id="Footer" class="container-fluid text-center">
         <p
-            style="color:#12C3DA;            
+            style="color:white;            
             font-family: Helvetica, sans-serif;
-            font-size:9pt;
+            font-size:10pt;
             margin-bottom: 0px;" >
             Instituto Tecnológico Superior del Sur de Guanajuato</p>
 
          <p
-            style="color:#12C3DA;
+            style="color:white;
             font-family: Helvetica, sans-serif;
-            font-size:7pt;
+            font-size:8pt;
             margin-bottom: 0px;">
             TECNOLÓGIA Y CALIDAD PARA LA VIDA</p>
     </div>

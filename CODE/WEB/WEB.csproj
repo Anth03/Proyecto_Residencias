@@ -90,7 +90,14 @@
     <Content Include="fonts\glyphicons-halflings-regular.svg" />
     <Content Include="config.js" />
     <Content Include="imgs\admin-usuarios.png" />
+    <Content Include="imgs\arbol-usuarios.png" />
+    <Content Include="imgs\base-datos.png" />
+    <Content Include="imgs\db.png" />
+    <Content Include="imgs\documento.png" />
+    <Content Include="imgs\documentos.png" />
     <Content Include="imgs\logo-itsur.png" />
+    <Content Include="imgs\parallax-effect\edificio-A.jpg" />
+    <Content Include="imgs\parallax-effect\Edificio-GOD.jpg" />
     <Content Include="imgs\parallax-effect\img_parallax.jpg" />
     <Content Include="imgs\parallax-effect\img_parallax2.jpg" />
     <Content Include="imgs\site-icon.png" />

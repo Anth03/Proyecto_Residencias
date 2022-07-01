@@ -18,7 +18,7 @@
             <div class="col-sm-4">
                 <div  class="thumbnail">
                     <a href="usuarios/usuarios.aspx">
-                    <img src="<%= ResolveClientUrl("~/imgs/admin-usuarios.png")%>" alt="Administrar Usuarios" style="max-width:150px;">
+                    <img src="<%= ResolveClientUrl("~/imgs/arbol-usuarios.png")%>" alt="Administrar Usuarios" style="max-width:150px;">
                     <h4><strong>Administrar Usuarios</strong></h4>
                     <div class="alert alert-info">
                         Módulo que permite agregar y editar información de usuarios de la aplicación.
@@ -30,7 +30,7 @@
                 <div id="Div1" runat="server" class="thumbnail" >
     
                     <a href="../BDimport/bd_import.aspx">
-                    <img src="<%= ResolveClientUrl("~/imgs/admin-usuarios.png")%>" alt="Importar desde SICE" style="max-width:150px;">
+                    <img src="<%= ResolveClientUrl("~/imgs/base-datos.png")%>" alt="Importar desde SICE" style="max-width:150px; max-height:150px;">
                     <h4><strong>Importar desde SICE</strong></h4>
                     <div class="alert alert-info">
                          Módulo que permite Importar la base de datos del SICE.
@@ -45,7 +45,7 @@
             <div class="col-sm-4">
                 <div id="Div2" runat="server" class="thumbnail">
                     <a href="../trayindividual/trayectoriaindividual.aspx">
-                    <img src="<%= ResolveClientUrl("~/imgs/admin-usuarios.png")%>" alt="Trayectoria Individual" style="max-width:150px;">
+                    <img src="<%= ResolveClientUrl("~/imgs/documento.png")%>" alt="Trayectoria Individual" style="max-width:150px;">
                     <h4><strong>Trayectoria Individual</strong></h4>
                     <div class="alert alert-info">
                         Módulo que permite revisar la trayectoria individual de un alumno especifico.
@@ -53,18 +53,18 @@
                     </a>
                 </div>
             </div>
-            <div class="col-sm-4">
+            <%--<div class="col-sm-4">
                 <div id="Div3" runat="server" class="thumbnail" >
     
                     <a href="../BDimport/bd_import.aspx">
-                    <img src="<%= ResolveClientUrl("~/imgs/admin-usuarios.png")%>" alt="Trayectoria Generacional" style="max-width:150px;">
+                    <img src="<%= ResolveClientUrl("~/imgs/documentos.png")%>" alt="Trayectoria Generacional" style="max-width:150px;">
                     <h4><strong>Trayectoria Generacional</strong></h4>
                     <div class="alert alert-info">
                          Módulo que permite revisar la trayectoria generacional por carrera.
                     </div>
                     </a>
                 </div>
-            </div>
+            </div>--%>
         </div>
         
 

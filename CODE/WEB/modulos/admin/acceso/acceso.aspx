@@ -36,7 +36,9 @@
         <div class="row text-center">
             <div class="col-sm-8 col-sm-offset-2 col-xs-10 col-xs-offset-1">
                 <form class="form-signin card-blocks">
-                    <h2 class="form-signin-heading">Ingreso Administrativo</h2>
+                    <h2 class="form-signin-heading">Ingreso a la plataforma</h2>
+                    <h5 style="color:gray; font-size:12px;">Inserta tu usuario y tu contraseña</h5>
+                    <br/>
                     <div id="frmU" class="form-group">
                         <label for="txtUser" class="sr-only">Usuario</label>
                         <input type="text" id="txtUser" class="form-control" placeholder="Usuario" required="required" autofocus="autofocus"/>
@@ -44,7 +46,7 @@
                         <input type="password" id="txtPassword" class="form-control" placeholder="Contraseña"  required="required"/>
                         <div class="form-control-feedback" style="display:none;" >Debes ingresar todos los campos</div>
                     </div>
-                    <br />
+                    <br/>
                     <button id="btnEntrar" class="btn btn-lg btn-primary btn-block" type="button" >Entrar</button>
                     <br/>
                     <div id="mensaje" class="alert alert-danger collapse" role="alert">
@@ -57,11 +59,8 @@
     </div>
 
     <div id="Footer" class="container-fluid text-center">
-        <p><a href="http://www.itsur.edu.mx/" target="_blank" style="color:navajowhite" >Instituto Tecnológico Superior del Sur de Guanajuato </a></p>
+        <p><a href="http://www.itsur.edu.mx/" target="_blank" style="color:white; font-size:15px;" >Instituto Tecnológico Superior del Sur de Guanajuato </a></p>
 
-        <a id="ToTopBtn" class="btn btn-danger rounded-circle grow" href="#Header" title="To Top">
-            <strong style="font-size:1.5em;">^</strong>
-        </a>
     </div>
 
     
