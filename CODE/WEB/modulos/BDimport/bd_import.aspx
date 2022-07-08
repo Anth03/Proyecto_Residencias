@@ -22,7 +22,7 @@
             <div class="col-sm-2"></div><div class="col-sm-2"></div>
             <div class="col-sm-4">
                 <div id="accesoAdministrarUsuarios" runat="server" class="thumbnail">                                  
-                    <img alt="" id="load" src="imgs/db.png"  />
+                    <img alt="" id="load" src="../../imgs/base-datos.png"/>
                     <h4><strong>Importar datos desde SICE</strong></h4>             
                     <button id="btnEntrar" class="btn btn-lg btn-primary btn-block" type="button" onclick="importarDatos()" >Importar</button>                                            
                     <div class="alert alert-info">

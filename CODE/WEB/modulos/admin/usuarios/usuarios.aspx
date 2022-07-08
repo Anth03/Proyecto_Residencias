@@ -2,7 +2,7 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="CPH_HEAD" runat="server">
 
-    <link href="<%= ResolveClientUrl("~/Content/Datatables/dataTables.bootstrap.min.css") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveClientUrl("../../../Content/dataTables.bootstrap.min.css") %>" rel="stylesheet" type="text/css" />
 
 </asp:Content>
 
@@ -26,7 +26,8 @@
 
     <script src="<%= ResolveClientUrl("~/Scripts/jquery.dataTables.min.js") %>" type="text/javascript"></script>
     <script src="<%= ResolveClientUrl("~/Scripts/dataTables.bootstrap.min.js") %>" type="text/javascript"></script>
-    <script src="<%= ResolveClientUrl("~/Scripts/Scripts/dialogosjQuery.js") %>" type="text/javascript"> </script>
+    <script src="<%= ResolveClientUrl("~/Scripts/dialogosjQuery.js") %>" type="text/javascript"> </script>
+    <script src=""></script>
     <script src="usuarios.js"></script>
 
 </asp:Content>

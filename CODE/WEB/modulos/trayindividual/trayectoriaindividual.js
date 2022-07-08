@@ -13,6 +13,7 @@ document.body.onload = function () {
     document.getElementById("loadinchange4").style.height = "0px";
     document.getElementById("loadinchange5").style.height = "0px";
     document.getElementById("loadinchange6").style.height = "0px";
+    document.getElementById("loadinchange7").style.height = "0px";
 }
 
 // Leera la matricula, y precedera a ejecutar metodos o mostrar una notificacion sobre la matricula
@@ -23,26 +24,55 @@ function boton() {
     } else {
         btn.disabled = true;
         textArea.disabled = true;
-        limpiacajas();
-        cargarLista(matricula);
-        cargarListaAlumnos(matricula);
-        cargarCursos(matricula);
-        document.getElementById("loadinchange").style.height = "100px";
-        document.getElementById("imgaoultar").style.height = "0px";
-        document.getElementById("loadinchange2").style.height = "100px";
-        document.getElementById("imgaoultar2").style.height = "0px";
-        document.getElementById("loadinchange3").style.height = "100px";
-        document.getElementById("imgaoultar3").style.height = "0px";
-        document.getElementById("TablaPromedio").style.height = "0px";
-        document.getElementById("loadinchange4").style.height = "auto";
-        document.getElementById("TablaPromedio2").style.height = "0px";
-        document.getElementById("loadinchange5").style.height = "auto";
-        document.getElementById("TablaPromedio3").style.height = "0px";
-        document.getElementById("loadinchange6").style.height = "auto";
-        myChart3.clear();
-        myChart2.clear();
-        myChart.clear();
+        Promise.resolve()
+            .then(limpiacajas())
+            .then(cargarLista(matricula))
+            .then(cargarListaAlumnos(matricula))
+            .then(cargarCursos(matricula))
+            .then(() => {
+                document.getElementById("loadinchange").style.height = "100px";
+                document.getElementById("imgaoultar").style.height = "0px";
+                document.getElementById("loadinchange2").style.height = "100px";
+                document.getElementById("imgaoultar2").style.height = "0px";
+                document.getElementById("loadinchange3").style.height = "100px";
+                document.getElementById("imgaoultar3").style.height = "0px";
+                document.getElementById("TablaPromedio").style.height = "0px";
+                document.getElementById("loadinchange4").style.height = "auto";
+                document.getElementById("TablaPromedio2").style.height = "0px";
+                document.getElementById("loadinchange5").style.height = "auto";
+                document.getElementById("TablaPromedio3").style.height = "0px";
+                document.getElementById("loadinchange6").style.height = "auto";
+                document.getElementById("TablaPromedio4").style.height = "0px";
+                document.getElementById("loadinchange7").style.height = "auto";
+                myChart3.clear();
+                myChart2.clear();
+                myChart.clear();
+                myChart4.clear();
+            });
 
+        //limpiacajas();
+        //cargarLista(matricula);
+        //cargarListaAlumnos(matricula);
+        //cargarCursos(matricula);
+
+        //document.getElementById("loadinchange").style.height = "100px";
+        //document.getElementById("imgaoultar").style.height = "0px";
+        //document.getElementById("loadinchange2").style.height = "100px";
+        //document.getElementById("imgaoultar2").style.height = "0px";
+        //document.getElementById("loadinchange3").style.height = "100px";
+        //document.getElementById("imgaoultar3").style.height = "0px";
+        //document.getElementById("TablaPromedio").style.height = "0px";
+        //document.getElementById("loadinchange4").style.height = "auto";
+        //document.getElementById("TablaPromedio2").style.height = "0px";
+        //document.getElementById("loadinchange5").style.height = "auto";
+        //document.getElementById("TablaPromedio3").style.height = "0px";
+        //document.getElementById("loadinchange6").style.height = "auto";
+        //document.getElementById("TablaPromedio4").style.height = "0px";
+        //document.getElementById("loadinchange7").style.height = "auto";
+        //myChart3.clear();
+        //myChart2.clear();
+        //myChart.clear();
+        //myChart4.clear();
         
     } 
 }
@@ -190,6 +220,7 @@ function cargarListaAlumnos(matricula) {
             document.getElementById("loadinchange4").style.height = "0px";
             document.getElementById("loadinchange5").style.height = "0px";
             document.getElementById("loadinchange6").style.height = "0px";
+            document.getElementById("loadinchange7").style.height = "0px";
 
             //carga aqui
             jWarning("No se encontro este alumno, revise la matricula", "Advertencia");
@@ -337,6 +368,8 @@ function cargarCursos(matricula) {
             document.getElementById("loadinchange4").style.height = "0px";
             document.getElementById("loadinchange5").style.height = "0px";
             document.getElementById("loadinchange6").style.height = "0px";
+            document.getElementById("loadinchange7").style.height = "0px";
+
 
             //carga aqui
             jWarning("No se encontro este alumno, revise la matricula", "Advertencia");
@@ -749,6 +782,8 @@ function Creditos_contados(matricula) {
          
             alert("nada");
         }
+
+        Creditos_contados_totales(matricula);
     },
         function (error) {
             if (error._exceptionType == "System.Security.SecurityException") {
@@ -760,10 +795,10 @@ function Creditos_contados(matricula) {
             }
         }
     );
+    
+}
 
-
-
-
+function Creditos_contados_totales(matricula){
     WEB.webservices.wsTrayectoriaIndividual.Creditos_contados_totales(matricula, function (result) {
         const tamaño = JSON.parse(result).length;
         if (result) {
@@ -794,20 +829,20 @@ function Creditos_contados(matricula) {
             $("#CrdInscritos13").val(valoresretCont[12]);
             Porcentaje_contabilizado(matricula);
         } else {
-         
+
             alert("nada");
         }
     },
-       function (error) {
-           if (error._exceptionType == "System.Security.SecurityException") {
-               $("#cntMsg").text(error._message);
-               $("#cntMsg").parent().show();
-           } else {
-               $("#msgError").text(error._message);
-               $("#mdlError").modal().show();
-           }
-       }
-   );
+      function (error) {
+          if (error._exceptionType == "System.Security.SecurityException") {
+              $("#cntMsg").text(error._message);
+              $("#cntMsg").parent().show();
+          } else {
+              $("#msgError").text(error._message);
+              $("#mdlError").modal().show();
+          }
+      }
+  );
 }
 
 
@@ -966,11 +1001,14 @@ function Porcentaje_contabilizado(matricula) {
 
 //Calcula los %Cred. Programados/Total en carrera y el %Cred. Contablizados/Total en carrera	
 function porcentajeProgramado(matricula) {
+
+    //debugger //Esta función se llama dos veces, revisar el por qué?
+
     //Programados
     var creditostotales = document.getElementById("txtCreditos").value;
 
-
     var creditosllevados = document.getElementById("RetProg1").value;
+
     var calculo1 = Math.round((creditosllevados * 100) / creditostotales);
     $("#TotalCarrera1").val(calculo1 + "%");
 
@@ -1148,11 +1186,10 @@ function porcentajeProgramado(matricula) {
     myChart2.destroy();
     llenartabla3();
 
+    myChart4.destroy();
+    llenartabla4();
  
     Comprobarcajas();
-
-
-    
 }
 
 
@@ -1177,10 +1214,6 @@ function semaforo(x) {
     } else {
         var promediodecreditos = document.getElementById("txtPrmCrSem").value;
         var promedioprogramado = document.getElementById("txtPrmProgSem").value;
-
-        console.log(promediodecreditos);
-        console.log(promedioprogramado);
-
 
         if (promediodecreditos <= promedioprogramado && x < 3) {
             $("#txtEstado").val("NORMAL");
@@ -1222,7 +1255,7 @@ function semaforo(x) {
 
 
 //Realiza el calculo de algunos capos finales como cerditos por aprobar, y el promedio de creditos Prog/Sem
-function Cajasdela6_10(matricula) {
+ function Cajasdela6_10(matricula) {
     Promedio_de_créditos()
 
     var semestres_disponibles = document.getElementById("txtsemDisponibles").value;
@@ -1927,8 +1960,8 @@ let myChart3 = new Chart(ctx3, {
 
 
 
-//Grafica de porcentaje de creditos
-//myChart2
+//Grafica de porcentaje de creditos con los crediots programados
+//myChart3
 function llenartabla3() {
    
     document.getElementById("TablaPromedio3").style.height = "auto";
@@ -2096,6 +2129,202 @@ let myChart2 = new Chart(ctx2, {
             fill: true
         }, {
             label: '% Créditos alcanzados',
+            data:
+                //revisar esto es la predefinida
+               [, , , , , , , , , , , , ],
+            backgroundColor: ['rgba(0, 161, 0, 0.48)'],
+            borderColor: ['rgba(0, 160, 0, 1)'],
+            borderWidth: 1,
+            fill: true
+        }
+
+
+
+        ]
+    },
+    options: {
+        scales: {
+            y: {
+                beginAtZero: true,
+                display: true,
+                title: {
+                    display: true,
+                    text: 'Porcentaje de la carrera'
+                }
+            }
+        }
+    }
+});
+
+//Grafica de numero de creditos con respecto a los créditos inscritos
+//myChart4
+function llenartabla4() {
+   
+    document.getElementById("TablaPromedio4").style.height = "auto";
+    document.getElementById("loadinchange7").style.height = "0px";
+    var Materia1 = null;
+    var MateriaPas1 = null;
+
+    var Materia2 = null;
+    var MateriaPas2 = null;
+
+    var Materia3 = null;
+    var MateriaPas3 = null;
+
+    var Materia4 = null;
+    var MateriaPas4 = null;
+
+    var Materia5 = null;
+    var MateriaPas5 = null;
+
+    var Materia6 = null;
+    var MateriaPas6 = null;
+
+    var Materia7 = null;
+    var MateriaPas7 = null;
+
+    var Materia8 = null;
+    var MateriaPas8 = null;
+
+    var Materia9 = null;
+    var MateriaPas9 = null;
+
+    var Materia10 = null;
+    var MateriaPas10 = null;
+
+    var Materia11 = null;
+    var MateriaPas11 = null;
+
+    var Materia12 = null;
+    var MateriaPas12 = null;
+
+    var Materia13 = null;
+    var MateriaPas13 = null;
+
+  
+
+    var semestresterminados = document.getElementById("txtsemTerminados").value;
+
+    
+   
+    if(semestresterminados>=1){
+        var Materia1 = document.getElementById("CrdInscritos1").value;
+        var MateriaPas1 = document.getElementById("Ret1").value;
+    }
+    if(semestresterminados>=2 ){
+        var Materia2 = document.getElementById("CrdInscritos2").value;
+        var MateriaPas2 = document.getElementById("Ret2").value;
+    }
+    if (semestresterminados>=3) {
+        var Materia3 = document.getElementById("CrdInscritos3").value;
+        var MateriaPas3 = document.getElementById("Ret3").value;
+    }
+    if (semestresterminados >= 4) {
+        var Materia4 = document.getElementById("CrdInscritos4").value;
+        var MateriaPas4 = document.getElementById("Ret4").value;
+    }
+
+    if (semestresterminados >= 5) {
+        var Materia5 = document.getElementById("CrdInscritos5").value;
+        var MateriaPas5 = document.getElementById("Ret5").value;
+    }
+    if (semestresterminados >= 6) {
+        var Materia6 = document.getElementById("CrdInscritos6").value;
+        var MateriaPas6 = document.getElementById("Ret6").value;
+    }
+    if (semestresterminados >= 7) {
+        var Materia7 = document.getElementById("CrdInscritos7").value;
+        var MateriaPas7 = document.getElementById("Ret7").value;
+    }
+    if (semestresterminados >= 8) {
+        var Materia8 = document.getElementById("CrdInscritos8").value;
+        var MateriaPas8 = document.getElementById("Ret8").value;
+    }
+    if (semestresterminados >= 9) {
+        var Materia9 = document.getElementById("CrdInscritos9").value;
+        var MateriaPas9 = document.getElementById("Ret9").value;
+    }
+    if (semestresterminados >= 10) {
+        var Materia10 = document.getElementById("CrdInscritos10").value;
+        var MateriaPas10 = document.getElementById("Ret10").value;
+    }
+    if (semestresterminados >= 11) {
+        var Materia11 = document.getElementById("CrdInscritos11").value;
+        var MateriaPas11 = document.getElementById("Ret11").value;
+    }
+    if (semestresterminados >= 12) {
+        var Materia12 = document.getElementById("CrdInscritos12").value;
+        var MateriaPas12 = document.getElementById("Ret12").value;
+    }
+    if (semestresterminados >= 13) {
+        var Materia13 = document.getElementById("CrdInscritos13").value;
+        var MateriaPas13 = document.getElementById("Ret13").value;
+    }
+
+
+
+
+
+    //
+    const data = {
+        labels: ['Semestre 1', 'Semestre 2', 'Semestre 3', 'Semestre 4', 'Semestre 5', 'Semestre 6', 'Semestre 7', 'Semestre 8', 'Semestre 9', 'Semestre 10', 'Semestre 11', 'Semestre 12', 'Semestre 13'],
+        datasets: [{
+            label: '# Créditos programados durante la carrera',
+            data: [Materia1, Materia2, Materia3, Materia4, Materia5, Materia6, Materia7, Materia8, Materia9, Materia10, Materia11, Materia12, Materia13],
+            //
+            backgroundColor: ['rgba(54, 162, 235, 0.2)'],
+            borderColor: ['rgba(54, 162, 235, 1)'],
+            borderWidth: 1,
+            fill: true,
+        },
+            {
+                label: '# Créditos alcanzados',
+                data: [MateriaPas1, MateriaPas2, MateriaPas3, MateriaPas4, MateriaPas5, MateriaPas6, MateriaPas7, MateriaPas8, MateriaPas9, MateriaPas10, MateriaPas11, MateriaPas12, MateriaPas13],
+                //
+                backgroundColor: ['rgba(0, 161, 0, 0.48)'],
+                borderColor: ['rgba(0, 160, 0, 1)'],
+                borderWidth: 1,
+                fill: true,
+            }]
+    };
+    const config = {
+        type: 'line',
+        data,
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        display: true,
+                        title: {
+                            display: true,
+                            text: 'Porcentaje de la carrera'
+                        }
+                    }
+                }
+            }
+    };
+    myChart4 = new Chart(document.getElementById('myChart4'), config);
+
+}
+
+//Grafica de numero de creditos vacia
+const ctx4 = document.getElementById('myChart4').getContext('2d');
+let myChart4 = new Chart(ctx4, {
+    type: 'line',
+    data: {
+        labels: ['Semestre 1', 'Semestre 2', 'Semestre 3', 'Semestre 4', 'Semestre 5', 'Semestre 6', 'Semestre 7', 'Semestre 8', 'Semestre 9', 'Semestre 10', 'Semestre 11', 'Semestre 12', 'Semestre 13'],
+        datasets: [{
+            label: '# Créditos programados durante la carrera',
+            data:
+
+                [, , , , , , , , , , , , ],
+
+            backgroundColor: ['rgba(54, 162, 235, 0.2)'],
+            borderColor: ['rgba(54, 162, 235, 1)'],
+            borderWidth: 1,
+            fill: true
+        }, {
+            label: '# Créditos alcanzados',
             data:
                 //revisar esto es la predefinida
                [, , , , , , , , , , , , ],

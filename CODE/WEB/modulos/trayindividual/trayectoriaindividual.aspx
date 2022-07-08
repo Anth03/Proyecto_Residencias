@@ -619,10 +619,10 @@
                     </div>
                 </div>
             </div>
-            <h4 style="text-align: left"><strong>Gráfica desempeño por créditos.</strong></h4>
+            <h4 style="text-align: left"><strong>Gráficas de desempeño por créditos.</strong></h4>
             <hr class="new1">
 
-            <h4>Porcentaje de créditos</h4>
+            <h4>Porcentaje de créditos con respecto a créditos programados</h4>
             <div class="container">
                 <div class="row">
                     <div class="col-md-1">
@@ -631,6 +631,26 @@
                         <img id="loadinchange6" src="../BDimport/imgs/loading.gif" />
                         <div id="TablaPromedio3">
                             <canvas id="myChart2" width="600" height="300"></canvas>
+                        </div>
+                    </div>
+                    <div class="col-md-1">
+                    </div>
+                </div>
+            </div>
+
+            <br />
+            <br />
+            <br />
+
+            <h4>Número de créditos con respecto a créditos inscritos</h4>
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-1">
+                    </div>
+                    <div class="col-md-10">
+                        <img id="loadinchange7" src="../BDimport/imgs/loading.gif" />
+                        <div id="TablaPromedio4">
+                            <canvas id="myChart4" width="600" height="300"></canvas>
                         </div>
                     </div>
                     <div class="col-md-1">
