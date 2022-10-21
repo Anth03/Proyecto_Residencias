@@ -26,9 +26,15 @@ function boton() {
         textArea.disabled = true;
         Promise.resolve()
             .then(limpiacajas())
-            .then(cargarLista(matricula))
-            .then(cargarListaAlumnos(matricula))
-            .then(cargarCursos(matricula))
+            .then(setTimeout(function(){
+                cargarLista(matricula);
+            },5000))
+            .then(setTimeout(function(){
+                cargarListaAlumnos(matricula);
+            },9000))
+            .then(setTimeout(function(){
+                cargarCursos(matricula);
+            },9000))
             .then(() => {
                 document.getElementById("loadinchange").style.height = "100px";
                 document.getElementById("imgaoultar").style.height = "0px";
@@ -310,11 +316,6 @@ function limpiacajas() {
     $("#CrdInscritos1").val(""); $("#CrdInscritos2").val(""); $("#CrdInscritos3").val(""); $("#CrdInscritos4").val(""); $("#CrdInscritos5").val("");
     $("#CrdInscritos6").val(""); $("#CrdInscritos7").val(""); $("#CrdInscritos8").val(""); $("#CrdInscritos9").val(""); $("#CrdInscritos10").val("");
     $("#CrdInscritos11").val(""); $("#CrdInscritos12").val(""); $("#CrdInscritos13").val("");
-
-
-
-
-
 }
 
 
@@ -439,7 +440,6 @@ function cargaAprobadas(matricula) {
               $("#Psem12").val(valores[11]);
               $("#Psem13").val(valores[12]);
 
-   
 
                 resta();
                 CargarPromedio(matricula);

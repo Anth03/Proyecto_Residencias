@@ -29,7 +29,7 @@ namespace WEB.webservices
                 ddsd.LimpiarTablas();
 
                 return "{\"materias\": " + ddsd.getMaterias().Count + ", \"alumnos\": " + ddsd.getAlumnos().Count + ", \"periodos\": " + ddsd.getPeriodos().Count + ", \"kardex\":" + ddsd.getCardex().Count + "}";
-           // return "{\"kardex\":" + 555 + ", \"materias\": " + 5 + ", \"alumnos\": " + 1212 + ", \"periodos\": " + ddsd.getAlumnos().Count + "}";
+            //return "{ \"alumnos\": " + ddsd.getAlumnos().Count +  "}";
 
             }
             catch (Exception ex)

@@ -33,6 +33,7 @@
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugType>pdbonly</DebugType>
@@ -95,6 +96,7 @@
     <Content Include="imgs\db.png" />
     <Content Include="imgs\documento.png" />
     <Content Include="imgs\documentos.png" />
+    <Content Include="imgs\halconGIF.gif" />
     <Content Include="imgs\logo-itsur.png" />
     <Content Include="imgs\parallax-effect\edificio-A.jpg" />
     <Content Include="imgs\parallax-effect\Edificio-GOD.jpg" />
@@ -114,6 +116,8 @@
     <Content Include="modulos\BDimport\imgs\db.png" />
     <Content Include="modulos\BDimport\imgs\loading.gif" />
     <Content Include="modulos\BDimport\db_import.js" />
+    <Content Include="modulos\trayGeneracional\trayectoriaGeneracional.aspx" />
+    <Content Include="modulos\trayGeneracional\trayectoriaGeneracional.js" />
     <Content Include="modulos\trayindividual\trayectoriaindividual.aspx" />
     <Content Include="modulos\trayindividual\trayectoriaindividual.js" />
     <Content Include="packages.config" />
@@ -155,6 +159,7 @@
     <Content Include="Web.config" />
     <Content Include="webservices\wsAccesoAdmin.asmx" />
     <Content Include="webservices\wsImportacion.asmx" />
+    <Content Include="webservices\wsTrayectoriaGeneracional.asmx" />
     <Content Include="webservices\wsTrayectoriaIndividual.asmx" />
     <Content Include="webservices\wsUsuarios.asmx" />
   </ItemGroup>
@@ -212,6 +217,13 @@
     <Compile Include="modulos\BDimport\bd_import.aspx.designer.cs">
       <DependentUpon>bd_import.aspx</DependentUpon>
     </Compile>
+    <Compile Include="modulos\trayGeneracional\trayectoriaGeneracional.aspx.cs">
+      <DependentUpon>trayectoriaGeneracional.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="modulos\trayGeneracional\trayectoriaGeneracional.aspx.designer.cs">
+      <DependentUpon>trayectoriaGeneracional.aspx</DependentUpon>
+    </Compile>
     <Compile Include="modulos\trayindividual\trayectoriaindividual.aspx.cs">
       <DependentUpon>trayectoriaindividual.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -226,6 +238,10 @@
     </Compile>
     <Compile Include="webservices\wsImportacion.asmx.cs">
       <DependentUpon>wsImportacion.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="webservices\wsTrayectoriaGeneracional.asmx.cs">
+      <DependentUpon>wsTrayectoriaGeneracional.asmx</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="webservices\wsTrayectoriaIndividual.asmx.cs">

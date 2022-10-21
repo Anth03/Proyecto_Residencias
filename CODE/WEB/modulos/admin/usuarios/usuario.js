@@ -1,7 +1,7 @@
 ﻿
 //Esta lista podría popularse desde una tabla de roles en el futuro
 var listaRoles = [{ "id": 1, "nombre": "ADMINISTRADOR" }, { "id": 2, "nombre": "ADMINISTRATIVO" }, { "id": 3, "nombre": "DIRECCIÓN ACADÉMICA" }, { "id": 4, "nombre": "DOCENTE" },
-                   { "id": 5, "nombre": "JEFATURA DE DIVISÓN" }, { "id": 6, "nombre": "SUBDIRECCIÓN ACADÉMICA" }, { "id": 7, "nombre": "SUBDIRECCÓN DE POSGRADO" }];
+                   { "id": 5, "nombre": "JEFATURA DE DIVISIÓN" }, { "id": 6, "nombre": "SUBDIRECCIÓN ACADÉMICA" }, { "id": 7, "nombre": "SUBDIRECCIÓN DE POSGRADO" }];
 
 //Variables de inicio
 var id = $('#txtId').val(),

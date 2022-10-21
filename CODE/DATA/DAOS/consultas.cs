@@ -23,7 +23,7 @@ namespace DATA.ImportarConexion
                 objAccesoDatos.consulta = "SELECT matricula, ape_materno, nombre, ape_paterno, sexo, car_Clave, pes_Clave, estatus_alu, "
             + "sem_actual_alu, periodo_ingreso, estaInscrito, anio_ingreso, moe_Clave, plan_clave_oficial, plan_creditos, "
             + "plan_estatus, plan_modeducativo, carrera_nombre, carrera_nomcorto, especialidad_clave_oficial, especialidad_nombre, "
-            + "especialidad_creditos, pes_credtsmin, pes_credtsmax,  per_Clave_BajaTem, alu_AnioBajaTem, per_Clave_Termin, alu_AnioTermin  FROM vw_reticula_alumnos_academico;";
+            + "especialidad_creditos, pes_credtsmin, pes_credtsmax,  per_Clave_BajaTem, alu_AnioBajaTem, per_Clave_Termin, alu_AnioTermin, motideserc_clave, motivo_desercion  FROM vw_reticula_alumnos_academico;";
                 SqlDataReader reader = (SqlDataReader)objAccesoDatos.EjecutarCommand(ENUM_EXECUTECOMMAND.READER);
                 if (reader.HasRows)
                 {
@@ -83,6 +83,7 @@ namespace DATA.ImportarConexion
                         {
                             objAlumno.pMoe_clave = reader.GetByte(12);
                         }
+                 
                         if (!reader.IsDBNull(13))
                         {
                             objAlumno.pPlan_clave_oficial = reader.GetString(13);
@@ -124,14 +125,12 @@ namespace DATA.ImportarConexion
                             objAlumno.pPes_credtsmin = reader.GetByte(22);
                         }
 
-                        if (!reader.IsDBNull(23))
-                        {
+                        if (!reader.IsDBNull(23)){
                             objAlumno.pPes_credtsmax = reader.GetByte(23);
                         }
 
 
-                        if (!reader.IsDBNull(24))
-                        {
+                        if (!reader.IsDBNull(24)){
                             objAlumno.pper_Clave_BajaTem = reader.GetByte(24);
                         }
                        
@@ -147,8 +146,22 @@ namespace DATA.ImportarConexion
                         {
                             objAlumno.palu_AnioTermin = reader.GetString(27);
                         }
+                       
+                        if (!reader.IsDBNull(28)){
+                            objAlumno.motideserc_clave = reader.GetByte(28);
+                        }
+                        else
+                        {
+                            objAlumno.motideserc_clave = 0;
+                        }
 
-
+                        if (!reader.IsDBNull(29)){
+                            objAlumno.motivo_desercion = reader.GetString(29);
+                        }
+                        else
+                        {
+                            objAlumno.motivo_desercion = "null";
+                        }
 
                         InsertarAlumnos(objAlumno);
 
@@ -178,15 +191,28 @@ namespace DATA.ImportarConexion
             Int32 id = 0;
             try
             {
-                objAccesoDatos.consulta = "INSERT Siatema_Segumiento_Reticula_Alumnos.vw_reticula_alumnos_academico (matricula, ape_materno, nombre, ape_paterno, sexo, car_Clave, " +
-                    "pes_Clave, estatus_alu, sem_actual_alu, periodo_ingreso, estaInscrito, anio_ingreso, moe_Clave, plan_clave_oficial, plan_creditos, plan_estatus, plan_modeducativo, " +
-                    "carrera_nombre, carrera_nomcorto, especialidad_clave_oficial, especialidad_nombre, especialidad_creditos, pes_credtsmin, pes_credtsmax, per_Clave_BajaTem, alu_AnioBajaTem, per_Clave_Termin, alu_AnioTermin ) VALUES  " +
-           "('" + Alumno.pMatricula + "', '" + Alumno.pApe_mterno + "', '" + Alumno.pNombre + "', '"
-               + Alumno.pApe_paterno + "', '" + Alumno.pSexo + "', '" + Alumno.pCar_clave + "', '" + Alumno.pPes_clave + "' , '" + Alumno.pEstatus_alu + "', '" + Alumno.pSem_actual_alu
-               + "', '" + Alumno.pPeriodo_ingreso + "', '" + Alumno.pEstainscrito + "', '" + Alumno.pAnio_ingreso + "', '" + Alumno.pMoe_clave + "', '" + Alumno.pPlan_clave_oficial + "', '"
-               + Alumno.pPlan_creditos + "', '" + Alumno.pPlan_estatus + "', '" + Alumno.pPlan_modo_edducativo + "', '" + Alumno.pCarrera_mobre + "', '" + Alumno.pCarrera_nomcorto + "', '"
-               + Alumno.pEspecialidad_clave_oficial + "', '" + Alumno.pEspecialidad_nombre + "', '" + Alumno.pEspecialidad_creditos + "', '" + Alumno.pPes_credtsmin  +"', '" + Alumno.pPes_credtsmax
-               +"', '" + Alumno.pper_Clave_BajaTem + "', '" + Alumno.palu_AnioBajaTem + "', '" + Alumno.pper_Clave_Termin + "', '" + Alumno.palu_AnioTermin + "');";
+                objAccesoDatos.consulta = "INSERT vw_reticula_alumnos_academico "+
+                    "(matricula, ape_materno, nombre, ape_paterno, sexo, car_Clave, "+ 
+                    "pes_Clave, estatus_alu, sem_actual_alu, periodo_ingreso, estaInscrito,"+
+                    "anio_ingreso, moe_Clave, plan_clave_oficial, plan_creditos, plan_estatus, plan_modeducativo, " +
+                    "carrera_nombre, carrera_nomcorto, especialidad_clave_oficial, especialidad_nombre,"+
+                    "especialidad_creditos, pes_credtsmin, pes_credtsmax, per_Clave_BajaTem, alu_AnioBajaTem, "+
+                    "per_Clave_Termin, alu_AnioTermin, motideserc_clave, motivo_desercion ) VALUES  " +
+           
+                    "('" + Alumno.pMatricula + "', '" + Alumno.pApe_mterno + "', '" + Alumno.pNombre + "', '"
+               + Alumno.pApe_paterno + "', '" + Alumno.pSexo + "', '" + Alumno.pCar_clave + "', '" + Alumno.pPes_clave 
+               + "' , '" + Alumno.pEstatus_alu + "', '" + Alumno.pSem_actual_alu
+               + "', '" + Alumno.pPeriodo_ingreso + "', '" + Alumno.pEstainscrito
+               + "', '" + Alumno.pAnio_ingreso + "', '" + Alumno.pMoe_clave 
+               + "', '" + Alumno.pPlan_clave_oficial + "', '"
+               + Alumno.pPlan_creditos + "', '" + Alumno.pPlan_estatus + "', '" 
+               + Alumno.pPlan_modo_edducativo + "', '" + Alumno.pCarrera_mobre + "', '" + Alumno.pCarrera_nomcorto + "', '"
+               + Alumno.pEspecialidad_clave_oficial + "', '" 
+               + Alumno.pEspecialidad_nombre + "', '" + Alumno.pEspecialidad_creditos + "', '" + Alumno.pPes_credtsmin  
+               +"', '" + Alumno.pPes_credtsmax
+               +"', '" + Alumno.pper_Clave_BajaTem + "', '" + Alumno.palu_AnioBajaTem + "', '" 
+               + Alumno.pper_Clave_Termin + "', '" + Alumno.palu_AnioTermin +  "', '" 
+               + Alumno.motideserc_clave + "', '"+ Alumno.motivo_desercion + "');";
                 id = Convert.ToInt32(objAccesoDatos.EjecutarCommand(ENUM_EXECUTECOMMAND.SCALAR));
             }
             catch
@@ -208,10 +234,10 @@ namespace DATA.ImportarConexion
             try
             {
                 objAccesoDatos.consulta = "set SQL_SAFE_UPDATES = 0;" +
-                "delete from siatema_segumiento_reticula_alumnos.vw_reticula_alumnos_academico;" +
-                "delete from siatema_segumiento_reticula_alumnos.vw_reticula_cardex;" +
-                "delete from siatema_segumiento_reticula_alumnos.vw_reticula_materias;" +
-                "delete from siatema_segumiento_reticula_alumnos.vw_reticula_periodos;" +
+                "delete from `tray-acad`.vw_reticula_alumnos_academico;" +
+                "delete from `tray-acad`.vw_reticula_cardex;" +
+                "delete from `tray-acad`.vw_reticula_materias;" +
+                "delete from `tray-acad`.vw_reticula_periodos;" +
                 "set SQL_SAFE_UPDATES = 1;";
 
                 id = Convert.ToInt32(objAccesoDatos.EjecutarCommand(ENUM_EXECUTECOMMAND.SCALAR));
@@ -323,9 +349,6 @@ namespace DATA.ImportarConexion
         }
 
 
-
-
-
         public List<clsPeriodos> getPeriodos()
         {
             AccesoDatosSQL objAccesoDatos = new AccesoDatosSQL(false);
@@ -368,11 +391,6 @@ namespace DATA.ImportarConexion
                 objAccesoDatos.CerrarConexion();
             }
         }
-
-
-
-
-
 
 
         public void InsertarMaterias(clsMaterias Materia)
@@ -430,11 +448,6 @@ namespace DATA.ImportarConexion
                 objAccesoDatos.CerrarConexion();
             }
         }
-
-
-
-
-
 
 
 
@@ -556,10 +569,6 @@ namespace DATA.ImportarConexion
                 objAccesoDatos.CerrarConexion();
             }
         }
-
-
-
-
 
 
         public void InsertarCardex(clsCardex Cardex)

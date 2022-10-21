@@ -56,7 +56,7 @@
             <%--<div class="col-sm-4">
                 <div id="Div3" runat="server" class="thumbnail" >
     
-                    <a href="../BDimport/bd_import.aspx">
+                    <a href="../trayGeneracional/trayectoriaGeneracional.aspx">
                     <img src="<%= ResolveClientUrl("~/imgs/documentos.png")%>" alt="Trayectoria Generacional" style="max-width:150px;">
                     <h4><strong>Trayectoria Generacional</strong></h4>
                     <div class="alert alert-info">

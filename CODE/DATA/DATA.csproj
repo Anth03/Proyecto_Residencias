@@ -50,6 +50,7 @@
     <Compile Include="COMMON\ENUM_ROLES.cs" />
     <Compile Include="DAOS\AutenticacionAdminDao.cs" />
     <Compile Include="DAOS\consultas.cs" />
+    <Compile Include="DAOS\DaoGeneracional.cs" />
     <Compile Include="DAOS\DaoTrayectoria.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="DAOS\UsuariosDao.cs" />
@@ -66,6 +67,9 @@
       <Project>{0c08c4bc-3e24-40b1-805b-4721a22631ef}</Project>
       <Name>MODEL</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="dll_external\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

@@ -46,6 +46,7 @@ function inicializarDataTable() {
     });
 }
 
+
 function cargarDatos() {
     WEB.webservices.wsUsuarios.getTodos(
         function OnSuccess(response) {
