@@ -53,7 +53,7 @@
                     </a>
                 </div>
             </div>
-            <%--<div class="col-sm-4">
+            <div class="col-sm-4">
                 <div id="Div3" runat="server" class="thumbnail" >
     
                     <a href="../trayGeneracional/trayectoriaGeneracional.aspx">
@@ -64,7 +64,7 @@
                     </div>
                     </a>
                 </div>
-            </div>--%>
+            </div>
         </div>
         
 

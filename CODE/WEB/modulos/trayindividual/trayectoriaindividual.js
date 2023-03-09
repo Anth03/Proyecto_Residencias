@@ -1,12 +1,10 @@
 ﻿var btn = document.getElementById('btnConsultar');
 var textArea = document.getElementById('NoControl');
 
-
-//carga por defecto objetos en al cargar la pagina
-document.body.onload = function () {
+$(document).ready(function () {
     cargarLista('');//carga la tabla vacia 
 
-   
+
     document.getElementById("loadinchange").style.height = "0px";
     document.getElementById("loadinchange2").style.height = "0px";
     document.getElementById("loadinchange3").style.height = "0px";
@@ -14,6 +12,15 @@ document.body.onload = function () {
     document.getElementById("loadinchange5").style.height = "0px";
     document.getElementById("loadinchange6").style.height = "0px";
     document.getElementById("loadinchange7").style.height = "0px";
+
+    if (textArea.value != "") {
+        boton();
+    }
+});
+
+//carga por defecto objetos en al cargar la pagina
+document.body.onload = function () {
+    
 }
 
 // Leera la matricula, y precedera a ejecutar metodos o mostrar una notificacion sobre la matricula

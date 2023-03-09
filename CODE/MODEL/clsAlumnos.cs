@@ -11,6 +11,7 @@ namespace DATA.ImportarConexion
         public String pMatricula { get; set; }
         public String pApe_mterno { get; set; }
         public String pNombre { get; set; }
+        public String pApellidos { get; set; }
         public String pApe_paterno { get; set; }
         public String pSexo { get; set; }
         public byte pCar_clave { get; set; }
@@ -30,16 +31,12 @@ namespace DATA.ImportarConexion
         public String pEspecialidad_clave_oficial { get; set; }
         public String pEspecialidad_nombre{ get; set; }
         public int pEspecialidad_creditos{ get; set; }
-
         public byte pPes_credtsmin { get; set; }
-
         public byte pPes_credtsmax { get; set; }
-        
         public byte pper_Clave_BajaTem { get; set; }
         public int palu_AnioBajaTem { get; set; }
         public byte pper_Clave_Termin { get; set; }
         public String palu_AnioTermin { get; set; }
-     
         public byte motideserc_clave { get; set; }
         public String motivo_desercion { get; set; }
         public clsAlumnos()
@@ -85,6 +82,11 @@ namespace DATA.ImportarConexion
             this.motivo_desercion = motivo_desercion;
         }
 
-
+        public clsAlumnos(String pMatricula, String pNombre, String apellidos, String pEstatus_alu) {
+            this.pMatricula = pMatricula;
+            this.pNombre = pNombre;
+            this.pApellidos = apellidos;
+            this.pEstatus_alu = pEstatus_alu;
+        }
     }
 }

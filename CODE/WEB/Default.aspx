@@ -153,7 +153,7 @@
             <div class="collapse navbar-collapse" id="myNavbar">
                 <ul class="nav navbar-nav navbar-right">
                     <li><a href="#inicio">INICIO</a></li>
-                    <li><a href="#opciones">SECCION 1</a></li>
+                    <%-- <li><a href="#opciones">SECCION 1</a></li>
                     <%--<li><a href="#preguntasfrecuentes">SECCION 2</a></li>--%>
                 </ul>
             </div>
@@ -184,7 +184,7 @@
         </div>
     </div>
 
-
+    <%-- 
     <div id="opciones" class="container-fluid text-center bg-grey" style="background:none;">
         <h2><strong>SECCION 1</strong></h2>
         <div class="row text-center">
@@ -213,14 +213,14 @@
         </div>
         <div class="col-lg-2""></div>
        </div>
-    </div>
+    </div> --%>
 
     <!--Imagen 2 Para el efecto parallax-->
     <div class="bgimg-1"></div>
 
     
     <!--SECCION 2-->
-    <div id="preguntasfrecuentes" class="container-fluid text-center">
+    <%--<div id="preguntasfrecuentes" class="container-fluid text-center">
 
         <div class="col-sm-2 col-md-3 "></div>
         <div class="col-sm-4 col-md-3 ">
@@ -236,7 +236,7 @@
             </div>
         </div>
         <div class="col-sm-2 col-md-3"></div>
-    </div>
+    </div> --%>
 
     <footer class="container-fluid text-center">
         <a href="#defaultPage" title="To Top" class="btn btn-danger rounded-circle grow"">

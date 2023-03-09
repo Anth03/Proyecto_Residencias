@@ -42,6 +42,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="clsAcumuladosyPendientes.cs" />
+    <Compile Include="clsAspirantes.cs" />
     <Compile Include="clsCarreras.cs" />
     <Compile Include="clsCreditosContabilizados.cs" />
     <Compile Include="clsCursosEspRepAcumulados.cs" />
@@ -50,6 +51,7 @@
     <Compile Include="clsCardex.cs" />
     <Compile Include="clsCreditosReticula.cs" />
     <Compile Include="clsKardex.cs" />
+    <Compile Include="clsMateria.cs" />
     <Compile Include="clsMaterias.cs" />
     <Compile Include="clsPeriodos.cs" />
     <Compile Include="clspromedio.cs" />

@@ -23,6 +23,7 @@ namespace WEB.webservices
     {
         /* intercambia los datos de la base de datos que estan en el .dao al js, sirve para intercambiar datos entre aplicaciones.*/
 
+        //Año de los combos
         [WebMethod(EnableSession = true)]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
         public string getAnio()
@@ -40,7 +41,7 @@ namespace WEB.webservices
             return strJSON;
         }
 
-
+        // Semestre de los combos
         [WebMethod(EnableSession = true)]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
         public string getSemestres()
@@ -58,7 +59,7 @@ namespace WEB.webservices
             return strJSON;
         }
 
-
+        // Carrera de los combos
         [WebMethod(EnableSession = true)]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
         public string getCarrera()
@@ -76,7 +77,7 @@ namespace WEB.webservices
             return strJSON;
         }
 
-
+        // Calificaciones aprobatorias
         [WebMethod(EnableSession = true)]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
         public string getCalificacionFinAprob(string carreraAnio, int per, int anio, int semestre)
@@ -94,15 +95,15 @@ namespace WEB.webservices
             return strJSON;
         }
 
-
+        // Bajas temporales
         [WebMethod(EnableSession = true)]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
-        public string getBTxSemestre(string carreraAnio,int periodo, int anio, int semestre)
+        public string getBTxSemestre(string carrera, int ingreso,int periodo, int anio, int semestre)
         {
             String strJSON = "";
             try
             {
-                int total = new DaoGeneracional().getBTxSemestre(carreraAnio,periodo, anio, semestre);
+                int total = new DaoGeneracional().getBTxSemestre(carrera,ingreso,periodo, anio, semestre);
                 strJSON = (new JavaScriptSerializer()).Serialize(total);
             }
             catch (Exception ex)
@@ -112,15 +113,15 @@ namespace WEB.webservices
             return strJSON;
         }
 
-
+        // Eficiencia terminal
         [WebMethod(EnableSession = true)]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
-        public string getEficienciaTerminal(string carreraAnio, int semestre, int anio, int peri)
+        public string getEficienciaTerminal(string carrera, int ingreso, int perin, int anio, int peri)
         {
             String strJSON = "";
             try
             {
-                int total = new DaoGeneracional().getEficienciaTerminal(carreraAnio, semestre, anio, peri);
+                int total = new DaoGeneracional().getEficienciaTerminal(carrera, ingreso, perin, anio, peri);
                 strJSON = (new JavaScriptSerializer()).Serialize(total);
             }
             catch (Exception ex)
@@ -130,15 +131,15 @@ namespace WEB.webservices
             return strJSON;
         }
 
-
+        // Bajas definitivas
         [WebMethod(EnableSession = true)]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
-        public string getBD(string carreraAnio, int periodoIng, int anio, int per)
+        public string getBD(string carrera, int ingreso, int periodoIng, int per, int anio)
         {
             String strJSON = "";
             try
             {
-                int total = new DaoGeneracional().getBD(carreraAnio, periodoIng, anio, per);
+                int total = new DaoGeneracional().getBD(carrera, ingreso, periodoIng, per, anio);
                 strJSON = (new JavaScriptSerializer()).Serialize(total);
             }
             catch (Exception ex)
@@ -148,7 +149,7 @@ namespace WEB.webservices
             return strJSON;
         }
 
-
+        // Tabla de estudiantes
         [WebMethod(EnableSession = true)]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
         public string getTablaAlumnos(int anio, int periodo, string carrera)
@@ -156,7 +157,7 @@ namespace WEB.webservices
             String strJSON = "";
             try
             {
-                List<String> lstLista = new DaoGeneracional().getTablaAlumnos(anio, periodo, carrera);
+                List<clsAlumnos> lstLista = new DaoGeneracional().getTablaAlumnos(anio, periodo, carrera);
                 strJSON = (new JavaScriptSerializer()).Serialize(lstLista);
             }
             catch (Exception ex)
@@ -166,14 +167,33 @@ namespace WEB.webservices
             return strJSON;
         }
 
+        // Tabla de materias
         [WebMethod(EnableSession = true)]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
-        public string getDeserciones(string carreraAnio, int periodo, int semestreTermino, int anioTermino)
+        public string getTablaMaterias(string carrera, int ingreso, int perin, int anio, int per, int per2)
         {
             String strJSON = "";
             try
             {
-                int total = new DaoGeneracional().getDeserciones(carreraAnio, periodo, semestreTermino, anioTermino);
+                List<clsMateria> lstLista = new DaoGeneracional().getTablaMaterias(carrera, ingreso, perin, anio, per, per2);
+                strJSON = (new JavaScriptSerializer()).Serialize(lstLista);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return strJSON;
+        }
+
+        //Materias aprobatorias
+        [WebMethod(EnableSession = true)]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public string getMateriasAprobacionSuma(string carrera, int ingreso, int perin, int anio, int periodo, int periodo2)
+        {
+            String strJSON = "";
+            try
+            {
+                double total = new DaoGeneracional().getMateriasAprobacionSuma(carrera, ingreso, perin, anio, periodo, periodo2);
                 strJSON = (new JavaScriptSerializer()).Serialize(total);
             }
             catch (Exception ex)
@@ -183,14 +203,15 @@ namespace WEB.webservices
             return strJSON;
         }
 
+        //Aprobacion
         [WebMethod(EnableSession = true)]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
-        public string getMateriasAprobacionSuma(string carreraAnio, int anio, int periodo, int semestre)
+        public string getAprobacion(string carrera, int ingreso, int perin, int anio, int periodo , int periodo2)
         {
             String strJSON = "";
             try
             {
-                double total = new DaoGeneracional().getMateriasAprobacionSuma(carreraAnio, anio, periodo, semestre);
+                double total = new DaoGeneracional().getAprobacion(carrera, ingreso, perin, anio, periodo, periodo2);
                 strJSON = (new JavaScriptSerializer()).Serialize(total);
             }
             catch (Exception ex)
@@ -200,15 +221,15 @@ namespace WEB.webservices
             return strJSON;
         }
 
-
+        //Reprobacion
         [WebMethod(EnableSession = true)]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
-        public string getAprobacion(string carreraAnio, int semestre, int anio, int periodo)
+        public string getReprobacion(string carrera, int ingreso, int perin, int anio, int periodo, int periodo2)
         {
             String strJSON = "";
             try
             {
-                double total = new DaoGeneracional().getAprobacion(carreraAnio, semestre, anio, periodo);
+                double total = new DaoGeneracional().getReprobacion(carrera, ingreso, perin, anio, periodo, periodo2);
                 strJSON = (new JavaScriptSerializer()).Serialize(total);
             }
             catch (Exception ex)
@@ -218,16 +239,15 @@ namespace WEB.webservices
             return strJSON;
         }
 
-
-
+        //TOTAL MATERIAS INSCRITAS
         [WebMethod(EnableSession = true)]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
-        public string getReprobacion(string carreraAnio, int semestre, int anio, int periodo)
+        public string getTMI(string carrera, int ingreso, int perin, int anio, int periodo, int periodo2)
         {
             String strJSON = "";
             try
             {
-                double total = new DaoGeneracional().getReprobacion(carreraAnio, semestre, anio, periodo);
+                double total = new DaoGeneracional().getTMI(carrera, ingreso, perin, anio, periodo, periodo2);
                 strJSON = (new JavaScriptSerializer()).Serialize(total);
             }
             catch (Exception ex)
@@ -235,6 +255,96 @@ namespace WEB.webservices
                 throw ex;
             }
             return strJSON;
+        }
+
+        //TOTAL MATERIAS REPROBADAS
+        [WebMethod(EnableSession = true)]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public string getTMR(string carrera, int ingreso, int perin, int anio, int periodo, int periodo2)
+        {
+            String strJSON = "";
+            try
+            {
+                double total = new DaoGeneracional().getTMR(carrera, ingreso, perin, anio, periodo, periodo2);
+                strJSON = (new JavaScriptSerializer()).Serialize(total);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return strJSON;
+        }
+
+        //TOTAL alumnos egresados
+        [WebMethod(EnableSession = true)]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public string getTAE(string carrera, int ingreso, int perin)
+        {
+            String strJSON = "";
+            try
+            {
+                double total = new DaoGeneracional().getTAE(carrera, ingreso, perin);
+                strJSON = (new JavaScriptSerializer()).Serialize(total);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return strJSON;
+        }
+
+        // Tabla de aspirantes
+        [WebMethod(EnableSession = true)]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public string getAspirantes(string carrera, int ingreso, int perin)
+        {
+            String strJSON = "";
+            try
+            {
+                clsAspirantes lstLista = new DaoGeneracional().getTablaAspirantes(carrera, ingreso, perin);
+                strJSON = (new JavaScriptSerializer()).Serialize(lstLista);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return strJSON;
+        }
+
+        // Tabla de aspirantes insercion
+        [WebMethod(EnableSession = true)]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public bool setAspirantes(string carrera, int ingreso, int perin, int fichas, int prope, int acept, int insFicha, int insPrope, int total, double abs)
+        {
+            bool resultado ;
+            try
+            {
+                resultado = new DaoGeneracional().InsertarAspirantes(carrera, ingreso, perin, fichas, prope, acept, insFicha, insPrope, total, abs);
+                
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return resultado;
+        }
+
+        // Tabla de aspirantes insercion
+        [WebMethod(EnableSession = true)]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public bool setAspirantesEdit(string carrera, int ingreso, int perin, int fichas, int prope, int acept, int insFicha, int insPrope, int total, double abs)
+        {
+            bool resultado;
+            try
+            {
+                resultado = new DaoGeneracional().EditarAspirantes(carrera, ingreso, perin, fichas, prope, acept, insFicha, insPrope, total, abs);
+
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return resultado;
         }
 
     }

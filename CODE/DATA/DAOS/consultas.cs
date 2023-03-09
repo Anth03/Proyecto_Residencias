@@ -19,12 +19,12 @@ namespace DATA.ImportarConexion
             List<clsAlumnos> lstAlumnos = new List<clsAlumnos>();
             try
             {
-
                 objAccesoDatos.consulta = "SELECT matricula, ape_materno, nombre, ape_paterno, sexo, car_Clave, pes_Clave, estatus_alu, "
-            + "sem_actual_alu, periodo_ingreso, estaInscrito, anio_ingreso, moe_Clave, plan_clave_oficial, plan_creditos, "
-            + "plan_estatus, plan_modeducativo, carrera_nombre, carrera_nomcorto, especialidad_clave_oficial, especialidad_nombre, "
-            + "especialidad_creditos, pes_credtsmin, pes_credtsmax,  per_Clave_BajaTem, alu_AnioBajaTem, per_Clave_Termin, alu_AnioTermin, motideserc_clave, motivo_desercion  FROM vw_reticula_alumnos_academico;";
+                + "sem_actual_alu, periodo_ingreso, estaInscrito, anio_ingreso, moe_Clave, plan_clave_oficial, plan_creditos, "
+                + "plan_estatus, plan_modeducativo, carrera_nombre, carrera_nomcorto, especialidad_clave_oficial, especialidad_nombre, "
+                + "especialidad_creditos, pes_credtsmin, pes_credtsmax,  per_Clave_BajaTem, alu_AnioBajaTem, per_Clave_Termin, alu_AnioTermin, motideserc_clave, motivo_desercion  FROM vw_reticula_alumnos_academico;";
                 SqlDataReader reader = (SqlDataReader)objAccesoDatos.EjecutarCommand(ENUM_EXECUTECOMMAND.READER);
+                 
                 if (reader.HasRows)
                 {
                     while (reader.Read())
@@ -189,8 +189,7 @@ namespace DATA.ImportarConexion
         {
             AccesoDatosMySQL objAccesoDatos = new AccesoDatosMySQL(false);
             Int32 id = 0;
-            try
-            {
+            try{
                 objAccesoDatos.consulta = "INSERT vw_reticula_alumnos_academico "+
                     "(matricula, ape_materno, nombre, ape_paterno, sexo, car_Clave, "+ 
                     "pes_Clave, estatus_alu, sem_actual_alu, periodo_ingreso, estaInscrito,"+
@@ -225,8 +224,6 @@ namespace DATA.ImportarConexion
             }
         }
 
-
-
         public void LimpiarTablas()
         {
             AccesoDatosMySQL objAccesoDatos = new AccesoDatosMySQL(false);
@@ -251,12 +248,7 @@ namespace DATA.ImportarConexion
                 objAccesoDatos.CerrarConexion();
             }
 
-
-
-
         }
-
-
 
         public List<clsMaterias> getMaterias()
         {
@@ -543,8 +535,6 @@ namespace DATA.ImportarConexion
             }
         }
 
-
-
         public void InsertarPeriodo(clsPeriodos Periodo)
         {
 
@@ -688,14 +678,8 @@ namespace DATA.ImportarConexion
         ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         //codigo para traer los datos la base de datos local
 
-
-
     }
 }
-
-
-
-
 
 //mover
 

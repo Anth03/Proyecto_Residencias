@@ -1,7 +1,6 @@
 ﻿<%@ Page Language="C#" MasterPageFile="~/MasterPageUsers.Master" AutoEventWireup="true" CodeBehind="trayectoriaindividual.aspx.cs" Inherits="WEB.modulos.trayindividual.trayectoriaindividual" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="CPH_HEAD" runat="server">
-
     <style type="text/css">
         #load {
             height: 199px;
@@ -73,7 +72,8 @@
                             <div class="form-group">
                                 <div class="input-group">
                                     <span class="input-group-addon" id="sizing-addon2">Número de Control:</span>
-                                    <input id="NoControl" type="text" class="form-control" placeholder="Numero de Control">
+                                    <%--<input id="NoControl" type="text" class="form-control" placeholder="Numero de Control" value="<%=Request["matricula"] != null? Request["matricula"]: "" %>"/>--%>
+                                    <input id="NoControl" type="text" class="form-control" placeholder="Numero de Control" value="<%= Request.QueryString["matricula"] %>"/>
                                     <span class="input-group-btn">
                                         <button class="btn btn-primary" type="button" onclick="boton()" id="btnConsultar">Consultar</button>
                                     </span>
