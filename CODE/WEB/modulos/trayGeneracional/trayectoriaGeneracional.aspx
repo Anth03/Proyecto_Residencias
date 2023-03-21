@@ -253,6 +253,18 @@
             font-size: 25px;
             font-weight: bolder;
         }
+
+        .auto-style1 {
+            width: 300px;
+            position: absolute;
+            height: 42px;
+        }
+
+        .auto-style2 {
+            width: 300px;
+            position: absolute;
+            height: 62px;
+        }
     </style>
 
 
@@ -338,16 +350,17 @@
                 </div>
                 <p>&nbsp;</p>
                 <div style="text-align: center">
-                    <label>Absorción:
+                    <label>
+                        Absorción:
                         <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control" id="Aspirante7" />
-                    </label><br />
+                    </label>
+                    <br />
                     <button onclick="Guardar()" type="button" class=" btn btn-primary btn-lg" id="btnGuardar" disabled>Guardar</button>
                     <button onclick="Editar()" type="button" class=" btn btn-primary btn-lg" id="btnEditar" disabled>Editar</button>
                 </div>
             </div>
 
         </div>
-
 
         <div id="TablaSeguimiento">
             <h2 style="text-align: left"><strong>Seguimiento Generacional</strong></h2>
@@ -403,588 +416,1455 @@
                             <td class="titulo" style="background-color: #e7e7e7; position: absolute; width: 300px; height: 50px;">
                                 <div style="background-color: #e7e7e7;">Ingresos / Reinscripciones</div>
                             </td>
-                            <td style="padding-left: 300px !important;">
-                                <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control" id="Esem1"></td>
-                            <td>
-                                <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control" id="Esem2"></td>
-                            <td>
-                                <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control" id="Esem3"></td>
-                            <td>
-                                <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control" id="Esem4"></td>
-                            <td>
-                                <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control" id="Esem5"></td>
-                            <td>
-                                <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control" id="Esem6"></td>
-                            <td>
-                                <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control" id="Esem7"></td>
-                            <td>
-                                <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control" id="Esem8"></td>
-                            <td>
-                                <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control" id="Esem9"></td>
-                            <td>
-                                <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control" id="Esem10"></td>
-                            <td>
-                                <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control" id="Esem11"></td>
-                            <td>
-                                <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control" id="Esem12"></td>
-                            <td>
-                                <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control" id="Esem13"></td>
+                            <td style="padding-left: 300px !important; text-align: center" class="col-lg-2">
+                                <div class="form-control" style="background-color: #e7e7e7;">
+                                    <p style="text-align: center" id="Esem1"></p>
+                                </div>
+                                <td style="text-align: center" class="col-lg-2">
+                                    <div class="form-control" style="background-color: #e7e7e7;">
+                                        <p style="text-align: center" id="Esem2"></p>
+                                    </div>
+                                </td>
+                            <td style="text-align: center" class="col-lg-2">
+                                <div class="form-control" style="background-color: #e7e7e7;">
+                                    <p style="text-align: center" id="Esem3"></p>
+                                </div>
+                            </td>
+                            <td style="text-align: center" class="col-lg-2">
+                                <div class="form-control" style="background-color: #e7e7e7;">
+                                    <p style="text-align: center" id="Esem4"></p>
+                                </div>
+                            </td>
+                            <td style="text-align: center" class="col-lg-2">
+                                <div class="form-control" style="background-color: #e7e7e7;">
+                                    <p style="text-align: center" id="Esem5"></p>
+                                </div>
+                            </td>
+                            <td style="text-align: center" class="col-lg-2">
+                                <div class="form-control" style="background-color: #e7e7e7;">
+                                    <p style="text-align: center" id="Esem6"></p>
+                                </div>
+                            </td>
+                            <td style="text-align: center" class="col-lg-2">
+                                <div class="form-control" style="background-color: #e7e7e7;">
+                                    <p style="text-align: center" id="Esem7"></p>
+                                </div>
+                            </td>
+                            <td style="text-align: center" class="col-lg-2">
+                                <div class="form-control" style="background-color: #e7e7e7;">
+                                    <p style="text-align: center" id="Esem8"></p>
+                                </div>
+                            </td>
+                            <td style="text-align: center" class="col-lg-2">
+                                <div class="form-control" style="background-color: #e7e7e7;">
+                                    <p style="text-align: center" id="Esem9"></p>
+                                </div>
+                            </td>
+                            <td style="text-align: center" class="col-lg-2">
+                                <div class="form-control" style="background-color: #e7e7e7;">
+                                    <p style="text-align: center" id="Esem10"></p>
+                                </div>
+                            </td>
+                            <td style="text-align: center" class="col-lg-2">
+                                <div class="form-control" style="background-color: #e7e7e7;">
+                                    <p style="text-align: center" id="Esem11"></p>
+                                </div>
+                            </td>
+                            <td style="text-align: center" class="col-lg-2">
+                                <div class="form-control" style="background-color: #e7e7e7;">
+                                    <p style="text-align: center" id="Esem12"></p>
+                                </div>
+                            </td>
+                            <td style="text-align: center" class="col-lg-2">
+                                <div class="form-control" style="background-color: #e7e7e7;">
+                                    <p style="text-align: center" id="Esem13"></p>
+                                </div>
+                            </td>
                         </tr>
                         <tr>
                             <td style="width: 300px; word-wrap: break-word; text-align: center; background-color: #e7e7e7; position: absolute; height: 50px;">Bajas temporales</td>
-                            <td style="padding-left: 300px !important;">
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Btemp1">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Btemp1Prom">
-                                </div>
+                            <td style="padding-left: 300px !important; text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Btemp1"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Btemp1Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Btemp2">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Btemp2Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Btemp2"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Btemp2Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Btemp3">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Btemp3Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Btemp3"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Btemp3Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Btemp4">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Btemp4Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Btemp4"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Btemp4Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Btemp5">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Btemp5Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Btemp5"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Btemp5Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Btemp6">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Btemp6Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Btemp6"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Btemp6Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Btemp7">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Btemp7Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Btemp7"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Btemp7Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Btemp8">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Btemp8Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Btemp8"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Btemp8Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Btemp9">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Btemp9Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Btemp9"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Btemp9Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Btemp10">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Btemp10Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Btemp10"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Btemp10Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Btemp11">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Btemp11Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Btemp11"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Btemp11Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Btemp12">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Btemp12Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Btemp12"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Btemp12Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Btemp13">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Btemp13Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Btemp13"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Btemp13Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
                         </tr>
                         <tr>
                             <td style="width: 300px; word-wrap: break-word; text-align: center; background-color: #e7e7e7; position: absolute; height: 50px;">Bajas definitivas</td>
-                            <td style="padding-left: 300px !important;">
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Bdef1">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Bdef1Prom">
-                                </div>
+                            <td style="padding-left: 300px !important; text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Bdef1"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Bdef1Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Bdef2">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Bdef2Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Bdef2"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Bdef2Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Bdef3">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Bdef3Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Bdef3"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Bdef3Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Bdef4">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Bdef4Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Bdef4"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Bdef4Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Bdef5">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Bdef5Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Bdef5"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Bdef5Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Bdef6">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Bdef6Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Bdef6"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Bdef6Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Bdef7">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Bdef7Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Bdef7"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Bdef7Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Bdef8">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Bdef8Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Bdef8"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Bdef8Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Bdef9">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Bdef9Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Bdef9"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Bdef9Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Bdef10">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Bdef10Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Bdef10"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Bdef10Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Bdef11">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Bdef11Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Bdef11"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Bdef11Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Bdef12">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Bdef12Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Bdef12"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Bdef12Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Bdef13">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Bdef13Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Bdef13"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Bdef13Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
                         </tr>
                         <tr>
                             <td style="width: 300px; word-wrap: break-word; text-align: center; background-color: #e7e7e7; position: absolute; height: 50px;">Aprobación</td>
-                            <td style="padding-left: 300px !important;">
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Apro1">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Apro1Prom">
-                                </div>
+                            <td style="padding-left: 300px !important; text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Apro1"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Apro1Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Apro2">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Apro2Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Apro2"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Apro2Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Apro3">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Apro3Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Apro3"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Apro3Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Apro4">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Apro4Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Apro4"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Apro4Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Apro5">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Apro5Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Apro5"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Apro5Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Apro6">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Apro6Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Apro6"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Apro6Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Apro7">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Apro7Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Apro7"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Apro7Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Apro8">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Apro8Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Apro8"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Apro8Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Apro9">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Apro9Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Apro9"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Apro9Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Apro10">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Apro10Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Apro10"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Apro10Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Apro11">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Apro11Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Apro11"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Apro11Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Apro12">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Apro12Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Apro12"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Apro12Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Apro13">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Apro13Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Apro13"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Apro13Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
+
                         </tr>
                         <tr>
                             <td style="width: 300px; word-wrap: break-word; text-align: center; background-color: #e7e7e7; position: absolute; height: 50px;">Reprobación</td>
-                            <td style="padding-left: 300px !important;">
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Repro1">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Repro1Prom">
-                                </div>
+                            <td style="padding-left: 300px !important; text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Repro1"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Repro1Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Repro2">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Repro2Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Repro2"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Repro2Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Repro3">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Repro3Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Repro3"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Repro3Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Repro4">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Repro4Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Repro4"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Repro4Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Repro5">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Repro5Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Repro5"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Repro5Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Repro6">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Repro6Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Repro6"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Repro6Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Repro7">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Repro7Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Repro7"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Repro7Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Repro8">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Repro8Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Repro8"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Repro8Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Repro9">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Repro9Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Repro9"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Repro9Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Repro10">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Repro10Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Repro10"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Repro10Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Repro11">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Repro11Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Repro11"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Repro11Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Repro12">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Repro12Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Repro12"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Repro12Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Repro13">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="Repro13Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Repro13"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="Repro13Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
                         </tr>
                         <tr>
                             <td class="titulo" style="background-color: #e7e7e7; position: absolute; width: 300px; height: 50px;">
                                 <div style="background-color: #e7e7e7;">Total de materias inscritas</div>
                             </td>
-                            <td style="padding-left: 300px !important;">
-                                <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control" id="TMI1"></td>
-                            <td>
-                                <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control" id="TMI2"></td>
-                            <td>
-                                <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control" id="TMI3"></td>
-                            <td>
-                                <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control" id="TMI4"></td>
-                            <td>
-                                <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control" id="TMI5"></td>
-                            <td>
-                                <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control" id="TMI6"></td>
-                            <td>
-                                <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control" id="TMI7"></td>
-                            <td>
-                                <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control" id="TMI8"></td>
-                            <td>
-                                <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control" id="TMI9"></td>
-                            <td>
-                                <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control" id="TMI10"></td>
-                            <td>
-                                <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control" id="TMI11"></td>
-                            <td>
-                                <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control" id="TMI12"></td>
-                            <td>
-                                <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control" id="TMI13"></td>
+                            <td style="padding-left: 300px !important; text-align: center" class="col-lg-2">
+                                <div class="form-control" style="background-color: #e7e7e7;">
+                                    <p style="text-align: center" id="TMI1"></p>
+                                </div>
+                                <td style="text-align: center" class="col-lg-2">
+                                    <div class="form-control" style="background-color: #e7e7e7;">
+                                        <p style="text-align: center" id="TMI2"></p>
+                                    </div>
+                                </td>
+                            <td style="text-align: center" class="col-lg-2">
+                                <div class="form-control" style="background-color: #e7e7e7;">
+                                    <p style="text-align: center" id="TMI3"></p>
+                                </div>
+                            </td>
+                            <td style="text-align: center" class="col-lg-2">
+                                <div class="form-control" style="background-color: #e7e7e7;">
+                                    <p style="text-align: center" id="TMI4"></p>
+                                </div>
+                            </td>
+                            <td style="text-align: center" class="col-lg-2">
+                                <div class="form-control" style="background-color: #e7e7e7;">
+                                    <p style="text-align: center" id="TMI5"></p>
+                                </div>
+                            </td>
+                            <td style="text-align: center" class="col-lg-2">
+                                <div class="form-control" style="background-color: #e7e7e7;">
+                                    <p style="text-align: center" id="TMI6"></p>
+                                </div>
+                            </td>
+                            <td style="text-align: center" class="col-lg-2">
+                                <div class="form-control" style="background-color: #e7e7e7;">
+                                    <p style="text-align: center" id="TMI7"></p>
+                                </div>
+                            </td>
+                            <td style="text-align: center" class="col-lg-2">
+                                <div class="form-control" style="background-color: #e7e7e7;">
+                                    <p style="text-align: center" id="TMI8"></p>
+                                </div>
+                            </td>
+                            <td style="text-align: center" class="col-lg-2">
+                                <div class="form-control" style="background-color: #e7e7e7;">
+                                    <p style="text-align: center" id="TMI9"></p>
+                                </div>
+                            </td>
+                            <td style="text-align: center" class="col-lg-2">
+                                <div class="form-control" style="background-color: #e7e7e7;">
+                                    <p style="text-align: center" id="TMI10"></p>
+                                </div>
+                            </td>
+                            <td style="text-align: center" class="col-lg-2">
+                                <div class="form-control" style="background-color: #e7e7e7;">
+                                    <p style="text-align: center" id="TMI11"></p>
+                                </div>
+                            </td>
+                            <td style="text-align: center" class="col-lg-2">
+                                <div class="form-control" style="background-color: #e7e7e7;">
+                                    <p style="text-align: center" id="TMI12"></p>
+                                </div>
+                            </td>
+                            <td style="text-align: center" class="col-lg-2">
+                                <div class="form-control" style="background-color: #e7e7e7;">
+                                    <p style="text-align: center" id="TMI13"></p>
+                                </div>
+                            </td>
                         </tr>
                         <tr>
                             <td style="width: 300px; word-wrap: break-word; text-align: center; background-color: #e7e7e7; position: absolute; height: 50px;">Total de materias aprobadas</td>
-                            <td style="padding-left: 300px !important;">
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFA1">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFA1Prom">
-                                </div>
+                            <td style="padding-left: 300px !important; text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFA1"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFA1Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFA2">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFA2Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFA2"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFA2Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFA3">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFA3Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFA3"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFA3Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFA4">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFA4Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFA4"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFA4Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFA5">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFA5Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFA5"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFA5Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFA6">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFA6Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFA6"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFA6Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFA7">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFA7Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFA7"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFA7Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFA8">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFA8Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFA8"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFA8Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFA9">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFA9Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFA9"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFA9Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFA10">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFA10Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFA10"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFA10Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFA11">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFA11Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFA11"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFA11Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFA12">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFA12Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFA12"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFA12Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFA13">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFA13Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFA13"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFA13Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
                         </tr>
                         <tr>
                             <td style="width: 300px; word-wrap: break-word; text-align: center; background-color: #e7e7e7; position: absolute; height: 50px;">Total de materias reprobadas</td>
-                            <td style="padding-left: 300px !important">
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFR1">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFR1Prom">
-                                </div>
+                            <td style="padding-left: 300px !important; text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFR1"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFR1Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFR2">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFR2Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFR2"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFR2Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFR3">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFR3Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFR3"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFR3Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFR4">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFR4Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFR4"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFR4Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFR5">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFR5Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFR5"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFR5Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFR6">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFR6Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFR6"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFR6Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFR7">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFR7Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFR7"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFR7Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFR8">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFR8Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFR8"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFR8Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFR9">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFR9Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFR9"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFR9Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFR10">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFR10Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFR10"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFR10Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFR11">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFR11Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFR11"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFR11Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFR12">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFR12Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFR12"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFR12Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
-                            <td>
-                                <div class="celda">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFR13">
-                                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control doble" id="CFR13Prom">
-                                </div>
+                            <td style="text-align: center" class="col-lg-2">
+                                <table>
+                                    <tr class="row">
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFR13"></p>
+                                            </div>
+                                        </td>
+                                        <td class="col-lg-1" style="text-align: center">
+                                            <div class="form-control doble" style="background-color: #e7e7e7;">
+                                                <p style="text-align: center" id="CFR13Prom"></p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
                             </td>
                         </tr>
                     </tbody>
-
                 </table>
             </div>
-
-            <div style="text-align: center">
-                <label>
-                    Alumnos egresados: 
-                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control" id="TotalEG">
-                    <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control" id="TotalEGP">
-                </label>
+        </div>
+        <p>&nbsp;</p>
+        <div style="text-align: center" class="row">
+            <div class="col-lg-4"></div>
+            <div class="col-lg-2" style="text-align: right">
+                <label>Alumnos egresados:</label>
             </div>
-            <div style = "text-align: right">
-                    <button onclick="Expotar()" type="button" class=" btn btn-primary btn-lg" id="btnExportar" disabled>Exportar a Excel</button>
-            </div>
+            <div class="col-lg-1">
+                <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control" id="TotalEG"></div>
+            <div class="col-lg-1">
+                <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control" id="TotalEGP"></div>
+        </div>
+        <div style="text-align: right">
+            <button onclick="tableToExcel('segGeneracional','Trayectoria Académica')" type="button" class=" btn btn-primary btn-lg" id="btnExportar" disabled>Exportar a Excel</button>
+        </div>
 
-            <div style="text-align: center;" class="table-responsive">
-                <table border="1" style="margin: 0 auto;" class="table table-bordered" id="table2"></table>
-            </div>
+        <div style="text-align: center;" class="table-responsive">
+            <table border="1" style="margin: 0 auto;" class="table table-bordered" id="table2"></table>
+        </div>
 
-            <p>&nbsp;</p>
-            <p></p>
-            <div id="TablaEstudiantes">
-                <h2 style="text-align: left"><strong>Estudiantes</strong></h2>
-                <hr class="new1">
-                <div style="text-align: center; width: 100%; align-content: center center" class="table-responsive">
-                    <table border="1" style="margin: auto; width: 60%" class="table table-bordered" id="tableStudents"></table>
-                </div>
+        <p>&nbsp;</p>
+        <p></p>
+        <div id="TablaEstudiantes">
+            <h2 style="text-align: left"><strong>Estudiantes</strong></h2>
+            <hr class="new1">
+            <div style="text-align: center; width: 100%; align-content: center center" class="table-responsive">
+                <table border="1" style="margin: auto; width: 60%" class="table table-bordered" id="tableStudents"></table>
             </div>
+        </div>
 
-            <div id="MateriasReprobadas">
-                <h2 style="text-align: left"><strong>Materias Reprobadas</strong></h2>
-                <hr class="new1">
+        <div class="container-fluid">
+            <h2 style="text-align: left"><strong>Materias Reprobadas</strong></h2>
+            <hr class="new1">
+            <div class="col-xs-6" id="MateriasReprobadas">
                 <div style="text-align: center; width: 100%; align-content: center center" class="table-responsive">
                     <table border="1" style="margin: auto; width: 60%" class="table table-bordered" id="tblMaterias"></table>
                 </div>
             </div>
+            <div class="col-xs-6">
+                <div id="graficaMat">
+                    <canvas id="myChart3"></canvas>
+                </div>
+            </div>
         </div>
+
         <p>&nbsp;</p>
 
 
@@ -1003,6 +1883,7 @@
         <link href="<%= ResolveClientUrl("~/Content/dataTables.bootstrap.min.css") %>" rel="stylesheet" type="text/css" />
         <script src="<%= ResolveClientUrl("~/Scripts/jquery.dataTables.min.js") %>" type="text/javascript"></script>
         <script src="<%= ResolveClientUrl("~/Scripts/dataTables.bootstrap.min.js") %>" type="text/javascript"></script>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.1/dist/chart.min.js"></script>
         <script src="trayectoriaGeneracional.js"></script>
         <script src="../../Scripts/dialogosjQuery.js"></script>
         <script src="../../../Scripts/bootstrapValidator.min.js"></script>

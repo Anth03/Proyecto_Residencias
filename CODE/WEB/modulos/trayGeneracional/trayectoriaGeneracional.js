@@ -7,14 +7,12 @@ var CarreraGuardar;
 var InicialCarrera;
 var btn = document.getElementById('btnConsultar');
 var a = 0, b = 0, c = 0, d = 0, e = 0;
-
+const ctx3 = document.getElementById('myChart3').getContext('2d');
 
 $(document).ready(function () {
     configurarUI();
 
 });
-
-
 
 function configurarUI() {
 
@@ -219,6 +217,7 @@ function llenarSemestres(SemInicial, Anio) {
     }
 
     llenarTAE(CarreraGuardar, AnioGuardar, peri);
+    $("#btnExportar").prop('disabled', false);
 }
 
 /*Funcion eficiencia terminal*/
@@ -226,7 +225,7 @@ function llenarEficiencia(carrera, ingreso , perin, anio, peri, semestre) {
     WEB.webservices.wsTrayectoriaGeneracional.getEficienciaTerminal(carrera, ingreso, perin, anio, peri, function (result) {
         TotalEficiencia = JSON.parse(result);
 
-        document.getElementById("Esem" + semestre).value = TotalEficiencia;
+        document.getElementById("Esem" + semestre).innerHTML = TotalEficiencia;
         
     },
         function (error) {
@@ -240,7 +239,7 @@ function llenarBT(carrera, ingreso, periodo, anio, semestre, index) {
     WEB.webservices.wsTrayectoriaGeneracional.getBTxSemestre(carrera, ingreso, periodo, anio, semestre, function (result) {
         TotalBT = JSON.parse(result);
 
-        document.getElementById("Btemp" + index).value = TotalBT;
+        document.getElementById("Btemp" + index).innerHTML = TotalBT;
        
     },
         function (error) {
@@ -255,7 +254,7 @@ function llenarCalifAprobacion(carrera, ingreso, perin, anio, periodo, periodo2,
     WEB.webservices.wsTrayectoriaGeneracional.getMateriasAprobacionSuma(carrera, ingreso, perin, anio, periodo, periodo2, function (result) {
         TotalCalifAprobacion = JSON.parse(result);
 
-        document.getElementById("CFA" + semestre).value = TotalCalifAprobacion;
+        document.getElementById("CFA" + semestre).innerHTML = TotalCalifAprobacion;
 
     },
         function (error) {
@@ -269,7 +268,7 @@ function llenarBD(carrera, ingreso,perin,periodo,anio, index) {
     WEB.webservices.wsTrayectoriaGeneracional.getBD(carrera, ingreso, perin, periodo, anio, function (result) {
         TotalBD = JSON.parse(result);
 
-        document.getElementById("Bdef" + index).value = TotalBD;
+        document.getElementById("Bdef" + index).innerHTML = TotalBD;
 
     },
         function (error) {
@@ -283,7 +282,7 @@ function llenarAprobacion(carrera, ingreso, perin, anio, periodo, periodo2, seme
     WEB.webservices.wsTrayectoriaGeneracional.getAprobacion(carrera, ingreso, perin, anio, periodo, periodo2, function (result) {
         TotalApro = JSON.parse(result);
 
-        document.getElementById("Apro" + semestre).value = TotalApro;
+        document.getElementById("Apro" + semestre).innerHTML = TotalApro;
 
     },
         function (error) {
@@ -297,7 +296,7 @@ function llenarReprobacion(carrera, ingreso, perin, anio, periodo, periodo2, sem
     WEB.webservices.wsTrayectoriaGeneracional.getReprobacion(carrera, ingreso, perin, anio, periodo, periodo2, function (result) {
         TotalReprobacion = JSON.parse(result);
 
-        document.getElementById("Repro" + semestre).value = TotalReprobacion;
+        document.getElementById("Repro" + semestre).innerHTML = TotalReprobacion;
 
     },
         function (error) {
@@ -311,7 +310,7 @@ function llenarTMI(carrera, ingreso, perin, anio, periodo, periodo2, semestre) {
     WEB.webservices.wsTrayectoriaGeneracional.getTMI(carrera, ingreso, perin, anio, periodo, periodo2, function (result) {
         TotalTMI = JSON.parse(result);
 
-        document.getElementById("TMI" + semestre).value = TotalTMI;
+        document.getElementById("TMI" + semestre).innerHTML = TotalTMI;
 
     },
         function (error) {
@@ -325,7 +324,7 @@ function llenarTMR(carrera, ingreso, perin, anio, periodo, periodo2, semestre) {
     WEB.webservices.wsTrayectoriaGeneracional.getTMR(carrera, ingreso, perin, anio, periodo, periodo2, function (result) {
         TotalTMR = JSON.parse(result);
 
-        document.getElementById("CFR" + semestre).value = TotalTMR;
+        document.getElementById("CFR" + semestre).innerHTML = TotalTMR;
 
     },
         function (error) {
@@ -349,51 +348,57 @@ function llenarTAE(carrera, ingreso, perin) {
 
 /*Funcion para sacar porcentajes*/
 function porcentajes() {
+    var total;
     for (i = 1; i <= 13; i++) {
-        var total = document.getElementById("Esem" + i).value;
-        var tmi = document.getElementById("TMI" + i).value;
+        if (document.getElementById("Esem" + i).textContent == "") {
+            total = 0;
+        } else {
+            total = parseInt(document.getElementById("Esem" + i).textContent);
+        }
+        
+        var tmi = parseInt(document.getElementById("TMI" + i).textContent);
         //Bajas temporales
-        var Btemporal = document.getElementById("Btemp" + i).value;
+        var Btemporal = parseInt(document.getElementById("Btemp" + i).textContent);
         //Bajas definitivas
-        var Bdefini = document.getElementById("Bdef" + i).value;
+        var Bdefini = parseInt(document.getElementById("Bdef" + i).textContent);
         //Aprobación
-        var Aprob = document.getElementById("Apro" + i).value;
+        var Aprob = parseInt(document.getElementById("Apro" + i).textContent);
         //Reprobación
-        var Reprob = document.getElementById("Repro" + i).value;
+        var Reprob = parseInt(document.getElementById("Repro" + i).textContent);
         //materias reprobadas
-        var tmr = document.getElementById("CFR" + i).value;
-        var tma = document.getElementById("CFA" + i).value;
-        if (total == null || total=='0' || total== '') {
-            document.getElementById("Btemp" + i + "Prom").value = "";
-            document.getElementById("Bdef" + i + "Prom").value = "";
-            document.getElementById("Apro" + i + "Prom").value = "";
-            document.getElementById("Repro" + i + "Prom").value = "";
-            document.getElementById("CFA" + i + "Prom").value = "";
-            document.getElementById("CFR" + i + "Prom").value = "";
+        var tmr = parseInt(document.getElementById("CFR" + i).textContent);
+        var tma = parseInt(document.getElementById("CFA" + i).textContent);
+        if (total == null || total == 0 || total == "" || total == NaN) {
+            document.getElementById("Btemp" + i + "Prom").innerHTML = "";
+            document.getElementById("Bdef" + i + "Prom").innerHTML = "";
+            document.getElementById("Apro" + i + "Prom").innerHTML = "";
+            document.getElementById("Repro" + i + "Prom").innerHTML = "";
+            document.getElementById("CFA" + i + "Prom").innerHTML = "";
+            document.getElementById("CFR" + i + "Prom").innerHTML = "";
 
         } else {
             //Bajas temporales
             var r = ((Btemporal * 100) / total).toFixed(2);
-            document.getElementById("Btemp" + i + "Prom").value = r + "%";
+            document.getElementById("Btemp" + i + "Prom").innerHTML = r + "%";
             //Bajas definitivas
             var r = ((Bdefini * 100) / total).toFixed(2);
-            document.getElementById("Bdef" + i + "Prom").value = r + "%";
+            document.getElementById("Bdef" + i + "Prom").innerHTML = r + "%";
             //Aprobación
             var r = ((Aprob * 100) / total).toFixed(2);
-            document.getElementById("Apro" + i + "Prom").value = r + "%";
+            document.getElementById("Apro" + i + "Prom").innerHTML = r + "%";
             //Reprobación
             var r = ((Reprob * 100) / total).toFixed(2);
-            document.getElementById("Repro" + i + "Prom").value = r + "%";
+            document.getElementById("Repro" + i + "Prom").innerHTML = r + "%";
             //Materias reprobadas
             var r = ((tmr * 100) / tmi).toFixed(2);
-            document.getElementById("CFR" + i + "Prom").value = r + "%";
+            document.getElementById("CFR" + i + "Prom").innerHTML = r + "%";
             //Materias aprobadas
             var r = ((tma * 100) / tmi).toFixed(2);
-            document.getElementById("CFA" + i + "Prom").value = r + "%";
+            document.getElementById("CFA" + i + "Prom").innerHTML = r + "%";
         }              	             
     }
 
-    var ingresos = document.getElementById("Esem1").value;
+    var ingresos = parseInt(document.getElementById("Esem1").textContent);
     var egre = document.getElementById("TotalEG").value;
     var r = ((egre * 100) / ingresos).toFixed(2);
     document.getElementById("TotalEGP").value = r + "%";
@@ -491,63 +496,204 @@ function limpiacajas() {
     document.getElementById("Sem12").innerHTML = "";
     document.getElementById("Sem13").innerHTML = "";
 
-    $("#Esem1").val(""); $("#Esem2").val(""); $("#Esem3").val(""); $("#Esem4").val(""); $("#Esem5").val("");
-    $("#Esem6").val(""); $("#Esem7").val(""); $("#Esem8").val(""); $("#Esem9").val(""); $("#Esem10").val("");
-    $("#Esem11").val(""); $("#Esem12").val(""); $("#Esem13").val("");
+    document.getElementById("Esem1").innerHTML = "";
+    document.getElementById("Esem2").innerHTML = "";
+    document.getElementById("Esem3").innerHTML = "";
+    document.getElementById("Esem4").innerHTML = "";
+    document.getElementById("Esem5").innerHTML = "";
+    document.getElementById("Esem6").innerHTML = "";
+    document.getElementById("Esem7").innerHTML = "";
+    document.getElementById("Esem8").innerHTML = "";
+    document.getElementById("Esem9").innerHTML = "";
+    document.getElementById("Esem10").innerHTML = "";
+    document.getElementById("Esem11").innerHTML = "";
+    document.getElementById("Esem12").innerHTML = "";
+    document.getElementById("Esem13").innerHTML = "";
 
-    $("#Btemp1").val(""); $("#Btemp2").val(""); $("#Btemp3").val(""); $("#Btemp4").val(""); $("#Btemp5").val("");
-    $("#Btemp6").val(""); $("#Btemp7").val(""); $("#Btemp8").val(""); $("#Btemp9").val(""); $("#Btemp10").val("");
-    $("#Btemp11").val(""); $("#Btemp12").val(""); $("#Btemp13").val("");
+    document.getElementById("Btemp1").innerHTML = "";
+    document.getElementById("Btemp2").innerHTML = "";
+    document.getElementById("Btemp3").innerHTML = "";
+    document.getElementById("Btemp4").innerHTML = "";
+    document.getElementById("Btemp5").innerHTML = "";
+    document.getElementById("Btemp6").innerHTML = "";
+    document.getElementById("Btemp7").innerHTML = "";
+    document.getElementById("Btemp8").innerHTML = "";
+    document.getElementById("Btemp9").innerHTML = "";
+    document.getElementById("Btemp10").innerHTML = "";
+    document.getElementById("Btemp11").innerHTML = "";
+    document.getElementById("Btemp12").innerHTML = "";
+    document.getElementById("Btemp13").innerHTML = "";
 
-    $("#Btemp1Prom").val(""); $("#Btemp2Prom").val(""); $("#Btemp3Prom").val(""); $("#Btemp4Prom").val(""); $("#Btemp5Prom").val("");
-    $("#Btemp6Prom").val(""); $("#Btemp7Prom").val(""); $("#Btemp8Prom").val(""); $("#Btemp9Prom").val(""); $("#Btemp10Prom").val("");
-    $("#Btemp11Prom").val(""); $("#Btemp12Prom").val(""); $("#Btemp13Prom").val("");
+    document.getElementById("Btemp1Prom").innerHTML = "";
+    document.getElementById("Btemp2Prom").innerHTML = "";
+    document.getElementById("Btemp3Prom").innerHTML = "";
+    document.getElementById("Btemp4Prom").innerHTML = "";
+    document.getElementById("Btemp5Prom").innerHTML = "";
+    document.getElementById("Btemp6Prom").innerHTML = "";
+    document.getElementById("Btemp7Prom").innerHTML = "";
+    document.getElementById("Btemp8Prom").innerHTML = "";
+    document.getElementById("Btemp9Prom").innerHTML = "";
+    document.getElementById("Btemp10Prom").innerHTML = "";
+    document.getElementById("Btemp11Prom").innerHTML = "";
+    document.getElementById("Btemp12Prom").innerHTML = "";
+    document.getElementById("Btemp13Prom").innerHTML = "";
 
-    $("#Bdef1").val(""); $("#Bdef2").val(""); $("#Bdef3").val(""); $("#Bdef4").val(""); $("#Bdef5").val("");
-    $("#Bdef6").val(""); $("#Bdef7").val(""); $("#Bdef8").val(""); $("#Bdef9").val(""); $("#Bdef10").val("");
-    $("#Bdef11").val(""); $("#Bdef12").val(""); $("#Bdef13").val("");
+    document.getElementById("Bdef1").innerHTML = "";
+    document.getElementById("Bdef2").innerHTML = "";
+    document.getElementById("Bdef3").innerHTML = "";
+    document.getElementById("Bdef4").innerHTML = "";
+    document.getElementById("Bdef5").innerHTML = "";
+    document.getElementById("Bdef6").innerHTML = "";
+    document.getElementById("Bdef7").innerHTML = "";
+    document.getElementById("Bdef8").innerHTML = "";
+    document.getElementById("Bdef9").innerHTML = "";
+    document.getElementById("Bdef10").innerHTML = "";
+    document.getElementById("Bdef11").innerHTML = "";
+    document.getElementById("Bdef12").innerHTML = "";
+    document.getElementById("Bdef13").innerHTML = "";
 
-    $("#Bdef1Prom").val(""); $("#Bdef2Prom").val(""); $("#Bdef3Prom").val(""); $("#Bdef4Prom").val(""); $("#Bdef5Prom").val("");
-    $("#Bdef6Prom").val(""); $("#Bdef7Prom").val(""); $("#Bdef8Prom").val(""); $("#Bdef9Prom").val(""); $("#Bdef10Prom").val("");
-    $("#Bdef11Prom").val(""); $("#Bdef12Prom").val(""); $("#Bdef13Prom").val("");
+    document.getElementById("Bdef1Prom").innerHTML = "";
+    document.getElementById("Bdef2Prom").innerHTML = "";
+    document.getElementById("Bdef3Prom").innerHTML = "";
+    document.getElementById("Bdef4Prom").innerHTML = "";
+    document.getElementById("Bdef5Prom").innerHTML = "";
+    document.getElementById("Bdef6Prom").innerHTML = "";
+    document.getElementById("Bdef7Prom").innerHTML = "";
+    document.getElementById("Bdef8Prom").innerHTML = "";
+    document.getElementById("Bdef9Prom").innerHTML = "";
+    document.getElementById("Bdef10Prom").innerHTML = "";
+    document.getElementById("Bdef11Prom").innerHTML = "";
+    document.getElementById("Bdef12Prom").innerHTML = "";
+    document.getElementById("Bdef13Prom").innerHTML = "";
 
-    $("#Apro1").val(""); $("#Apro2").val(""); $("#Apro3").val(""); $("#Apro4").val(""); $("#Apro5").val("");
-    $("#Apro6").val(""); $("#Apro7").val(""); $("#Apro8").val(""); $("#Apro9").val(""); $("#Apro10").val("");
-    $("#Apro11").val(""); $("#Apro12").val(""); $("#Apro13").val("");
+    document.getElementById("Apro1").innerHTML = "";
+    document.getElementById("Apro2").innerHTML = "";
+    document.getElementById("Apro3").innerHTML = "";
+    document.getElementById("Apro4").innerHTML = "";
+    document.getElementById("Apro5").innerHTML = "";
+    document.getElementById("Apro6").innerHTML = "";
+    document.getElementById("Apro7").innerHTML = "";
+    document.getElementById("Apro8").innerHTML = "";
+    document.getElementById("Apro9").innerHTML = "";
+    document.getElementById("Apro10").innerHTML = "";
+    document.getElementById("Apro11").innerHTML = "";
+    document.getElementById("Apro12").innerHTML = "";
+    document.getElementById("Apro13").innerHTML = "";
 
-    $("#Apro1Prom").val(""); $("#Apro2Prom").val(""); $("#Apro3Prom").val(""); $("#Apro4Prom").val(""); $("#Apro5Prom").val("");
-    $("#Apro6Prom").val(""); $("#Apro7Prom").val(""); $("#Apro8Prom").val(""); $("#Apro9Prom").val(""); $("#Apro10Prom").val("");
-    $("#Apro11Prom").val(""); $("#Apro12Prom").val(""); $("#Apro13Prom").val("");
+    document.getElementById("Apro1Prom").innerHTML = "";
+    document.getElementById("Apro2Prom").innerHTML = "";
+    document.getElementById("Apro3Prom").innerHTML = "";
+    document.getElementById("Apro4Prom").innerHTML = "";
+    document.getElementById("Apro5Prom").innerHTML = "";
+    document.getElementById("Apro6Prom").innerHTML = "";
+    document.getElementById("Apro7Prom").innerHTML = "";
+    document.getElementById("Apro8Prom").innerHTML = "";
+    document.getElementById("Apro9Prom").innerHTML = "";
+    document.getElementById("Apro10Prom").innerHTML = "";
+    document.getElementById("Apro11Prom").innerHTML = "";
+    document.getElementById("Apro12Prom").innerHTML = "";
+    document.getElementById("Apro13Prom").innerHTML = "";
 
-    $("#Repro1").val(""); $("#Repro2").val(""); $("#Repro3").val(""); $("#Repro4").val(""); $("#Repro5").val("");
-    $("#Repro6").val(""); $("#Repro7").val(""); $("#Repro8").val(""); $("#Repro9").val(""); $("#Repro10").val("");
-    $("#Repro11").val(""); $("#Repro12").val(""); $("#Repro13").val("");
+    document.getElementById("Repro1").innerHTML = "";
+    document.getElementById("Repro2").innerHTML = "";
+    document.getElementById("Repro3").innerHTML = "";
+    document.getElementById("Repro4").innerHTML = "";
+    document.getElementById("Repro5").innerHTML = "";
+    document.getElementById("Repro6").innerHTML = "";
+    document.getElementById("Repro7").innerHTML = "";
+    document.getElementById("Repro8").innerHTML = "";
+    document.getElementById("Repro9").innerHTML = "";
+    document.getElementById("Repro10").innerHTML = "";
+    document.getElementById("Repro11").innerHTML = "";
+    document.getElementById("Repro12").innerHTML = "";
+    document.getElementById("Repro13").innerHTML = "";
 
-    $("#Repro1Prom").val(""); $("#Repro2Prom").val(""); $("#Repro3Prom").val(""); $("#Repro4Prom").val(""); $("#Repro5Prom").val("");
-    $("#Repro6Prom").val(""); $("#Repro7Prom").val(""); $("#Repro8Prom").val(""); $("#Repro9Prom").val(""); $("#Repro10Prom").val("");
-    $("#Repro11Prom").val(""); $("#Repro12Prom").val(""); $("#Repro13Prom").val("");
+    document.getElementById("Repro1Prom").innerHTML = "";
+    document.getElementById("Repro2Prom").innerHTML = "";
+    document.getElementById("Repro3Prom").innerHTML = "";
+    document.getElementById("Repro4Prom").innerHTML = "";
+    document.getElementById("Repro5Prom").innerHTML = "";
+    document.getElementById("Repro6Prom").innerHTML = "";
+    document.getElementById("Repro7Prom").innerHTML = "";
+    document.getElementById("Repro8Prom").innerHTML = "";
+    document.getElementById("Repro9Prom").innerHTML = "";
+    document.getElementById("Repro10Prom").innerHTML = "";
+    document.getElementById("Repro11Prom").innerHTML = "";
+    document.getElementById("Repro12Prom").innerHTML = "";
+    document.getElementById("Repro13Prom").innerHTML = "";
 
-    $("#TMI1").val(""); $("#TMI2").val(""); $("#TMI3").val(""); $("#TMI4").val(""); $("#TMI5").val("");
-    $("#TMI6").val(""); $("#TMI7").val(""); $("#TMI8").val(""); $("#TMI9").val(""); $("#TMI10").val("");
-    $("#TMI11").val(""); $("#TMI12").val(""); $("#TMI13").val("");
+    document.getElementById("TMI1").innerHTML = "";
+    document.getElementById("TMI2").innerHTML = "";
+    document.getElementById("TMI3").innerHTML = "";
+    document.getElementById("TMI4").innerHTML = "";
+    document.getElementById("TMI5").innerHTML = "";
+    document.getElementById("TMI6").innerHTML = "";
+    document.getElementById("TMI7").innerHTML = "";
+    document.getElementById("TMI8").innerHTML = "";
+    document.getElementById("TMI9").innerHTML = "";
+    document.getElementById("TMI10").innerHTML = "";
+    document.getElementById("TMI11").innerHTML = "";
+    document.getElementById("TMI12").innerHTML = "";
+    document.getElementById("TMI13").innerHTML = "";
 
-    $("#CFA1").val(""); $("#CFA2").val(""); $("#CFA3").val(""); $("#CFA4").val(""); $("#CFA5").val("");
-    $("#CFA6").val(""); $("#CFA7").val(""); $("#CFA8").val(""); $("#CFA9").val(""); $("#CFA10").val("");
-    $("#CFA11").val(""); $("#CFA12").val(""); $("#CFA13").val("");
+    document.getElementById("CFA1").innerHTML = "";
+    document.getElementById("CFA2").innerHTML = "";
+    document.getElementById("CFA3").innerHTML = "";
+    document.getElementById("CFA4").innerHTML = "";
+    document.getElementById("CFA5").innerHTML = "";
+    document.getElementById("CFA6").innerHTML = "";
+    document.getElementById("CFA7").innerHTML = "";
+    document.getElementById("CFA8").innerHTML = "";
+    document.getElementById("CFA9").innerHTML = "";
+    document.getElementById("CFA10").innerHTML = "";
+    document.getElementById("CFA11").innerHTML = "";
+    document.getElementById("CFA12").innerHTML = "";
+    document.getElementById("CFA13").innerHTML = "";
 
-    $("#CFA1Prom").val(""); $("#CFA2Prom").val(""); $("#CFA3Prom").val(""); $("#CFA4Prom").val(""); $("#CFA5Prom").val("");
-    $("#CFA6Prom").val(""); $("#CFA7Prom").val(""); $("#CFA8Prom").val(""); $("#CFA9Prom").val(""); $("#CFA10Prom").val("");
-    $("#CFA11Prom").val(""); $("#CFA12Prom").val(""); $("#CFA13Prom").val("");
+    document.getElementById("CFA1Prom").innerHTML = "";
+    document.getElementById("CFA2Prom").innerHTML = "";
+    document.getElementById("CFA3Prom").innerHTML = "";
+    document.getElementById("CFA4Prom").innerHTML = "";
+    document.getElementById("CFA5Prom").innerHTML = "";
+    document.getElementById("CFA6Prom").innerHTML = "";
+    document.getElementById("CFA7Prom").innerHTML = "";
+    document.getElementById("CFA8Prom").innerHTML = "";
+    document.getElementById("CFA9Prom").innerHTML = "";
+    document.getElementById("CFA10Prom").innerHTML = "";
+    document.getElementById("CFA11Prom").innerHTML = "";
+    document.getElementById("CFA12Prom").innerHTML = "";
+    document.getElementById("CFA13Prom").innerHTML = "";
 
-    $("#CFR1").val(""); $("#CFR2").val(""); $("#CFR3").val(""); $("#CFR4").val(""); $("#CFR5").val("");
-    $("#CFR6").val(""); $("#CFR7").val(""); $("#CFR8").val(""); $("#CFR9").val(""); $("#CFR10").val("");
-    $("#CFR11").val(""); $("#CFR12").val(""); $("#CFR13").val("");
+    document.getElementById("CFR1").innerHTML = "";
+    document.getElementById("CFR2").innerHTML = "";
+    document.getElementById("CFR3").innerHTML = "";
+    document.getElementById("CFR4").innerHTML = "";
+    document.getElementById("CFR5").innerHTML = "";
+    document.getElementById("CFR6").innerHTML = "";
+    document.getElementById("CFR7").innerHTML = "";
+    document.getElementById("CFR8").innerHTML = "";
+    document.getElementById("CFR9").innerHTML = "";
+    document.getElementById("CFR10").innerHTML = "";
+    document.getElementById("CFR11").innerHTML = "";
+    document.getElementById("CFR12").innerHTML = "";
+    document.getElementById("CFR13").innerHTML = "";
 
-    $("#CFR1Prom").val(""); $("#CFR2Prom").val(""); $("#CFR3Prom").val(""); $("#CFR4Prom").val(""); $("#CFR5Prom").val("");
-    $("#CFR6Prom").val(""); $("#CFR7Prom").val(""); $("#CFR8Prom").val(""); $("#CFR9Prom").val(""); $("#CFR10Prom").val("");
-    $("#CFR11Prom").val(""); $("#CFR12Prom").val(""); $("#CFR13Prom").val("");
+    document.getElementById("CFR1Prom").innerHTML = "";
+    document.getElementById("CFR2Prom").innerHTML = "";
+    document.getElementById("CFR3Prom").innerHTML = "";
+    document.getElementById("CFR4Prom").innerHTML = "";
+    document.getElementById("CFR5Prom").innerHTML = "";
+    document.getElementById("CFR6Prom").innerHTML = "";
+    document.getElementById("CFR7Prom").innerHTML = "";
+    document.getElementById("CFR8Prom").innerHTML = "";
+    document.getElementById("CFR9Prom").innerHTML = "";
+    document.getElementById("CFR10Prom").innerHTML = "";
+    document.getElementById("CFR11Prom").innerHTML = "";
+    document.getElementById("CFR12Prom").innerHTML = "";
+    document.getElementById("CFR13Prom").innerHTML = "";
 
     $("#TotalEG").val(""); $("#TotalEGP").val("");
+    myChart3.destroy();
 }
 
 ///funciones para habilitar y desabilitar la escritura en caso de existir o no información en la tabla de aspirantes
@@ -613,11 +759,52 @@ function LLenarMaterias() {
     );
 }
 
+let myChart3 = new Chart(ctx3, {
+    type: 'bar',
+    data: {
+        labels: [],
+        datasets: [{
+
+            label: 'Cantidad de alumnos por materia reprobada',
+            data: [],
+
+            backgroundColor: [
+                'rgba(54, 162, 235, 0.2)'
+            ],
+            borderColor: [
+                'rgba(54, 162, 235, 1)',
+
+            ],
+            borderWidth: 1,
+        }
+        ]
+    },
+    options: {
+        scales: {
+            y: {
+                beginAtZero: true,
+                display: true,
+                title: {
+                    display: true,
+                    text: 'Cantidad'
+                }
+            }
+        }
+    }
+});
+
 /*Funcion cargar estudiantes en la tabla*/
 function cargarMaterias(datos) {
-    if (datos) { //Si hay datos entonces...
+    if (datos) { //Si hay datos entonces..
+        var materia = [], cantidad = [];
+        for (var i in datos) {
+            var x = datos[i];
+            materia.push(x["pNombre"]);
+            cantidad.push(x["pCantidad"]);
+        }
+
         tablaLista = $('#tblMaterias').dataTable({
-            "lengthMenu": [[10, 25, -1], [10, 25, "Mostrar Todo"]],
+            "lengthMenu": [[10,  -1], [10, "Mostrar Todo"]],
             "destroy": true,
             data: datos,
             columnDefs: [
@@ -638,9 +825,44 @@ function cargarMaterias(datos) {
                 }
             }
         });
+
+        myChart3 = new Chart(ctx3, {
+            type: 'bar',
+            data: {
+                labels: materia,
+                datasets: [{
+
+                    label: 'Cantidad de alumnos por materia reprobada',
+                    data: cantidad,
+
+                    backgroundColor: [
+                        'rgba(54, 162, 235, 0.2)'
+                    ],
+                    borderColor: [
+                        'rgba(54, 162, 235, 1)',
+
+                    ],
+                    borderWidth: 1,
+                }
+                ]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        display: true,
+                        title: {
+                            display: true,
+                            text: 'Cantidad'
+                        }
+                    }
+                }
+            }
+        });
+
+
     }
 }
-
 
 /*Funcion para llenar tabla de aspirantes*/
 function LLenarAspirantes() {
@@ -817,3 +1039,20 @@ function editar(carrera, ingreso, perin, fichas, prope, acep, insFicha, insPrope
         }
     );
 }
+
+var tableToExcel = (function () {
+    var uri = 'data:application/vnd.ms-excel;base64,'
+        , template = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>{worksheet}</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--><meta http-equiv="content-type" content="text/plain; charset=UTF-8"/></head><body><table>{table}</table></body></html>'
+        , base64 = function (s) { return window.btoa(unescape(encodeURIComponent(s))) }
+        , format = function (s, c) { return s.replace(/{(\w+)}/g, function (m, p) { return c[p]; }) }
+    return function (table, name) {
+        if (!table.nodeType) table = document.getElementById(table)
+        var ctx = { worksheet: name || 'Worksheet', table: table.innerHTML }
+        var link = document.createElement("a");
+        var nombre = CarreraGuardar + " " + SemestreGuardar + " " + AnioGuardar;
+        link.download = nombre;
+        link.href = uri + base64(format(template, ctx))
+        link.click();
+        $("#btnExportar").prop('disabled', true);
+    }
+})()

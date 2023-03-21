@@ -98,12 +98,12 @@ namespace WEB.webservices
         // Bajas temporales
         [WebMethod(EnableSession = true)]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
-        public string getBTxSemestre(string carrera, int ingreso,int periodo, int anio, int semestre)
+        public string getBTxSemestre(string carrera, int ingreso, int periodo, int anio, int semestre)
         {
             String strJSON = "";
             try
             {
-                int total = new DaoGeneracional().getBTxSemestre(carrera,ingreso,periodo, anio, semestre);
+                int total = new DaoGeneracional().getBTxSemestre(carrera, ingreso, periodo, anio, semestre);
                 strJSON = (new JavaScriptSerializer()).Serialize(total);
             }
             catch (Exception ex)
@@ -206,7 +206,7 @@ namespace WEB.webservices
         //Aprobacion
         [WebMethod(EnableSession = true)]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
-        public string getAprobacion(string carrera, int ingreso, int perin, int anio, int periodo , int periodo2)
+        public string getAprobacion(string carrera, int ingreso, int perin, int anio, int periodo, int periodo2)
         {
             String strJSON = "";
             try
@@ -257,7 +257,7 @@ namespace WEB.webservices
             return strJSON;
         }
 
-        //TOTAL MATERIAS REPROBADAS
+        //TOTAL MATERIAS REPROBADAS TABLA
         [WebMethod(EnableSession = true)]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
         public string getTMR(string carrera, int ingreso, int perin, int anio, int periodo, int periodo2)
@@ -316,11 +316,11 @@ namespace WEB.webservices
         [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
         public bool setAspirantes(string carrera, int ingreso, int perin, int fichas, int prope, int acept, int insFicha, int insPrope, int total, double abs)
         {
-            bool resultado ;
+            bool resultado;
             try
             {
                 resultado = new DaoGeneracional().InsertarAspirantes(carrera, ingreso, perin, fichas, prope, acept, insFicha, insPrope, total, abs);
-                
+
             }
             catch (Exception ex)
             {
