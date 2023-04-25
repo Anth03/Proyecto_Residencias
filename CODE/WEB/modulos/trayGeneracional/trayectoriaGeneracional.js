@@ -6,7 +6,7 @@ var SemestreGuardar;
 var CarreraGuardar;
 var InicialCarrera;
 var btn = document.getElementById('btnConsultar');
-var a = 0, b = 0, c = 0, d = 0, e = 0;
+var a = 0, b = 0, c = 0, d = 0, e = 0, tiempo = 3000;
 const ctx3 = document.getElementById('myChart3').getContext('2d');
 
 $(document).ready(function () {
@@ -95,12 +95,12 @@ function Consultar() {
             .then(LLenarMaterias())
             .then(setTimeout(function () {
                 porcentajes();
-            }, 40000));
+            }, tiempo));
 
         Promise.resolve()
             .then(setTimeout(function () {
                 ocualtarModal();
-            }, 40000));
+            }, tiempo));
     } else {
         alert("Verifica que hayas seleccionado una opción válida. Intenta de nuevo");
     }
@@ -131,7 +131,7 @@ function mostrarModal() {
 
     var engraVerde = document.getElementById("engraverde");
     engraVerde.style.animationName = "anima2";
-    engraVerde.style.animationDuration = "40s";
+    engraVerde.style.animationDuration = "100s";
     engraVerde.style.animationDelay = "4s";
     engraVerde.style.animationFillMode = "forwards";
 
@@ -177,10 +177,41 @@ function llenarSemestres(SemInicial, Anio) {
 
     var fecha = new Date();
     var semestres = fecha.getFullYear() - parseInt(AnioGuardar);
+
     semestres *= 2;
+
+    if (peri == 2) { semestres += 1; }
 
     if(semestres > 13){
         semestres = 13;
+    }
+
+    if (semestres == 1) {
+        tiempo = 13000;
+    } else if (semestres == 2) {
+        tiempo = 29000;
+    } else if (semestres == 3) {
+        tiempo = 29000;
+    } else if (semestres == 4) {
+        tiempo = 44000;
+    } else if (semestres == 5) {
+        tiempo = 44000
+    } else if (semestres == 6) {
+        tiempo = 58000
+    } else if (semestres == 7) {
+        tiempo = 58000
+    } else if (semestres == 8) {
+        tiempo = 72000
+    } else if (semestres == 9) {
+        tiempo = 72000
+    } else if (semestres == 10) {
+        tiempo = 85000
+    } else if (semestres == 11) {
+        tiempo = 85000;
+    } else if (semestres == 12) {
+        tiempo = 112000;
+    } else if (semestres == 13) {
+        tiempo = 112000;
     }
     
     for (i = 0; i < semestres; i++) {
@@ -216,8 +247,11 @@ function llenarSemestres(SemInicial, Anio) {
         } 
     }
 
-    llenarTAE(CarreraGuardar, AnioGuardar, peri);
-    $("#btnExportar").prop('disabled', false);
+    if (semestres != 0) {
+        llenarTAE(CarreraGuardar, AnioGuardar, peri);
+        $("#btnExportar").prop('disabled', false);
+    }
+    
 }
 
 /*Funcion eficiencia terminal*/
@@ -397,11 +431,13 @@ function porcentajes() {
             document.getElementById("CFA" + i + "Prom").innerHTML = r + "%";
         }              	             
     }
-
-    var ingresos = parseInt(document.getElementById("Esem1").textContent);
-    var egre = document.getElementById("TotalEG").value;
-    var r = ((egre * 100) / ingresos).toFixed(2);
-    document.getElementById("TotalEGP").value = r + "%";
+    var ingresos,egre;
+    if (document.getElementById("Esem1").textContent != "") {
+        ingresos = parseInt(document.getElementById("Esem1").textContent);
+        egre = document.getElementById("TotalEG").value;
+        var r = ((egre * 100) / ingresos).toFixed(2);
+        document.getElementById("TotalEGP").value = r + "%";
+    }
 }
 
 /*Funcion para llenar tabla estudiantes*/
@@ -433,7 +469,7 @@ function LLenarEstudiantes() {
 
 /*Funcion cargar estudiantes en la tabla*/
 function cargarEstudiantes(datos) {
-    if (datos) { //Si hay datos entonces...
+    if (datos) { //Si hay datos entonces... .
         tablaLista = $('#tableStudents').dataTable({
             "lengthMenu": [[10, 25, -1], [10, 25, "Mostrar Todo"]],
             "destroy": true,
@@ -900,10 +936,12 @@ function cargarAspirantes(datos) {
         $("#Aspirante6").val(datos["aTotal"]);
         $("#Aspirante7").val(datos["aAbsorcion"]);
         $("#btnEditar").prop('disabled', false);
+        $("#btnGuardar").prop('disabled', true);
         e = 0;
     }
     else {
         habilitar();
+        $("#btnEditar").prop('disabled', true);
     }
 }
 

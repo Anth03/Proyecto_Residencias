@@ -351,7 +351,7 @@
                 <p>&nbsp;</p>
                 <div style="text-align: center">
                     <label>
-                        Absorción:
+                        Porcentaje de Absorción:
                         <input readonly="readonly" style="text-align: center; border: none" type="text" class="form-control" id="Aspirante7" />
                     </label>
                     <br />

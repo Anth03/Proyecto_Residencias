@@ -92,7 +92,7 @@
             </div>
             <p>&nbsp;</p>
             <p></p>
-            <h4 style="text-align: left"><strong>Información academica</strong></h4>
+            <h4 style="text-align: left"><strong>Información académica</strong></h4>
             <hr class="new1">
             <div class="container-fluid">
                 <div class="col-xs-4">
