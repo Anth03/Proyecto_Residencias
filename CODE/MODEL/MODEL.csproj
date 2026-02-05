@@ -55,6 +55,7 @@
     <Compile Include="clsMaterias.cs" />
     <Compile Include="clsPeriodos.cs" />
     <Compile Include="clspromedio.cs" />
+    <Compile Include="clsSolicitudResidencias.cs" />
     <Compile Include="clsTrayectoriaActualCursos.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Usuario.cs" />

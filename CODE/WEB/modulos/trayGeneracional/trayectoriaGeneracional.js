@@ -762,7 +762,7 @@ function LLenarMaterias() {
 
     const fecha = new Date();
     const mes = fecha.getMonth();
-    var year = fecha.getFullYear();
+    var year = fecha.getFullYear()-2;
     var per, per2;
     if (mes == 0 || mes == 1 || mes ==2 || mes == 3 || mes == 4 || mes == 5 || mes == 6) {
         per = 1;
@@ -838,15 +838,17 @@ function cargarMaterias(datos) {
             materia.push(x["pNombre"]);
             cantidad.push(x["pCantidad"]);
         }
-
+        
         tablaLista = $('#tblMaterias').dataTable({
-            "lengthMenu": [[10,  -1], [10, "Mostrar Todo"]],
+            "lengthMenu": [[10, -1], [10, "Mostrar Todo"]],
             "destroy": true,
             data: datos,
+            "order": [[2, "desc"]], // Ordena por la tercera columna (Cantidad) de manera descendente
             columnDefs: [
                 { width: "3%", targets: [0] },
                 { width: "6%", targets: [1] },
-                { width: "3%", targets: [2] },],
+                { width: "3%", targets: [2] }
+            ],
             columns: [
                 { title: "Clave", data: "pClave", render: $.fn.dataTable.render.text() },
                 { title: "Nombre", data: "pNombre", render: $.fn.dataTable.render.text() },
@@ -861,6 +863,7 @@ function cargarMaterias(datos) {
                 }
             }
         });
+
 
         myChart3 = new Chart(ctx3, {
             type: 'bar',

@@ -169,17 +169,26 @@
 
         <div  class="container-fluid text-center" style="background:none; padding-top:20px;">
             <span class="border" style="font-size:24pt; letter-spacing:3px; color:#1B427A;"><strong>¡Bienvenido a la plataforma!</strong></span><br /><br />
+            <span style="font-size:14pt; color:#666666;">Selecciona el módulo que deseas acceder</span><br /><br />
             <div class="row text-center">
-                <div class="col-sm-3 col-md-4 "></div>
-                <div class="col-sm-6 col-md-4 ">
+                <div class="col-sm-6 col-md-5 "></div>
+                <div class="col-sm-12 col-md-2 " style="margin-bottom: 20px;">
                     <div class="thumbnail" style="background-color:whitesmoke;">
                     <a href="modulos/admin/acceso/acceso.aspx" style="color: #1B427A">
-                        <h2><strong>Ingresa a la plataforma aquí</strong></h2>
-                        <h3>Utiliza tu nombre de usuario y contraseña.</h3>
+                        <h2><strong>Ingresar</strong></h2>
+                        <h3>Acceso a la plataforma</h3>
                     </a>
                     </div>
                 </div>
-                <div class="col-sm-3 col-md-4"></div>
+                <div class="col-sm-12 col-md-2 " style="margin-bottom: 20px;">
+                    <div class="thumbnail" style="background-color:whitesmoke;">
+                    <a href="modulos/solicitudResidencias/solicitudResidencias.aspx" style="color: #1B427A">
+                        <h2><strong>Solicitudes</strong></h2>
+                        <h3>Solicitud de Residencias</h3>
+                    </a>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-md-5"></div>
             </div>
         </div>
     </div>

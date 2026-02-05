@@ -24,6 +24,7 @@
     <UseGlobalApplicationHostFile />
     <NuGetPackageImportStamp>
     </NuGetPackageImportStamp>
+    <Use64BitIISExpress />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -68,6 +69,9 @@
     <Reference Include="System.Configuration" />
     <Reference Include="System.Web.Services" />
     <Reference Include="System.EnterpriseServices" />
+    <Reference Include="itextsharp, Version=5.5.13.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\iTextSharp.5.5.13\lib\itextsharp.dll</HintPath>
+    </Reference>
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\bootstrap-theme.css" />
@@ -122,6 +126,8 @@
     <Content Include="modulos\BDimport\imgs\db.png" />
     <Content Include="modulos\BDimport\imgs\loading.gif" />
     <Content Include="modulos\BDimport\db_import.js" />
+    <Content Include="modulos\solicitudResidencias\solicitudResidencias.aspx" />
+    <Content Include="modulos\solicitudResidencias\solicitudResidencias.js" />
     <Content Include="modulos\trayGeneracional\trayectoriaGeneracional.aspx" />
     <Content Include="modulos\trayGeneracional\trayectoriaGeneracional.js" />
     <Content Include="modulos\trayindividual\trayectoriaindividual.aspx" />
@@ -165,6 +171,7 @@
     <Content Include="Web.config" />
     <Content Include="webservices\wsAccesoAdmin.asmx" />
     <Content Include="webservices\wsImportacion.asmx" />
+    <Content Include="webservices\wsSolicitudResidencias.asmx" />
     <Content Include="webservices\wsTrayectoriaGeneracional.asmx" />
     <Content Include="webservices\wsTrayectoriaIndividual.asmx" />
     <Content Include="webservices\wsUsuarios.asmx" />
@@ -223,6 +230,10 @@
     <Compile Include="modulos\BDimport\bd_import.aspx.designer.cs">
       <DependentUpon>bd_import.aspx</DependentUpon>
     </Compile>
+    <Compile Include="modulos\solicitudResidencias\solicitudResidencias.aspx.cs">
+      <DependentUpon>solicitudResidencias.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
     <Compile Include="modulos\trayGeneracional\trayectoriaGeneracional.aspx.cs">
       <DependentUpon>trayectoriaGeneracional.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -244,6 +255,10 @@
     </Compile>
     <Compile Include="webservices\wsImportacion.asmx.cs">
       <DependentUpon>wsImportacion.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="webservices\wsSolicitudResidencias.asmx.cs">
+      <DependentUpon>wsSolicitudResidencias.asmx</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="webservices\wsTrayectoriaGeneracional.asmx.cs">
