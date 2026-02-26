@@ -14,7 +14,8 @@ namespace DATA.DAOS
     public class DaoTrayectoria
     {
         // Recupera el kardex del alumno
-        public List<clsKardex> getKardexAlumno(string NoControl)
+        public List<clsKardex
+            > getKardexAlumno(string NoControl)
         {
 
             AccesoDatosMySQL objAccesoDatos = new AccesoDatosMySQL(false);

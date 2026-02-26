@@ -55,7 +55,7 @@
             </div>
             <div class="col-sm-4">
                 <div id="Div3" runat="server" class="thumbnail" >
-    
+
                     <a href="../trayGeneracional/trayectoriaGeneracional.aspx">
                     <img src="<%= ResolveClientUrl("~/imgs/documentos.png")%>" alt="Trayectoria Generacional" style="max-width:150px;">
                     <h4><strong>Trayectoria Generacional</strong></h4>
@@ -66,7 +66,22 @@
                 </div>
             </div>
         </div>
-        
+
+        <div class="row text-center">
+            <div class="col-sm-2"></div>
+            <div class="col-sm-4">
+                <div class="thumbnail">
+                    <a href="residentes/residentes.aspx">
+                    <img src="<%= ResolveClientUrl("~/imgs/documentos.png")%>" alt="Residentes Profesionales" style="max-width:150px;">
+                    <h4><strong>Residentes Profesionales</strong></h4>
+                    <div class="alert alert-info">
+                        Módulo que permite consultar alumnos en proceso de residencias y egresados.
+                    </div>
+                    </a>
+                </div>
+            </div>
+            <div class="col-sm-6"></div>
+        </div>
 
     </div>
 

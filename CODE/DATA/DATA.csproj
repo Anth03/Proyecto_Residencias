@@ -52,6 +52,7 @@
     <Compile Include="DAOS\AutenticacionAdminDao.cs" />
     <Compile Include="DAOS\consultas.cs" />
     <Compile Include="DAOS\DaoGeneracional.cs" />
+    <Compile Include="DAOS\DaoResidentes.cs" />
     <Compile Include="DAOS\DaoTrayectoria.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="DAOS\UsuariosDao.cs" />

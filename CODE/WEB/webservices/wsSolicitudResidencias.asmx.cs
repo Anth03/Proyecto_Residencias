@@ -1,16 +1,18 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
-using System.Web;
+using System.IO.Compression;
+using System.Text;
 using System.Web.Script.Serialization;
 using System.Web.Script.Services;
 using System.Web.Services;
-using iTextSharp.text;
-using iTextSharp.text.pdf;
+using System.Xml;
 
 namespace WEB.webservices
 {
     /// <summary>
-    /// WebService para generar PDF de Solicitud de Residencias Profesionales
+    /// WebService para generar documento Word de Solicitud de Residencias Profesionales
+    /// Genera un archivo .docx basado en la plantilla original con los datos del formulario
     /// </summary>
     [WebService(Namespace = "http://tempuri.org/")]
     [WebServiceBinding(ConformsTo = WsiProfiles.BasicProfile1_1)]
@@ -18,40 +20,130 @@ namespace WEB.webservices
     [System.Web.Script.Services.ScriptService]
     public class wsSolicitudResidencias : System.Web.Services.WebService
     {
-        // Colores institucionales
-        private static BaseColor colorGrisClaro = new BaseColor(232, 234, 238);
+        private const string NS_W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+        private const int SEMESTRE_MINIMO_RESIDENCIAS = 9;
 
         /// <summary>
-        /// Genera el PDF de la solicitud de residencias y devuelve la ruta del archivo
+        /// Valida el acceso de un alumno al modulo de residencias y crea sesion
         /// </summary>
         [WebMethod(EnableSession = true)]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
-        public string GenerarPDF(string datosJSON)
+        public string ValidarAccesoAlumno(string noControl)
+        {
+            JavaScriptSerializer serializer = new JavaScriptSerializer();
+            try
+            {
+                // Consultar datos del alumno usando el servicio existente
+                var daoTrayectoria = new DATA.DAOS.DaoTrayectoria();
+                var alumnos = daoTrayectoria.getAlumnos(noControl);
+
+                if (alumnos == null || alumnos.Count == 0)
+                {
+                    return serializer.Serialize(new { success = false, mensaje = "No se encontró ningún alumno con el número de control: " + noControl });
+                }
+
+                var alumno = alumnos[0];
+                int semestre = alumno.pSem_actual_alu;
+
+                // Validar semestre minimo
+                if (semestre < SEMESTRE_MINIMO_RESIDENCIAS)
+                {
+                    return serializer.Serialize(new
+                    {
+                        success = false,
+                        mensaje = "No eres elegible para residencias. Tu semestre actual: " + semestre + "°. Se requiere estar en " + SEMESTRE_MINIMO_RESIDENCIAS + "° semestre o superior."
+                    });
+                }
+
+                // Alumno aprobado: crear sesion
+                string nombreCompleto = ((alumno.pNombre ?? "") + " " + (alumno.pApe_paterno ?? "") + " " + (alumno.pApe_mterno ?? "")).Trim();
+                string carrera = alumno.pCarrera_mobre ?? "";
+
+                Session[SessionVariables.AlumnoResidenteNC] = noControl;
+                Session[SessionVariables.AlumnoResidenteNombre] = nombreCompleto;
+                Session[SessionVariables.AlumnoResidenteCarrera] = carrera;
+
+                return serializer.Serialize(new
+                {
+                    success = true,
+                    noControl = noControl,
+                    nombre = nombreCompleto,
+                    carrera = carrera,
+                    semestre = semestre
+                });
+            }
+            catch (Exception ex)
+            {
+                return serializer.Serialize(new { success = false, mensaje = "Error al conectar con la base de datos: " + ex.Message });
+            }
+        }
+
+        /// <summary>
+        /// Cierra la sesion del alumno residente
+        /// </summary>
+        [WebMethod(EnableSession = true)]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public void CerrarSesionAlumno()
+        {
+            Session.Remove(SessionVariables.AlumnoResidenteNC);
+            Session.Remove(SessionVariables.AlumnoResidenteNombre);
+            Session.Remove(SessionVariables.AlumnoResidenteCarrera);
+        }
+
+        /// <summary>
+        /// Devuelve los datos del alumno en sesion y destruye la sesion inmediatamente.
+        /// La sesion solo sirve como puente temporal entre accesoResidencias y solicitudResidencias.
+        /// </summary>
+        [WebMethod(EnableSession = true)]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public string ObtenerDatosSesionAlumno()
+        {
+            JavaScriptSerializer serializer = new JavaScriptSerializer();
+            if (Session[SessionVariables.AlumnoResidenteNC] == null)
+            {
+                return serializer.Serialize(new { autenticado = false });
+            }
+
+            // Leer datos antes de destruir
+            string noControl = Session[SessionVariables.AlumnoResidenteNC].ToString();
+            string nombre = Session[SessionVariables.AlumnoResidenteNombre].ToString();
+            string carrera = Session[SessionVariables.AlumnoResidenteCarrera].ToString();
+
+            // Destruir sesion inmediatamente (puente de una sola lectura)
+            Session.Remove(SessionVariables.AlumnoResidenteNC);
+            Session.Remove(SessionVariables.AlumnoResidenteNombre);
+            Session.Remove(SessionVariables.AlumnoResidenteCarrera);
+
+            return serializer.Serialize(new
+            {
+                autenticado = true,
+                noControl = noControl,
+                nombre = nombre,
+                carrera = carrera
+            });
+        }
+
+        /// <summary>
+        /// Genera el documento Word de la solicitud de residencias
+        /// </summary>
+        [WebMethod(EnableSession = true)]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public string GenerarWord(string datosJSON)
         {
             string resultado = "";
             try
             {
-                // Deserializar los datos
                 JavaScriptSerializer serializer = new JavaScriptSerializer();
+                serializer.MaxJsonLength = Int32.MaxValue;
                 dynamic datos = serializer.Deserialize<dynamic>(datosJSON);
 
-                // Crear nombre del archivo
-                string nombreArchivo = "SolicitudResidencias_" + datos["noControl"] + "_" + DateTime.Now.ToString("yyyyMMddHHmmss") + ".pdf";
-                string rutaCarpeta = Server.MapPath("~/temp/");
-                
-                // Crear carpeta temp si no existe
-                if (!Directory.Exists(rutaCarpeta))
-                {
-                    Directory.CreateDirectory(rutaCarpeta);
-                }
+                string nombreArchivo = "SolicitudResidencias_" + datos["noControl"] + "_" + DateTime.Now.ToString("yyyyMMddHHmmss") + ".docx";
 
-                string rutaCompleta = Path.Combine(rutaCarpeta, nombreArchivo);
+                // Generar el documento en memoria (sin guardar en disco)
+                byte[] archivoBytes = GenerarDocumentoWord(datos);
+                string archivoBase64 = Convert.ToBase64String(archivoBytes);
 
-                // Generar el PDF
-                GenerarDocumentoPDF(rutaCompleta, datos);
-
-                // Devolver la ruta relativa
-                resultado = serializer.Serialize(new { success = true, archivo = "temp/" + nombreArchivo });
+                resultado = serializer.Serialize(new { success = true, nombreArchivo = nombreArchivo, archivoBase64 = archivoBase64 });
             }
             catch (Exception ex)
             {
@@ -62,311 +154,427 @@ namespace WEB.webservices
         }
 
         /// <summary>
-        /// Genera el documento PDF con iTextSharp
+        /// Genera el documento Word copiando la plantilla original e inyectando los datos del formulario
         /// </summary>
-        private void GenerarDocumentoPDF(string rutaArchivo, dynamic datos)
+        private byte[] GenerarDocumentoWord(dynamic datos)
         {
-            // Crear documento tamanio CARTA con margenes para replica 1:1 del Word
-            Document documento = new Document(PageSize.LETTER, 40, 40, 25, 25);
-            PdfWriter writer = PdfWriter.GetInstance(documento, new FileStream(rutaArchivo, FileMode.Create));
-
-            documento.Open();
-
-            // Fuentes Arial (usando Helvetica que es equivalente)
-            // Titulos: Arial 11 negritas
-            // Normal: Arial 10
-            // Secciones: Arial 10 negritas
-            BaseFont bfArial = BaseFont.CreateFont(BaseFont.HELVETICA, BaseFont.CP1252, BaseFont.NOT_EMBEDDED);
-            BaseFont bfArialBold = BaseFont.CreateFont(BaseFont.HELVETICA_BOLD, BaseFont.CP1252, BaseFont.NOT_EMBEDDED);
-            
-            Font fuenteTitulo = new Font(bfArialBold, 11);
-            Font fuenteNormal = new Font(bfArial, 10);
-            Font fuenteNegrita = new Font(bfArialBold, 10);
-            Font fuentePequena = new Font(bfArial, 8);
-            Font fuenteNormal11 = new Font(bfArial, 11); // Para textos de jefes de division
-
-            // ========== PAGINA 1: INFORMACION DE LA EMPRESA Y PROYECTO ==========
-            
-            // Agregar encabezado con imagen
-            AgregarEncabezado(documento);
-
-            // Titulos centrados - Arial 11 negritas
-            Paragraph titulos = new Paragraph();
-            titulos.Alignment = Element.ALIGN_CENTER;
-            titulos.Add(new Chunk("INSTITUTO TECNOLOGICO SUPERIOR DEL SUR DE GUANAJUATO\n", fuenteTitulo));
-            titulos.Add(new Chunk("DIVISION DE ESTUDIOS PROFESIONALES\n", fuenteTitulo));
-            titulos.Add(new Chunk("RESIDENCIAS PROFESIONALES\n", fuenteTitulo));
-            titulos.Add(new Chunk("SOLICITUD DE RESIDENCIAS PROFESIONALES", fuenteTitulo));
-            titulos.SpacingAfter = 12; // Un renglon de espacio
-            documento.Add(titulos);
-
-            // Seccion Lugar y Fecha (sin bordes, con subrayado)
-            PdfPTable tablaLugarFecha = new PdfPTable(4);
-            tablaLugarFecha.WidthPercentage = 100;
-            tablaLugarFecha.SetWidths(new float[] { 8, 42, 8, 42 });
-            tablaLugarFecha.SpacingAfter = 6; // Medio renglon
-
-            AgregarCeldaSinBorde(tablaLugarFecha, "Lugar", fuenteNormal);
-            AgregarCeldaSubrayada(tablaLugarFecha, ObtenerValor(datos, "lugar"), fuenteNormal);
-            AgregarCeldaSinBorde(tablaLugarFecha, "Fecha:", fuenteNormal);
-            AgregarCeldaSubrayada(tablaLugarFecha, ObtenerValor(datos, "fecha"), fuenteNormal);
-            documento.Add(tablaLugarFecha);
-
-            // Seccion Jefes de Division (sin bordes, con subrayado)
-            PdfPTable tablaDivision = new PdfPTable(2);
-            tablaDivision.WidthPercentage = 100;
-            tablaDivision.SetWidths(new float[] { 50, 50 });
-            tablaDivision.SpacingAfter = 12; // Un renglon de espacio
-
-            // Fila 1: Nombres con subrayado
-            AgregarCeldaSubrayada(tablaDivision, ObtenerValor(datos, "jefeDivEstudios"), fuenteNormal);
-            PdfPCell celdaATN = new PdfPCell();
-            celdaATN.Border = Rectangle.BOTTOM_BORDER;
-            celdaATN.BorderWidth = 0.5f;
-            celdaATN.Padding = 3;
-            Paragraph pATN = new Paragraph();
-            pATN.Add(new Chunk("AT'N: ", fuenteNormal));
-            pATN.Add(new Chunk(ObtenerValor(datos, "jefeDivCarrera"), fuenteNormal));
-            celdaATN.AddElement(pATN);
-            tablaDivision.AddCell(celdaATN);
-
-            // Fila 2: Titulos de puesto - Arial 11 normal
-            AgregarCeldaSinBorde(tablaDivision, "Jefe de la Div. de Estudios Profesionales", fuenteNormal11);
-            AgregarCeldaSinBorde(tablaDivision, "Jefe de la division de " + ObtenerValor(datos, "carrera"), fuenteNormal11);
-            documento.Add(tablaDivision);
-
-            // Nombre del Proyecto
-            PdfPTable tablaProyecto = new PdfPTable(2);
-            tablaProyecto.WidthPercentage = 100;
-            tablaProyecto.SetWidths(new float[] { 28, 72 });
-            tablaProyecto.SpacingAfter = 12; // Un renglon de espacio
-
-            AgregarCelda(tablaProyecto, "NOMBRE DEL PROYECTO:", fuenteNegrita, true);
-            PdfPCell celdaProyecto = new PdfPCell(new Phrase(ObtenerValor(datos, "nombreProyecto"), fuenteNormal));
-            celdaProyecto.MinimumHeight = 50;
-            celdaProyecto.VerticalAlignment = Element.ALIGN_TOP;
-            celdaProyecto.Padding = 5;
-            tablaProyecto.AddCell(celdaProyecto);
-            documento.Add(tablaProyecto);
-
-            // Opcion Elegida
-            PdfPTable tablaOpcion = new PdfPTable(7);
-            tablaOpcion.WidthPercentage = 100;
-            tablaOpcion.SetWidths(new float[] { 22, 20, 6, 18, 6, 16, 12 });
-            tablaOpcion.SpacingAfter = 12; // Un renglon de espacio
-
+            // Obtener valores del formulario
+            string lugar = ObtenerValor(datos, "lugar");
+            string fecha = FormatearFecha(ObtenerValor(datos, "fecha"));
+            string jefeDivEstudios = ObtenerValor(datos, "jefeDivEstudios");
+            string jefeDivCarrera = ObtenerValor(datos, "jefeDivCarrera");
+            string carrera = ObtenerValor(datos, "carrera");
+            string nombreProyecto = ObtenerValor(datos, "nombreProyecto");
             string opcionElegida = ObtenerValor(datos, "opcionElegida");
-            AgregarCelda(tablaOpcion, "OPCION ELEGIDA:", fuenteNegrita, true);
-            AgregarCelda(tablaOpcion, "Banco de Proyectos", fuenteNormal, false);
-            AgregarCelda(tablaOpcion, opcionElegida == "Banco de Proyectos" ? "X" : "", fuenteNegrita, false, 1, Element.ALIGN_CENTER);
-            AgregarCelda(tablaOpcion, "Propuesta propia", fuenteNormal, false);
-            AgregarCelda(tablaOpcion, opcionElegida == "Propuesta propia" ? "X" : "", fuenteNegrita, false, 1, Element.ALIGN_CENTER);
-            AgregarCelda(tablaOpcion, "Trabajador", fuenteNormal, false);
-            AgregarCelda(tablaOpcion, opcionElegida == "Trabajador" ? "X" : "", fuenteNegrita, false, 1, Element.ALIGN_CENTER);
-            documento.Add(tablaOpcion);
-
-            // Periodo Proyectado
-            PdfPTable tablaPeriodo = new PdfPTable(4);
-            tablaPeriodo.WidthPercentage = 100;
-            tablaPeriodo.SetWidths(new float[] { 28, 40, 20, 12 });
-            tablaPeriodo.SpacingAfter = 12; // Un renglon de espacio
-
-            AgregarCelda(tablaPeriodo, "PERIODO PROYECTADO:", fuenteNegrita, true);
-            AgregarCelda(tablaPeriodo, ObtenerValor(datos, "periodo"), fuenteNormal, false);
-            AgregarCelda(tablaPeriodo, "Numero de Residentes", fuenteNegrita, true);
-            AgregarCelda(tablaPeriodo, ObtenerValor(datos, "numResiduentes"), fuenteNormal, false, 1, Element.ALIGN_CENTER);
-            documento.Add(tablaPeriodo);
-
-            // Datos de la Empresa
-            PdfPTable tablaEmpresa = new PdfPTable(4);
-            tablaEmpresa.WidthPercentage = 100;
-            tablaEmpresa.SetWidths(new float[] { 18, 40, 15, 27 });
-            tablaEmpresa.SpacingAfter = 12; // Un renglon de espacio
-
-
-            // Encabezado - Arial 10 negritas, SIN color de fondo
-            PdfPCell celdaEncabezadoEmpresa = new PdfPCell(new Phrase("Datos de la empresa:", fuenteNegrita));
-            celdaEncabezadoEmpresa.Colspan = 4;
-            celdaEncabezadoEmpresa.Border = Rectangle.NO_BORDER;
-            celdaEncabezadoEmpresa.Padding = 5;
-            tablaEmpresa.AddCell(celdaEncabezadoEmpresa);
-
-            AgregarCelda(tablaEmpresa, "Nombre:", fuenteNegrita, true);
-            AgregarCeldaColspan(tablaEmpresa, ObtenerValor(datos, "nombreEmpresa"), fuenteNormal, false, 3);
-
-            // Giro de la empresa con checkboxes
+            string periodo = ObtenerValor(datos, "periodo");
+            string numResidentes = ObtenerValor(datos, "numResiduentes");
+            string nombreEmpresa = ObtenerValor(datos, "nombreEmpresa");
             string giroEmpresa = ObtenerValor(datos, "giroEmpresa");
-            AgregarCelda(tablaEmpresa, "Giro, Ramo o Sector:", fuenteNegrita, true);
-            string giroTexto = "Industrial (" + (giroEmpresa == "Industrial" ? "X" : " ") + ")  " +
-                              "Servicios (" + (giroEmpresa == "Servicios" ? "X" : " ") + ")  " +
-                              "Otro (" + (giroEmpresa == "Otro" ? "X" : " ") + ")\n" +
-                              "Publico (" + (giroEmpresa == "Publico" ? "X" : " ") + ")  " +
-                              "Privado (" + (giroEmpresa == "Privado" ? "X" : " ") + ")";
-            AgregarCeldaColspan(tablaEmpresa, giroTexto, fuentePequena, false, 2);
-            AgregarCelda(tablaEmpresa, "R.F.C.", fuenteNegrita, true);
+            string rfc = ObtenerValor(datos, "rfc");
+            string domicilioEmpresa = ObtenerValor(datos, "domicilioEmpresa");
+            string coloniaEmpresa = ObtenerValor(datos, "coloniaEmpresa");
+            string cpEmpresa = ObtenerValor(datos, "cpEmpresa");
+            string ciudadEmpresa = ObtenerValor(datos, "ciudadEmpresa");
+            string telefonoEmpresa = ObtenerValor(datos, "telefonoEmpresa");
+            string misionEmpresa = ObtenerValor(datos, "misionEmpresa");
+            string nombreTitular = ObtenerValor(datos, "nombreTitular");
+            string puestoTitular = ObtenerValor(datos, "puestoTitular");
+            string nombreAsesor = ObtenerValor(datos, "nombreAsesor");
+            string puestoAsesor = ObtenerValor(datos, "puestoAsesor");
+            string nombreAsesorExterno = ObtenerValor(datos, "nombreAsesorExterno");
+            string puestoAsesorExterno = ObtenerValor(datos, "puestoAsesorExterno");
+            string nombreResidente = ObtenerValor(datos, "nombreResidente");
+            string noControl = ObtenerValor(datos, "noControl");
+            string domicilio = ObtenerValor(datos, "domicilio");
+            string colonia = ObtenerValor(datos, "colonia");
+            string ciudad = ObtenerValor(datos, "ciudad");
+            string email = ObtenerValor(datos, "email");
+            string telefono = ObtenerValor(datos, "telefono");
+            string seguridadSocial = ObtenerValor(datos, "seguridadSocial");
+            string noSeguroSocial = ObtenerValor(datos, "noSeguroSocial");
 
-            AgregarCelda(tablaEmpresa, "", fuenteNormal, false);
-            AgregarCeldaColspan(tablaEmpresa, "", fuenteNormal, false, 2);
-            AgregarCelda(tablaEmpresa, ObtenerValor(datos, "rfc"), fuenteNormal, false);
+            // Leer la plantilla original (no se modifica, solo se usa como base)
+            string rutaPlantilla = Server.MapPath("~/modulos/solicitudResidencias/plantillas/01._SOLICITUD-RESIDENCIAS.docx");
+            byte[] plantillaBytes = File.ReadAllBytes(rutaPlantilla);
 
-            AgregarCelda(tablaEmpresa, "Domicilio:", fuenteNegrita, true);
-            AgregarCeldaColspan(tablaEmpresa, ObtenerValor(datos, "domicilioEmpresa"), fuenteNormal, false, 3);
+            using (MemoryStream ms = new MemoryStream())
+            {
+                ms.Write(plantillaBytes, 0, plantillaBytes.Length);
 
-            AgregarCelda(tablaEmpresa, "Colonia:", fuenteNegrita, true);
-            AgregarCelda(tablaEmpresa, ObtenerValor(datos, "coloniaEmpresa"), fuenteNormal, false);
-            AgregarCelda(tablaEmpresa, "C.P.", fuenteNegrita, true);
-            AgregarCelda(tablaEmpresa, ObtenerValor(datos, "cpEmpresa"), fuenteNormal, false);
+                using (ZipArchive zip = new ZipArchive(ms, ZipArchiveMode.Update, true))
+                {
+                    // Reemplazar la imagen del encabezado con la del proyecto
+                    string rutaImagen = Server.MapPath("~/modulos/solicitudResidencias/img/Encabezado_ITSUR.png");
+                    if (File.Exists(rutaImagen))
+                    {
+                        byte[] imagenBytes = File.ReadAllBytes(rutaImagen);
+                        ZipArchiveEntry imgEntry = zip.GetEntry("word/media/image1.png");
+                        if (imgEntry != null)
+                        {
+                            imgEntry.Delete();
+                        }
+                        ZipArchiveEntry newImgEntry = zip.CreateEntry("word/media/image1.png", CompressionLevel.Optimal);
+                        using (Stream imgStream = newImgEntry.Open())
+                        {
+                            imgStream.Write(imagenBytes, 0, imagenBytes.Length);
+                        }
+                    }
 
-            AgregarCelda(tablaEmpresa, "Ciudad:", fuenteNegrita, true);
-            AgregarCelda(tablaEmpresa, ObtenerValor(datos, "ciudadEmpresa"), fuenteNormal, false);
-            AgregarCelda(tablaEmpresa, "Telefono (no celular)", fuenteNegrita, true);
-            AgregarCelda(tablaEmpresa, ObtenerValor(datos, "telefonoEmpresa"), fuenteNormal, false);
+                    // Leer el document.xml de la plantilla
+                    ZipArchiveEntry entry = zip.GetEntry("word/document.xml");
+                    string docXml;
+                    using (Stream s = entry.Open())
+                    using (StreamReader sr = new StreamReader(s, Encoding.UTF8))
+                    {
+                        docXml = sr.ReadToEnd();
+                    }
 
-            AgregarCelda(tablaEmpresa, "Mision de la Empresa:", fuenteNegrita, true);
-            PdfPCell celdaMision = new PdfPCell(new Phrase(ObtenerValor(datos, "misionEmpresa"), fuenteNormal));
-            celdaMision.Colspan = 3;
-            celdaMision.MinimumHeight = 50;
-            celdaMision.VerticalAlignment = Element.ALIGN_TOP;
-            celdaMision.Padding = 5;
-            tablaEmpresa.AddCell(celdaMision);
+                    // Parsear el XML y preparar namespace
+                    XmlDocument xmlDoc = new XmlDocument();
+                    xmlDoc.PreserveWhitespace = true;
+                    xmlDoc.LoadXml(docXml);
 
-            documento.Add(tablaEmpresa);
+                    XmlNamespaceManager ns = new XmlNamespaceManager(xmlDoc.NameTable);
+                    ns.AddNamespace("w", NS_W);
 
-            // Involucrados
-            PdfPTable tablaInvolucrados = new PdfPTable(4);
-            tablaInvolucrados.WidthPercentage = 100;
-            tablaInvolucrados.SetWidths(new float[] { 30, 38, 10, 22 });
-            tablaInvolucrados.SpacingAfter = 12; // Un renglon de espacio
+                    XmlNodeList tablas = xmlDoc.SelectNodes("//w:tbl", ns);
 
-            AgregarCelda(tablaInvolucrados, "Nombre del Titular de la empresa:", fuenteNegrita, true);
-            AgregarCelda(tablaInvolucrados, ObtenerValor(datos, "nombreTitular"), fuenteNormal, false);
-            AgregarCelda(tablaInvolucrados, "Puesto:", fuenteNegrita, true);
-            AgregarCelda(tablaInvolucrados, ObtenerValor(datos, "puestoTitular"), fuenteNormal, false);
+                    // ========== PAGINA 1 ==========
 
-            AgregarCelda(tablaInvolucrados, "Nombre del Asesor Externo:", fuenteNegrita, true);
-            AgregarCelda(tablaInvolucrados, ObtenerValor(datos, "nombreAsesor"), fuenteNormal, false);
-            AgregarCelda(tablaInvolucrados, "Puesto:", fuenteNegrita, true);
-            AgregarCelda(tablaInvolucrados, ObtenerValor(datos, "puestoAsesor"), fuenteNormal, false);
+                    // Tabla 0: Lugar y Fecha (7 columnas)
+                    InsertarTextoEnCelda(tablas[0], 0, 2, lugar, ns);
+                    InsertarTextoEnCelda(tablas[0], 0, 6, fecha, ns);
 
-            AgregarCelda(tablaInvolucrados, "Nombre de la persona que firmara el acuerdo de trabajo Alumno-Escuela-Empresa:", fuenteNegrita, true);
-            AgregarCelda(tablaInvolucrados, ObtenerValor(datos, "nombreAsesorExterno"), fuenteNormal, false);
-            AgregarCelda(tablaInvolucrados, "Puesto:", fuenteNegrita, true);
-            AgregarCelda(tablaInvolucrados, ObtenerValor(datos, "puestoAsesorExterno"), fuenteNormal, false);
+                    // Tabla 1: Jefes de Division (2 columnas, 3 filas)
+                    // Fila 0: Nombres con subrayado
+                    ReemplazarContenidoCelda(tablas[1], 0, 0, jefeDivEstudios, ns, tamano: 22, subrayado: true);
+                    XmlNode celdaAtn = ObtenerCelda(tablas[1], 0, 1, ns);
+                    if (celdaAtn != null)
+                    {
+                        LimpiarRuns(celdaAtn, ns);
+                        XmlNode pAtn = celdaAtn.SelectSingleNode("w:p", ns);
+                        if (pAtn != null)
+                        {
+                            AgregarRun(pAtn, " AT'N: ", false, 22);
+                            AgregarRun(pAtn, jefeDivCarrera, false, 22, true);
+                        }
+                    }
+                    // Fila 2: Etiqueta con nombre de carrera
+                    ReemplazarContenidoCelda(tablas[1], 2, 1, "Jefe de la división de " + carrera, ns, tamano: 22);
 
-            documento.Add(tablaInvolucrados);
+                    // Tabla 2: NOMBRE DEL PROYECTO (3 columnas)
+                    InsertarTextoEnCelda(tablas[2], 0, 2, nombreProyecto, ns, negrita: true);
 
-            // Pie de pagina 1
-            Paragraph pie1 = new Paragraph("Julio 2017", fuentePequena);
-            pie1.Alignment = Element.ALIGN_RIGHT;
-            pie1.SpacingBefore = 15;
-            documento.Add(pie1);
+                    // Tabla 3: Etiqueta OPCION ELEGIDA (solo label, no se modifica)
 
-            // ========== PAGINA 2: DATOS DEL RESIDENTE ==========
-            documento.NewPage();
+                    // Tabla 4: Checkboxes de opcion elegida (8 columnas, tabla flotante)
+                    ReemplazarContenidoCelda(tablas[4], 0, 1, opcionElegida == "Banco de Proyectos" ? "X" : " ", ns, fuente: "Arial Black");
+                    ReemplazarContenidoCelda(tablas[4], 0, 4, opcionElegida == "Propuesta propia" ? "X" : " ", ns, fuente: "Arial Black");
+                    ReemplazarContenidoCelda(tablas[4], 0, 7, opcionElegida == "Trabajador" ? "X" : " ", ns, fuente: "Arial Black");
 
-            // Agregar encabezado con imagen
-            AgregarEncabezado(documento);
+                    // Tabla 5: PERIODO PROYECTADO (5 columnas)
+                    InsertarTextoEnCelda(tablas[5], 0, 2, periodo, ns, negrita: true);
+                    InsertarTextoEnCelda(tablas[5], 0, 4, numResidentes, ns);
 
-            // Datos del Residente
-            PdfPTable tablaResidente = new PdfPTable(4);
-            tablaResidente.WidthPercentage = 100;
-            tablaResidente.SetWidths(new float[] { 15, 35, 20, 30 });
-            tablaResidente.SpacingAfter = 0;
+                    // Tabla 6: Datos de la empresa e involucrados (12 columnas, 9 filas)
+                    // Fila 0: Nombre empresa
+                    InsertarTextoEnCelda(tablas[6], 0, 1, nombreEmpresa, ns);
+                    // Fila 1: Giro/Ramo + RFC
+                    LlenarGiroEmpresa(tablas[6], 1, 1, giroEmpresa, ns);
+                    InsertarTextoEnCelda(tablas[6], 1, 3, rfc, ns);
+                    // Fila 2: Domicilio empresa
+                    InsertarTextoEnCelda(tablas[6], 2, 1, domicilioEmpresa, ns);
+                    // Fila 3: Colonia / CP
+                    InsertarTextoEnCelda(tablas[6], 3, 1, coloniaEmpresa, ns);
+                    InsertarTextoEnCelda(tablas[6], 3, 3, cpEmpresa, ns);
+                    // Fila 4: Ciudad / Telefono
+                    InsertarTextoEnCelda(tablas[6], 4, 1, ciudadEmpresa, ns);
+                    InsertarTextoEnCelda(tablas[6], 4, 3, telefonoEmpresa, ns);
+                    // Fila 5: Mision
+                    InsertarTextoEnCelda(tablas[6], 5, 1, misionEmpresa, ns);
+                    // Fila 6: Titular / Puesto
+                    InsertarTextoEnCelda(tablas[6], 6, 1, nombreTitular, ns);
+                    InsertarTextoEnCelda(tablas[6], 6, 3, puestoTitular, ns);
+                    // Fila 7: Asesor Externo / Puesto
+                    InsertarTextoEnCelda(tablas[6], 7, 1, nombreAsesor, ns);
+                    InsertarTextoEnCelda(tablas[6], 7, 3, puestoAsesor, ns);
+                    // Fila 8: Persona que firma / Puesto
+                    InsertarTextoEnCelda(tablas[6], 8, 1, nombreAsesorExterno, ns);
+                    InsertarTextoEnCelda(tablas[6], 8, 3, puestoAsesorExterno, ns);
 
-            // Encabezado - Arial 10 negritas, SIN color de fondo
-            PdfPCell celdaEncabezadoResidente = new PdfPCell(new Phrase("Datos del Residente:", fuenteNegrita));
-            celdaEncabezadoResidente.Colspan = 4;
-            celdaEncabezadoResidente.Border = Rectangle.NO_BORDER;
-            celdaEncabezadoResidente.Padding = 5;
-            tablaResidente.AddCell(celdaEncabezadoResidente);
+                    // ========== PAGINA 2 ==========
 
-            AgregarCelda(tablaResidente, "Nombre:", fuenteNegrita, true);
-            AgregarCeldaColspan(tablaResidente, ObtenerValor(datos, "nombreResidente"), fuenteNormal, false, 3);
+                    // Tabla 7: Datos del Residente (7 columnas, 6 filas con vMerge)
+                    // Fila 0: Nombre residente
+                    InsertarTextoEnCelda(tablas[7], 0, 1, nombreResidente, ns);
+                    // Fila 1: Carrera / No. de control
+                    InsertarTextoEnCelda(tablas[7], 1, 1, carrera, ns);
+                    InsertarTextoEnCelda(tablas[7], 1, 3, noControl, ns);
+                    // Fila 2: Domicilio
+                    InsertarTextoEnCelda(tablas[7], 2, 1, domicilio + ". Colonia " + colonia, ns);
+                    // Fila 3: E-mail (celda con vMerge)
+                    InsertarTextoEnCelda(tablas[7], 3, 1, email, ns);
+                    // Seguridad Social: buscar celdas por contenido (IMSS, ISSSTE, OTROS, No.)
+                    LlenarSeguridadSocial(tablas[7], seguridadSocial, noSeguroSocial, ns);
+                    // Fila 5: Ciudad / Telefono
+                    InsertarTextoEnCelda(tablas[7], 5, 1, ciudad, ns);
+                    InsertarTextoEnCelda(tablas[7], 5, 3, telefono, ns);
 
-            AgregarCelda(tablaResidente, "Carrera:", fuenteNegrita, true);
-            AgregarCelda(tablaResidente, ObtenerValor(datos, "carrera"), fuenteNormal, false);
-            AgregarCelda(tablaResidente, "No. de control", fuenteNegrita, true);
-            AgregarCelda(tablaResidente, ObtenerValor(datos, "noControl"), fuenteNormal, false);
+                    // Sustituir "Firma de alumno(a)" por el nombre del residente
+                    XmlNodeList todosLosParrafos = xmlDoc.SelectNodes("//w:p", ns);
+                    foreach (XmlNode p in todosLosParrafos)
+                    {
+                        if (p.InnerText.Contains("Firma de alumno"))
+                        {
+                            // Limpiar el contenido existente del parrafo
+                            List<XmlNode> nodosEliminar = new List<XmlNode>();
+                            foreach (XmlNode child in p.ChildNodes)
+                            {
+                                if (child.LocalName == "r" || child.LocalName == "proofErr")
+                                {
+                                    nodosEliminar.Add(child);
+                                }
+                            }
+                            foreach (XmlNode nodo in nodosEliminar)
+                            {
+                                p.RemoveChild(nodo);
+                            }
 
-            AgregarCelda(tablaResidente, "Domicilio:", fuenteNegrita, true);
-            AgregarCeldaColspan(tablaResidente, ObtenerValor(datos, "domicilio") + ". Colonia " + ObtenerValor(datos, "colonia"), fuenteNormal, false, 3);
+                            // Insertar el nombre del residente con el mismo formato centrado
+                            AgregarRun(p, nombreResidente);
+                            break;
+                        }
+                    }
 
-            AgregarCelda(tablaResidente, "E-mail:", fuenteNegrita, true);
-            AgregarCelda(tablaResidente, ObtenerValor(datos, "email"), fuenteNormal, false);
-            AgregarCelda(tablaResidente, "Para Seguridad Social acudir", fuenteNegrita, true);
-            AgregarCelda(tablaResidente, "IMSS (X)  ISSSTE ( )\nOTROS( )", fuentePequena, false);
+                    // Guardar el document.xml modificado en el ZIP
+                    entry.Delete();
+                    ZipArchiveEntry newEntry = zip.CreateEntry("word/document.xml", CompressionLevel.Optimal);
+                    using (Stream newStream = newEntry.Open())
+                    {
+                        xmlDoc.Save(newStream);
+                    }
+                }
 
-            AgregarCelda(tablaResidente, "", fuenteNormal, false);
-            AgregarCelda(tablaResidente, "", fuenteNormal, false);
-            AgregarCelda(tablaResidente, "No.:", fuenteNegrita, true);
-            AgregarCelda(tablaResidente, "", fuenteNormal, false);
+                // Devolver los bytes del documento generado en memoria
+                return ms.ToArray();
+            }
+        }
 
-            AgregarCelda(tablaResidente, "Ciudad:", fuenteNegrita, true);
-            AgregarCelda(tablaResidente, ObtenerValor(datos, "ciudad") + ".", fuenteNormal, false);
-            AgregarCelda(tablaResidente, "Telefono: (no celular)", fuenteNegrita, true);
-            AgregarCelda(tablaResidente, ObtenerValor(datos, "telefono"), fuenteNormal, false);
+        // ========== Metodos auxiliares para manipulacion del XML ==========
 
-            documento.Add(tablaResidente);
+        /// <summary>
+        /// Obtiene una celda especifica de una tabla por indice de fila y columna
+        /// </summary>
+        private XmlNode ObtenerCelda(XmlNode tabla, int fila, int celda, XmlNamespaceManager ns)
+        {
+            XmlNodeList filas = tabla.SelectNodes("w:tr", ns);
+            if (fila >= filas.Count) return null;
 
-            // Espacio para firma
-            Paragraph espacioFirma = new Paragraph("\n\n\n\n\n\n\n\n", fuenteNormal);
-            documento.Add(espacioFirma);
+            XmlNodeList celdas = filas[fila].SelectNodes("w:tc", ns);
+            if (celda >= celdas.Count) return null;
 
-            // Nombre del alumno centrado con linea
-            Paragraph nombreAlumno = new Paragraph(ObtenerValor(datos, "nombreResidente"), fuenteNormal);
-            nombreAlumno.Alignment = Element.ALIGN_CENTER;
-            documento.Add(nombreAlumno);
-
-            // Linea de firma
-            PdfPTable tablaFirma = new PdfPTable(1);
-            tablaFirma.WidthPercentage = 40;
-            tablaFirma.HorizontalAlignment = Element.ALIGN_CENTER;
-
-            PdfPCell celdaLineaFirma = new PdfPCell(new Phrase("", fuenteNormal));
-            celdaLineaFirma.Border = Rectangle.TOP_BORDER;
-            celdaLineaFirma.BorderWidth = 1;
-            celdaLineaFirma.PaddingTop = 5;
-            tablaFirma.AddCell(celdaLineaFirma);
-
-            documento.Add(tablaFirma);
-
-            // Pie de pagina 2
-            Paragraph pie2 = new Paragraph("Julio 2017", fuentePequena);
-            pie2.Alignment = Element.ALIGN_RIGHT;
-            pie2.SpacingBefore = 50;
-            documento.Add(pie2);
-
-            documento.Close();
+            return celdas[celda];
         }
 
         /// <summary>
-        /// Agrega el encabezado con la imagen institucional (de borde a borde)
+        /// Inserta texto en una celda vacia (agrega un run al primer parrafo sin modificar lo existente)
         /// </summary>
-        private void AgregarEncabezado(Document documento)
+        private void InsertarTextoEnCelda(XmlNode tabla, int fila, int celda, string texto, XmlNamespaceManager ns, bool negrita = false, int tamano = 20)
         {
-            try
+            XmlNode celdaNode = ObtenerCelda(tabla, fila, celda, ns);
+            if (celdaNode == null) return;
+
+            XmlNode parrafo = celdaNode.SelectSingleNode("w:p", ns);
+            if (parrafo == null) return;
+
+            AgregarRun(parrafo, texto, negrita, tamano);
+        }
+
+        /// <summary>
+        /// Reemplaza todo el contenido de una celda (limpia runs existentes y agrega nuevo texto)
+        /// </summary>
+        private void ReemplazarContenidoCelda(XmlNode tabla, int fila, int celda, string texto, XmlNamespaceManager ns, bool negrita = false, int tamano = 20, bool subrayado = false, string fuente = "Arial")
+        {
+            XmlNode celdaNode = ObtenerCelda(tabla, fila, celda, ns);
+            if (celdaNode == null) return;
+
+            LimpiarRuns(celdaNode, ns);
+
+            XmlNode parrafo = celdaNode.SelectSingleNode("w:p", ns);
+            if (parrafo == null) return;
+
+            AgregarRun(parrafo, texto, negrita, tamano, subrayado, fuente);
+        }
+
+        /// <summary>
+        /// Elimina todos los runs y elementos de revision de todos los parrafos de una celda
+        /// </summary>
+        private void LimpiarRuns(XmlNode celda, XmlNamespaceManager ns)
+        {
+            XmlNodeList parrafos = celda.SelectNodes("w:p", ns);
+            foreach (XmlNode p in parrafos)
             {
-                string rutaImagen = Server.MapPath("~/modulos/solicitudResidencias/img/Encabezado_ITSUR.png");
-                if (File.Exists(rutaImagen))
+                List<XmlNode> nodosAEliminar = new List<XmlNode>();
+                foreach (XmlNode child in p.ChildNodes)
                 {
-                    Image imagen = Image.GetInstance(rutaImagen);
-                    // Imagen de borde a borde (ancho completo de la pagina menos margenes minimos)
-                    float anchoDisponible = documento.PageSize.Width - documento.LeftMargin - documento.RightMargin;
-                    imagen.ScaleToFit(anchoDisponible, 80);
-                    imagen.Alignment = Element.ALIGN_CENTER;
-                    imagen.SpacingAfter = 12;
-                    documento.Add(imagen);
+                    string nombre = child.LocalName;
+                    if (nombre == "r" || nombre == "proofErr" || nombre == "bookmarkStart" || nombre == "bookmarkEnd")
+                    {
+                        nodosAEliminar.Add(child);
+                    }
+                }
+                foreach (XmlNode nodo in nodosAEliminar)
+                {
+                    p.RemoveChild(nodo);
                 }
             }
-            catch (Exception)
+        }
+
+        /// <summary>
+        /// Agrega un run de texto a un parrafo con formato Arial
+        /// </summary>
+        private void AgregarRun(XmlNode parrafo, string texto, bool negrita = false, int tamano = 20, bool subrayado = false, string fuente = "Arial")
+        {
+            XmlDocument doc = parrafo.OwnerDocument;
+            string bXml = negrita ? "<w:b/>" : "";
+            string uXml = subrayado ? "<w:u w:val='single'/>" : "";
+            string textoEscapado = EscaparXml(texto);
+
+            string runXml = "<w:r xmlns:w='" + NS_W + "'>"
+                + "<w:rPr>"
+                + "<w:rFonts w:ascii='" + fuente + "' w:eastAsia='" + fuente + "' w:hAnsi='" + fuente + "' w:cs='" + fuente + "'/>"
+                + bXml + uXml
+                + "<w:sz w:val='" + tamano + "'/><w:szCs w:val='" + tamano + "'/>"
+                + "</w:rPr>"
+                + "<w:t xml:space='preserve'>" + textoEscapado + "</w:t>"
+                + "</w:r>";
+
+            XmlDocumentFragment frag = doc.CreateDocumentFragment();
+            frag.InnerXml = runXml;
+            parrafo.AppendChild(frag);
+        }
+
+        /// <summary>
+        /// Llena la celda de Giro/Ramo/Sector con las marcas X correspondientes
+        /// </summary>
+        private void LlenarGiroEmpresa(XmlNode tabla, int fila, int celda, string giroEmpresa, XmlNamespaceManager ns)
+        {
+            XmlNode celdaNode = ObtenerCelda(tabla, fila, celda, ns);
+            if (celdaNode == null) return;
+
+            LimpiarRuns(celdaNode, ns);
+
+            XmlNodeList parrafos = celdaNode.SelectNodes("w:p", ns);
+
+            string marcaIndustrial = (giroEmpresa == "Industrial") ? " X " : "   ";
+            string marcaServicios = (giroEmpresa == "Servicios") ? " X " : "   ";
+            string marcaOtro = (giroEmpresa == "Otro") ? " X " : "  ";
+            string marcaPublico = (giroEmpresa == "Público" || giroEmpresa == "Publico") ? " X " : "   ";
+            string marcaPrivado = (giroEmpresa == "Privado") ? " X " : "   ";
+
+            string linea1 = "            Industrial (" + marcaIndustrial + ")      Servicios (" + marcaServicios + ")       Otro  (" + marcaOtro + ")";
+            string linea2 = "             Público (" + marcaPublico + ")      Privado (" + marcaPrivado + ")";
+
+            if (parrafos.Count >= 2)
             {
-                // Si no se puede cargar la imagen, continuar sin ella
+                AgregarRun(parrafos[0], linea1);
+                AgregarRun(parrafos[1], linea2);
+            }
+            else if (parrafos.Count >= 1)
+            {
+                AgregarRun(parrafos[0], linea1 + " " + linea2);
             }
         }
 
         /// <summary>
-        /// Obtiene el valor de un campo del objeto dinamico
+        /// Llena las celdas de Seguridad Social buscando por contenido de texto en la tabla.
+        /// Busca celdas que contengan IMSS, ISSSTE, OTROS o No.: y reemplaza su contenido.
         /// </summary>
+        private void LlenarSeguridadSocial(XmlNode tabla, string seguridadSocial, string noSeguroSocial, XmlNamespaceManager ns)
+        {
+            string marcaIMSS = (seguridadSocial == "IMSS") ? " X " : "   ";
+            string marcaISSSTE = (seguridadSocial == "ISSSTE") ? " X " : "   ";
+            string marcaOTROS = (seguridadSocial == "OTROS") ? " X " : "   ";
+
+            XmlNodeList todasCeldas = tabla.SelectNodes(".//w:tc", ns);
+            foreach (XmlNode celda in todasCeldas)
+            {
+                string texto = celda.InnerText;
+
+                // Saltar la celda etiqueta "Para Seguridad Social acudir"
+                if (texto.Contains("Seguridad")) continue;
+
+                // Celda que contiene IMSS y ISSSTE juntos
+                if (texto.Contains("IMSS") && texto.Contains("ISSSTE"))
+                {
+                    LimpiarRuns(celda, ns);
+                    XmlNodeList parrafos = celda.SelectNodes("w:p", ns);
+                    if (parrafos.Count >= 1)
+                        AgregarRun(parrafos[0], "IMSS (" + marcaIMSS + ")   ISSSTE (" + marcaISSSTE + ")");
+                    if (texto.Contains("OTROS") && parrafos.Count >= 2)
+                        AgregarRun(parrafos[1], "OTROS (" + marcaOTROS + ")");
+                    if (texto.Contains("No.:") && parrafos.Count >= 3)
+                        AgregarRun(parrafos[2], "No.: " + noSeguroSocial);
+                    else if (texto.Contains("No.:") && parrafos.Count >= 2 && !texto.Contains("OTROS"))
+                        AgregarRun(parrafos[1], "No.: " + noSeguroSocial);
+                    continue;
+                }
+
+                // Celda que contiene solo IMSS
+                if (texto.Contains("IMSS") && !texto.Contains("ISSSTE"))
+                {
+                    LimpiarRuns(celda, ns);
+                    XmlNode p = celda.SelectSingleNode("w:p", ns);
+                    if (p != null) AgregarRun(p, "IMSS (" + marcaIMSS + ")");
+                    continue;
+                }
+
+                // Celda que contiene solo ISSSTE
+                if (texto.Contains("ISSSTE") && !texto.Contains("IMSS"))
+                {
+                    LimpiarRuns(celda, ns);
+                    XmlNode p = celda.SelectSingleNode("w:p", ns);
+                    if (p != null) AgregarRun(p, "ISSSTE (" + marcaISSSTE + ")");
+                    continue;
+                }
+
+                // Celda que contiene OTROS (sin IMSS/ISSSTE)
+                if (texto.Contains("OTROS"))
+                {
+                    LimpiarRuns(celda, ns);
+                    XmlNodeList parrafos = celda.SelectNodes("w:p", ns);
+                    if (parrafos.Count >= 1)
+                        AgregarRun(parrafos[0], "OTROS (" + marcaOTROS + ")");
+                    if (texto.Contains("No.:") && parrafos.Count >= 2)
+                        AgregarRun(parrafos[1], "No.: " + noSeguroSocial);
+                    continue;
+                }
+
+                // Celda que contiene solo No.: (independiente)
+                if (texto.Contains("No.:") && !texto.Contains("Nombre") && !texto.Contains("control") && !texto.Contains("Proyecto"))
+                {
+                    LimpiarRuns(celda, ns);
+                    XmlNode p = celda.SelectSingleNode("w:p", ns);
+                    if (p != null) AgregarRun(p, "No.: " + noSeguroSocial);
+                    continue;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Escapa caracteres especiales de XML
+        /// </summary>
+        private string EscaparXml(string texto)
+        {
+            if (string.IsNullOrEmpty(texto)) return "";
+            return texto
+                .Replace("&", "&amp;")
+                .Replace("<", "&lt;")
+                .Replace(">", "&gt;")
+                .Replace("\"", "&quot;")
+                .Replace("'", "&apos;");
+        }
+
         private string ObtenerValor(dynamic datos, string campo)
         {
             try
@@ -380,62 +588,20 @@ namespace WEB.webservices
             return "";
         }
 
-        /// <summary>
-        /// Agrega una celda simple a la tabla
-        /// </summary>
-        private void AgregarCelda(PdfPTable tabla, string texto, Font fuente, bool esEncabezado, int colspan = 1, int alineacion = Element.ALIGN_LEFT)
+        private string FormatearFecha(string fechaStr)
         {
-            PdfPCell celda = new PdfPCell(new Phrase(texto, fuente));
-            celda.Colspan = colspan;
-            celda.Padding = 3;
-            celda.HorizontalAlignment = alineacion;
-            celda.VerticalAlignment = Element.ALIGN_MIDDLE;
-            if (esEncabezado)
+            try
             {
-                celda.BackgroundColor = colorGrisClaro;
+                DateTime fecha;
+                if (DateTime.TryParse(fechaStr, out fecha))
+                {
+                    string[] meses = { "enero", "febrero", "marzo", "abril", "mayo", "junio",
+                                       "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre" };
+                    return fecha.Day + " de " + meses[fecha.Month - 1] + " de " + fecha.Year;
+                }
             }
-            tabla.AddCell(celda);
-        }
-
-        /// <summary>
-        /// Agrega una celda con colspan a la tabla
-        /// </summary>
-        private void AgregarCeldaColspan(PdfPTable tabla, string texto, Font fuente, bool esEncabezado, int colspan)
-        {
-            PdfPCell celda = new PdfPCell(new Phrase(texto, fuente));
-            celda.Colspan = colspan;
-            celda.Padding = 3;
-            celda.VerticalAlignment = Element.ALIGN_MIDDLE;
-            if (esEncabezado)
-            {
-                celda.BackgroundColor = colorGrisClaro;
-            }
-            tabla.AddCell(celda);
-        }
-
-        /// <summary>
-        /// Agrega una celda sin bordes
-        /// </summary>
-        private void AgregarCeldaSinBorde(PdfPTable tabla, string texto, Font fuente)
-        {
-            PdfPCell celda = new PdfPCell(new Phrase(texto, fuente));
-            celda.Border = Rectangle.NO_BORDER;
-            celda.Padding = 3;
-            celda.VerticalAlignment = Element.ALIGN_MIDDLE;
-            tabla.AddCell(celda);
-        }
-
-        /// <summary>
-        /// Agrega una celda con texto subrayado (borde inferior solamente)
-        /// </summary>
-        private void AgregarCeldaSubrayada(PdfPTable tabla, string texto, Font fuente)
-        {
-            PdfPCell celda = new PdfPCell(new Phrase(texto, fuente));
-            celda.Border = Rectangle.BOTTOM_BORDER;
-            celda.BorderWidth = 0.5f;
-            celda.Padding = 3;
-            celda.VerticalAlignment = Element.ALIGN_MIDDLE;
-            tabla.AddCell(celda);
+            catch { }
+            return fechaStr;
         }
     }
 }

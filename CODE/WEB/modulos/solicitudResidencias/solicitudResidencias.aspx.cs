@@ -1,9 +1,5 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
 
 namespace WEB.modulos.solicitudResidencias
 {
@@ -11,7 +7,12 @@ namespace WEB.modulos.solicitudResidencias
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            // Página de solicitud de residencias profesionales
+            // Verificar que el alumno tenga sesion activa
+            if (Session[SessionVariables.AlumnoResidenteNC] == null)
+            {
+                Response.Redirect("accesoResidencias.aspx");
+                return;
+            }
         }
     }
 }

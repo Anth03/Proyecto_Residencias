@@ -7,6 +7,7 @@
 
     <link rel="icon" href="<%= ResolveClientUrl("~/imgs/site-icon.png") %>" type="image/x-icon">
 
+    <link href="https://fonts.googleapis.com/css?family=Montserrat" rel="stylesheet" type="text/css">
     <link href="<%= ResolveClientUrl("~/MasterPageAdmin.css") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveClientUrl("~/Content/bootstrap.min.css") %>" rel="stylesheet" type="text/css" />    
 
@@ -82,14 +83,14 @@
     <div id="Footer" class="container-fluid text-center">
         <p
             style="color:white;            
-            font-family: Helvetica, sans-serif;
+            font-family: Montserrat, sans-serif;
             font-size:10pt;
             margin-bottom: 0px;" >
             Instituto Tecnológico Superior del Sur de Guanajuato</p>
 
          <p
             style="color:white;
-            font-family: Helvetica, sans-serif;
+            font-family: Montserrat, sans-serif;
             font-size:8pt;
             margin-bottom: 0px;">
             TECNOLÓGIA Y CALIDAD PARA LA VIDA</p>

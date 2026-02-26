@@ -1,4 +1,4 @@
-<%@ Page Language="C#" MasterPageFile="~/MasterPageUsers.Master" AutoEventWireup="true" CodeBehind="solicitudResidencias.aspx.cs" Inherits="WEB.modulos.solicitudResidencias.solicitudResidencias" %>
+<%@ Page Language="C#" MasterPageFile="~/MasterPageResidencias.Master" AutoEventWireup="true" CodeBehind="solicitudResidencias.aspx.cs" Inherits="WEB.modulos.solicitudResidencias.solicitudResidencias" %>
 
 <asp:Content ID="ContentHead" ContentPlaceHolderID="CPH_HEAD" runat="server">
 
@@ -15,7 +15,6 @@
             color: white;
             padding: 15px;
             font-size: 16pt;
-            font-family: Montserrat, sans-serif;
             font-weight: bold;
             border-radius: 3px;
         }
@@ -30,7 +29,6 @@
         }
 
         .label-solicitud {
-            font-family: Montserrat, sans-serif;
             font-weight: bold;
             color: #1B427A;
             margin-bottom: 8px;
@@ -41,7 +39,6 @@
             border: 1px solid #ddd;
             border-radius: 4px;
             padding: 10px;
-            font-family: Lato, sans-serif;
             font-size: 13pt;
         }
 
@@ -57,7 +54,6 @@
             padding: 12px 30px;
             border: none;
             border-radius: 4px;
-            font-family: Montserrat, sans-serif;
             font-weight: bold;
             font-size: 13pt;
             cursor: pointer;
@@ -76,7 +72,6 @@
             padding: 12px 30px;
             border: none;
             border-radius: 4px;
-            font-family: Montserrat, sans-serif;
             font-weight: bold;
             font-size: 13pt;
             cursor: pointer;
@@ -92,7 +87,6 @@
         .titulo-formulario {
             text-align: center;
             color: #1B427A;
-            font-family: Montserrat, sans-serif;
             font-size: 22pt;
             font-weight: bold;
             margin-bottom: 10px;
@@ -101,7 +95,6 @@
         .subtitulo-formulario {
             text-align: center;
             color: #666;
-            font-family: Lato, sans-serif;
             font-size: 12pt;
             margin-bottom: 30px;
         }
@@ -147,7 +140,6 @@
         .table-datos td {
             padding: 10px;
             border: 1px solid #ddd;
-            font-family: Lato, sans-serif;
             font-size: 12pt;
         }
 
@@ -172,7 +164,6 @@
             padding: 15px;
             margin-bottom: 20px;
             border-radius: 4px;
-            font-family: Lato, sans-serif;
         }
 
         .alert-exito {
@@ -194,7 +185,6 @@
             margin-top: 20px;
             margin-bottom: 15px;
             border-radius: 3px;
-            font-family: Montserrat, sans-serif;
             font-weight: bold;
         }
 
@@ -217,10 +207,13 @@
             <strong>FORMATO DE SOLICITUD DE RESIDENCIAS PROFESIONALES</strong>
         </div>
         <div class="subtitulo-formulario">
-            Instituto Tecnológico Superior del Sur de Guanajuato
+            Instituto Tecnologico Superior del Sur de Guanajuato
         </div>
 
         <div id="mensajeAlerta" class="alert-mensajes" style="display: none;"></div>
+
+        <!-- Datos del alumno cargados desde la sesion del servidor -->
+        <input type="hidden" id="txtNoControl" />
 
         <div class="panel panel-solicitud">
             <div class="panel-heading-solicitud">
@@ -230,51 +223,34 @@
 
                 <div class="row-solicitud">
                     <div class="col-solicitud-50">
-                        <label class="label-solicitud">Nombre Completo <span class="required">*</span></label>
-                        <input type="text" class="form-control form-control-solicitud" id="txtNombre" placeholder="Nombre completo del residente" required />
+                        <label class="label-solicitud">Nombre Completo</label>
+                        <input type="text" class="form-control form-control-solicitud" id="txtNombre" placeholder="Se llena automaticamente" readonly style="background-color: #e9ecef;" />
                     </div>
                     <div class="col-solicitud-50">
-                        <label class="label-solicitud">No. de Control <span class="required">*</span></label>
-                        <input type="text" class="form-control form-control-solicitud" id="txtNoControl" placeholder="Ej: S2112184" required />
-                    </div>
-                </div>
-
-                <div class="row-solicitud">
-                    <div class="col-solicitud-50">
-                        <label class="label-solicitud">Carrera <span class="required">*</span></label>
-                        <input type="text" class="form-control form-control-solicitud" id="txtCarrera" placeholder="Ingeniería en Sistemas Computacionales" required />
-                    </div>
-                    <div class="col-solicitud-50">
-                        <label class="label-solicitud">Semestre Actual <span class="required">*</span></label>
-                        <select class="form-control form-control-solicitud" id="ddlSemestre" required>
-                            <option value="">Selecciona un semestre</option>
-                            <option value="5">5to Semestre</option>
-                            <option value="6">6to Semestre</option>
-                            <option value="7">7mo Semestre</option>
-                            <option value="8">8vo Semestre</option>
-                        </select>
+                        <label class="label-solicitud">Carrera</label>
+                        <input type="text" class="form-control form-control-solicitud" id="txtCarrera" placeholder="Se llena automaticamente" readonly style="background-color: #e9ecef;" />
                     </div>
                 </div>
 
                 <div class="row-solicitud">
                     <div class="col-solicitud-50">
                         <label class="label-solicitud">Domicilio <span class="required">*</span></label>
-                        <input type="text" class="form-control form-control-solicitud" id="txtDomicilio" placeholder="Calle y número" required />
+                        <input type="text" class="form-control form-control-solicitud" id="txtDomicilio" required />
                     </div>
                     <div class="col-solicitud-50">
                         <label class="label-solicitud">Colonia <span class="required">*</span></label>
-                        <input type="text" class="form-control form-control-solicitud" id="txtColonia" placeholder="Colonia" required />
+                        <input type="text" class="form-control form-control-solicitud" id="txtColonia" required />
                     </div>
                 </div>
 
                 <div class="row-solicitud">
                     <div class="col-solicitud-50">
                         <label class="label-solicitud">Ciudad <span class="required">*</span></label>
-                        <input type="text" class="form-control form-control-solicitud" id="txtCiudad" placeholder="Ej: Uriangato, Guanajuato" required />
+                        <input type="text" class="form-control form-control-solicitud" id="txtCiudad" required />
                     </div>
                     <div class="col-solicitud-50">
-                        <label class="label-solicitud">C.P. <span class="required">*</span></label>
-                        <input type="text" class="form-control form-control-solicitud" id="txtCP" placeholder="Código Postal" required />
+                        <label class="label-solicitud">Codigo Postal <span class="required">*</span></label>
+                        <input type="text" class="form-control form-control-solicitud" id="txtCP" required />
                     </div>
                 </div>
 
@@ -284,8 +260,29 @@
                         <input type="email" class="form-control form-control-solicitud" id="txtEmail" placeholder="correo@itsur.edu.mx" required />
                     </div>
                     <div class="col-solicitud-50">
-                        <label class="label-solicitud">Teléfono (con clave de área) <span class="required">*</span></label>
-                        <input type="text" class="form-control form-control-solicitud" id="txtTelefono" placeholder="Ej: 445-110-8808" required />
+                        <label class="label-solicitud">Telefono Celular (con clave de area) <span class="required">*</span></label>
+                        <input type="text" class="form-control form-control-solicitud" id="txtTelefono" placeholder="Ej: 445-100-8808" required />
+                    </div>
+                </div>
+
+                <div class="row-solicitud">
+                    <div class="col-solicitud-50">
+                        <label class="label-solicitud">Para Seguridad Social acudir <span class="required">*</span></label>
+                        <div style="margin-top: 8px;">
+                            <div style="margin-bottom: 8px;">
+                                <input type="radio" name="seguridadSocial" value="IMSS" /> IMSS
+                            </div>
+                            <div style="margin-bottom: 8px;">
+                                <input type="radio" name="seguridadSocial" value="ISSSTE" /> ISSSTE
+                            </div>
+                            <div style="margin-bottom: 8px;">
+                                <input type="radio" name="seguridadSocial" value="OTROS" /> OTROS
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-solicitud-50">
+                        <label class="label-solicitud">No. de Seguridad Social <span class="required">*</span></label>
+                        <input type="text" class="form-control form-control-solicitud" id="txtNoSeguroSocial" required />
                     </div>
                 </div>
 
@@ -294,14 +291,14 @@
 
         <div class="panel panel-solicitud">
             <div class="panel-heading-solicitud">
-                INFORMACIÓN DE LA RESIDENCIA
+                INFORMACION DE LA RESIDENCIA
             </div>
             <div class="panel-body-solicitud">
 
                 <div class="row-solicitud">
                     <div class="col-solicitud-50">
                         <label class="label-solicitud">Lugar <span class="required">*</span></label>
-                        <input type="text" class="form-control form-control-solicitud" id="txtLugar" placeholder="Ej: Uriangato, Gto." required />
+                        <input type="text" class="form-control form-control-solicitud" id="txtLugar" required />
                     </div>
                     <div class="col-solicitud-50">
                         <label class="label-solicitud">Fecha <span class="required">*</span></label>
@@ -311,22 +308,30 @@
 
                 <div class="row-solicitud">
                     <div class="col-solicitud-50">
-                        <label class="label-solicitud">Período Proyectado <span class="required">*</span></label>
-                        <input type="text" class="form-control form-control-solicitud" id="txtPeriodo" placeholder="Ej: Enero - Junio 2026" required />
+                        <label class="label-solicitud">Periodo Proyectado <span class="required">*</span></label>
+                        <div style="display: flex; gap: 10px; align-items: center;">
+                            <select class="form-control form-control-solicitud" id="selectPeriodo" required style="flex: 1; min-width: 0;">
+                                <option value="">-- Selecciona --</option>
+                                <option value="Enero - Junio">Enero - Junio</option>
+                                <option value="Agosto - Diciembre">Agosto - Diciembre</option>
+                            </select>
+                            <span id="spanAnio" style="font-size: 14pt; font-weight: bold; color: #1B427A; white-space: nowrap;"></span>
+                        </div>
+                        <input type="hidden" id="txtPeriodo" />
                     </div>
                     <div class="col-solicitud-50">
-                        <label class="label-solicitud">Número de Residentes <span class="required">*</span></label>
-                        <input type="number" class="form-control form-control-solicitud" id="txtNumResiduentes" placeholder="1" min="1" required />
+                        <label class="label-solicitud">Numero de Residentes <span class="required">*</span></label>
+                        <input type="number" class="form-control form-control-solicitud" id="txtNumResiduentes" min="1" required />
                     </div>
                 </div>
 
                 <div class="row-solicitud">
                     <div class="col-solicitud-50">
                         <label class="label-solicitud">Nombre del Proyecto <span class="required">*</span></label>
-                        <textarea class="form-control form-control-solicitud" id="txtNombreProyecto" rows="3" placeholder="Descripción del proyecto" required></textarea>
+                        <textarea class="form-control form-control-solicitud" id="txtNombreProyecto" rows="3" required></textarea>
                     </div>
                     <div class="col-solicitud-50">
-                        <label class="label-solicitud">Opción Elegida <span class="required">*</span></label>
+                        <label class="label-solicitud">Opcion Elegida <span class="required">*</span></label>
                         <div style="margin-top: 8px;">
                             <div style="margin-bottom: 8px;">
                                 <input type="radio" name="opcionElegida" value="Banco de Proyectos" /> Banco de Proyectos
@@ -347,7 +352,7 @@
                         <input type="text" class="form-control form-control-solicitud" id="txtJefeDivEstudios" placeholder="Ej: MCA. Miguel Cruz Pineda" required />
                     </div>
                     <div class="col-solicitud-50">
-                        <label class="label-solicitud">Jefe de la División de la Carrera <span class="required">*</span></label>
+                        <label class="label-solicitud">Jefe de la Division de la Carrera <span class="required">*</span></label>
                         <input type="text" class="form-control form-control-solicitud" id="txtJefeDivCarrera" placeholder="Ej: MCA. Miguel Cruz Pineda" required />
                     </div>
                 </div>
@@ -364,11 +369,11 @@
                 <div class="row-solicitud">
                     <div class="col-solicitud-50">
                         <label class="label-solicitud">Nombre de la Empresa <span class="required">*</span></label>
-                        <input type="text" class="form-control form-control-solicitud" id="txtNombreEmpresa" placeholder="Instituto Tecnológico Superior del Sur de Guanajuato" required />
+                        <input type="text" class="form-control form-control-solicitud" id="txtNombreEmpresa" required />
                     </div>
                     <div class="col-solicitud-50">
                         <label class="label-solicitud">R.F.C. <span class="required">*</span></label>
-                        <input type="text" class="form-control form-control-solicitud" id="txtRFC" placeholder="RFC de la empresa" required />
+                        <input type="text" class="form-control form-control-solicitud" id="txtRFC" required />
                     </div>
                 </div>
 
@@ -383,7 +388,7 @@
                                 <input type="radio" name="giroEmpresa" value="Servicios" /> Servicios
                             </div>
                             <div style="margin-bottom: 8px;">
-                                <input type="radio" name="giroEmpresa" value="Público" /> Público
+                                <input type="radio" name="giroEmpresa" value="Publico" /> Publico
                             </div>
                             <div style="margin-bottom: 8px;">
                                 <input type="radio" name="giroEmpresa" value="Privado" /> Privado
@@ -395,36 +400,36 @@
                     </div>
                     <div class="col-solicitud-50">
                         <label class="label-solicitud">Domicilio Empresa <span class="required">*</span></label>
-                        <input type="text" class="form-control form-control-solicitud" id="txtDomicilioEmpresa" placeholder="Av. Educación Superior No.2000" required />
+                        <input type="text" class="form-control form-control-solicitud" id="txtDomicilioEmpresa" required />
                     </div>
                 </div>
 
                 <div class="row-solicitud">
                     <div class="col-solicitud-50">
                         <label class="label-solicitud">Colonia Empresa <span class="required">*</span></label>
-                        <input type="text" class="form-control form-control-solicitud" id="txtColoniaEmpresa" placeholder="Benito Juárez" required />
+                        <input type="text" class="form-control form-control-solicitud" id="txtColoniaEmpresa" required />
                     </div>
                     <div class="col-solicitud-50">
                         <label class="label-solicitud">Ciudad Empresa <span class="required">*</span></label>
-                        <input type="text" class="form-control form-control-solicitud" id="txtCiudadEmpresa" placeholder="Uriangato, Guanajuato" required />
+                        <input type="text" class="form-control form-control-solicitud" id="txtCiudadEmpresa" required />
                     </div>
                 </div>
 
                 <div class="row-solicitud">
                     <div class="col-solicitud-50">
-                        <label class="label-solicitud">C.P. Empresa <span class="required">*</span></label>
-                        <input type="text" class="form-control form-control-solicitud" id="txtCPEmpresa" placeholder="38980" required />
+                        <label class="label-solicitud">Codigo Postal Empresa <span class="required">*</span></label>
+                        <input type="text" class="form-control form-control-solicitud" id="txtCPEmpresa" required />
                     </div>
                     <div class="col-solicitud-50">
-                        <label class="label-solicitud">Teléfono Empresa <span class="required">*</span></label>
-                        <input type="text" class="form-control form-control-solicitud" id="txtTelefonoEmpresa" placeholder="445-5577468" required />
+                        <label class="label-solicitud">Telefono Empresa <span class="required">*</span></label>
+                        <input type="text" class="form-control form-control-solicitud" id="txtTelefonoEmpresa" placeholder="445-5777468" required />
                     </div>
                 </div>
 
                 <div class="row-solicitud">
                     <div class="col-solicitud-50">
-                        <label class="label-solicitud">Misión de la Empresa <span class="required">*</span></label>
-                        <textarea class="form-control form-control-solicitud" id="txtMisionEmpresa" rows="3" placeholder="Descripción de la misión de la empresa" required></textarea>
+                        <label class="label-solicitud">Mision de la Empresa <span class="required">*</span></label>
+                        <textarea class="form-control form-control-solicitud" id="txtMisionEmpresa" rows="3" required></textarea>
                     </div>
                 </div>
 
@@ -442,39 +447,40 @@
                     <div class="row-solicitud">
                         <div class="col-solicitud-50">
                             <label class="label-solicitud">Nombre <span class="required">*</span></label>
-                            <input type="text" class="form-control form-control-solicitud" id="txtNombreTitular" placeholder="Nombre del titular" required />
+                            <input type="text" class="form-control form-control-solicitud" id="txtNombreTitular" required />
                         </div>
                         <div class="col-solicitud-50">
                             <label class="label-solicitud">Puesto <span class="required">*</span></label>
-                            <input type="text" class="form-control form-control-solicitud" id="txtPuestoTitular" placeholder="Ej: Director General" required />
+                            <input type="text" class="form-control form-control-solicitud" id="txtPuestoTitular" required />
                         </div>
                     </div>
                 </div>
 
                 <div style="margin-bottom: 20px;">
-                    <h4 style="color: #1B427A; font-weight: bold;">Asesor de la Empresa</h4>
+                    <h4 style="color: #1B427A; font-weight: bold;">Asesor Externo</h4>
                     <div class="row-solicitud">
                         <div class="col-solicitud-50">
                             <label class="label-solicitud">Nombre <span class="required">*</span></label>
-                            <input type="text" class="form-control form-control-solicitud" id="txtNombreAsesor" placeholder="Nombre del asesor" required />
+                            <input type="text" class="form-control form-control-solicitud" id="txtNombreAsesor" required />
                         </div>
                         <div class="col-solicitud-50">
                             <label class="label-solicitud">Puesto <span class="required">*</span></label>
-                            <input type="text" class="form-control form-control-solicitud" id="txtPuestoAsesor" placeholder="Ej: Docente" required />
+                            <input type="text" class="form-control form-control-solicitud" id="txtPuestoAsesor" required />
                         </div>
                     </div>
                 </div>
 
                 <div style="margin-bottom: 20px;">
-                    <h4 style="color: #1B427A; font-weight: bold;">Asesor Externo (si aplica)</h4>
+                    <h4 style="color: #1B427A; font-weight: bold;">Nombre de la persona que firmara el acuerdo de trabajo.</h4>
+                    <h4 style="color: #1B427A; font-weight: bold;">Alumno-Escuela-Empresa</h4>
                     <div class="row-solicitud">
                         <div class="col-solicitud-50">
                             <label class="label-solicitud">Nombre</label>
-                            <input type="text" class="form-control form-control-solicitud" id="txtNombreAsesorExterno" placeholder="Nombre del asesor externo" />
+                            <input type="text" class="form-control form-control-solicitud" id="txtNombreAsesorExterno" />
                         </div>
                         <div class="col-solicitud-50">
                             <label class="label-solicitud">Puesto</label>
-                            <input type="text" class="form-control form-control-solicitud" id="txtPuestoAsesorExterno" placeholder="Puesto del asesor externo" />
+                            <input type="text" class="form-control form-control-solicitud" id="txtPuestoAsesorExterno" />
                         </div>
                     </div>
                 </div>
@@ -487,7 +493,7 @@
                 <i class="glyphicon glyphicon-floppy-disk"></i> GUARDAR SOLICITUD
             </button>
             <button class="btn btn-exportar" onclick="exportarSolicitud()" style="display: none;" id="btnExportar">
-                <i class="glyphicon glyphicon-download-alt"></i> EXPORTAR A PDF
+                <i class="glyphicon glyphicon-download-alt"></i> EXPORTAR A WORD
             </button>
             <button class="btn btn-default" onclick="limpiarFormulario()">
                 <i class="glyphicon glyphicon-remove"></i> LIMPIAR

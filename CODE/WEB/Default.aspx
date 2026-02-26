@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="WEB.Default" %>
+﻿ <%@ Page Title="" Language="C#" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="WEB.Default" %>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -7,19 +7,17 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" href="<%= ResolveClientUrl("~/imgs/site-icon.png") %>" type="image/x-icon">
-
     <link href="<%= ResolveClientUrl("~/Content/bootstrap.min.css") %>" rel="stylesheet" type="text/css" />    
     <script src="<%= ResolveClientUrl("~/Scripts/jquery-1.12.4.min.js") %>" type="text/javascript"></script>
     <script src="<%= ResolveClientUrl("~/Scripts/bootstrap.min.js") %>" type="text/javascript"></script>
 
     <link href="https://fonts.googleapis.com/css?family=Montserrat" rel="stylesheet" type="text/css">
-    <link href="https://fonts.googleapis.com/css?family=Lato" rel="stylesheet" type="text/css">
 
     <style>
         body, html { /*html, height & marging is for parallax effect*/
             height: 100%; 
             margin: 0; 
-            font: 400 15px Lato, sans-serif;
+            font: 400 15px Montserrat, sans-serif;
             color: #818181;  
         }
 
@@ -171,8 +169,7 @@
             <span class="border" style="font-size:24pt; letter-spacing:3px; color:#1B427A;"><strong>¡Bienvenido a la plataforma!</strong></span><br /><br />
             <span style="font-size:14pt; color:#666666;">Selecciona el módulo que deseas acceder</span><br /><br />
             <div class="row text-center">
-                <div class="col-sm-6 col-md-5 "></div>
-                <div class="col-sm-12 col-md-2 " style="margin-bottom: 20px;">
+                <div class="col-sm-12 col-md-3 col-md-offset-3" style="margin-bottom: 20px;">
                     <div class="thumbnail" style="background-color:whitesmoke;">
                     <a href="modulos/admin/acceso/acceso.aspx" style="color: #1B427A">
                         <h2><strong>Ingresar</strong></h2>
@@ -180,15 +177,14 @@
                     </a>
                     </div>
                 </div>
-                <div class="col-sm-12 col-md-2 " style="margin-bottom: 20px;">
+                <div class="col-sm-12 col-md-3" style="margin-bottom: 20px;">
                     <div class="thumbnail" style="background-color:whitesmoke;">
-                    <a href="modulos/solicitudResidencias/solicitudResidencias.aspx" style="color: #1B427A">
+                    <a href="modulos/solicitudResidencias/accesoResidencias.aspx" style="color: #1B427A">
                         <h2><strong>Solicitudes</strong></h2>
                         <h3>Solicitud de Residencias</h3>
                     </a>
                     </div>
                 </div>
-                <div class="col-sm-6 col-md-5"></div>
             </div>
         </div>
     </div>

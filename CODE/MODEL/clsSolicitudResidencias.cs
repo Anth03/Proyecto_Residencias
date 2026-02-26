@@ -19,6 +19,8 @@ namespace DATA.ImportarConexion
         public String pCP { get; set; }
         public String pEmail { get; set; }
         public String pTelefono { get; set; }
+        public String pSeguridadSocial { get; set; }
+        public String pNoSeguroSocial { get; set; }
 
         // Información de residencia
         public String pLugar { get; set; }

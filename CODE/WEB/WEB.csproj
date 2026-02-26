@@ -60,6 +60,7 @@
     <Reference Include="System" />
     <Reference Include="System.Data" />
     <Reference Include="System.Core" />
+    <Reference Include="System.IO.Compression" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.Web.Extensions" />
     <Reference Include="System.Xml.Linq" />
@@ -118,6 +119,8 @@
     <Content Include="MasterPageUsers.css" />
     <Content Include="modulos\admin\acceso\acceso.aspx" />
     <Content Include="modulos\admin\Default.aspx" />
+    <Content Include="modulos\admin\residentes\residentes.aspx" />
+    <Content Include="modulos\admin\residentes\residentes.js" />
     <Content Include="modulos\admin\usuarios\usuario.aspx" />
     <Content Include="modulos\admin\usuarios\usuario.js" />
     <Content Include="modulos\admin\usuarios\usuarios.aspx" />
@@ -126,6 +129,7 @@
     <Content Include="modulos\BDimport\imgs\db.png" />
     <Content Include="modulos\BDimport\imgs\loading.gif" />
     <Content Include="modulos\BDimport\db_import.js" />
+    <Content Include="modulos\solicitudResidencias\accesoResidencias.aspx" />
     <Content Include="modulos\solicitudResidencias\solicitudResidencias.aspx" />
     <Content Include="modulos\solicitudResidencias\solicitudResidencias.js" />
     <Content Include="modulos\trayGeneracional\trayectoriaGeneracional.aspx" />
@@ -147,6 +151,7 @@
     <Content Include="Content\jquery.dataTables_i18n.spanish.json" />
     <Content Include="MasterPageAdmin.Master" />
     <Content Include="MasterPageUsers.Master" />
+    <Content Include="MasterPageResidencias.Master" />
     <None Include="Scripts\jquery-1.12.4.intellisense.js" />
     <Content Include="Scripts\bootstrapValidator.min.js" />
     <Content Include="Scripts\dataTables.bootstrap.js" />
@@ -171,6 +176,7 @@
     <Content Include="Web.config" />
     <Content Include="webservices\wsAccesoAdmin.asmx" />
     <Content Include="webservices\wsImportacion.asmx" />
+    <Content Include="webservices\wsResidentes.asmx" />
     <Content Include="webservices\wsSolicitudResidencias.asmx" />
     <Content Include="webservices\wsTrayectoriaGeneracional.asmx" />
     <Content Include="webservices\wsTrayectoriaIndividual.asmx" />
@@ -181,12 +187,19 @@
       <DependentUpon>Default.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
+    <Compile Include="Default.aspx.designer.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
     <Compile Include="MasterPageAdmin.Master.cs">
       <DependentUpon>MasterPageAdmin.Master</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="MasterPageAdmin.Master.designer.cs">
       <DependentUpon>MasterPageAdmin.Master</DependentUpon>
+    </Compile>
+    <Compile Include="MasterPageResidencias.Master.cs">
+      <DependentUpon>MasterPageResidencias.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="MasterPageUsers.Master.cs">
       <DependentUpon>MasterPageUsers.Master</DependentUpon>
@@ -209,6 +222,10 @@
     <Compile Include="modulos\admin\Default.aspx.designer.cs">
       <DependentUpon>Default.aspx</DependentUpon>
     </Compile>
+    <Compile Include="modulos\admin\residentes\residentes.aspx.cs">
+      <DependentUpon>residentes.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
     <Compile Include="modulos\admin\usuarios\usuario.aspx.cs">
       <DependentUpon>usuario.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -229,6 +246,13 @@
     </Compile>
     <Compile Include="modulos\BDimport\bd_import.aspx.designer.cs">
       <DependentUpon>bd_import.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="modulos\solicitudResidencias\accesoResidencias.aspx.cs">
+      <DependentUpon>accesoResidencias.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="modulos\solicitudResidencias\accesoResidencias.aspx.designer.cs">
+      <DependentUpon>accesoResidencias.aspx</DependentUpon>
     </Compile>
     <Compile Include="modulos\solicitudResidencias\solicitudResidencias.aspx.cs">
       <DependentUpon>solicitudResidencias.aspx</DependentUpon>
@@ -255,6 +279,10 @@
     </Compile>
     <Compile Include="webservices\wsImportacion.asmx.cs">
       <DependentUpon>wsImportacion.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="webservices\wsResidentes.asmx.cs">
+      <DependentUpon>wsResidentes.asmx</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="webservices\wsSolicitudResidencias.asmx.cs">
